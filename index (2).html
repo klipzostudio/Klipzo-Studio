@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ur-Latn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Video Studio AI</title>
+<meta name="claude:search" content="Mobile-style prototype app that lets creators pick a niche, add Gemini API keys and get ready-made vertical videos for TikTok, YouTube, Facebook and Instagram. Screens: welcome, language, categories, API keys, plans, About Me. Also known as AI video maker app.">
+<style>
+:root{--bg:#F3F5F9;--card:#fff;--ink:#13203A;--mut:#5B6578;--line:#DDE2EC;--pri:#13203A;--onpri:#fff;--acc:#F2A93B;--ok:#128C5A;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0E1524;--card:#18223A;--ink:#EEF1F8;--mut:#9AA5BD;--line:#2A3552;--pri:#F2A93B;--onpri:#13203A;--acc:#F2A93B}}
+:root[data-theme=dark]{--bg:#0E1524;--card:#18223A;--ink:#EEF1F8;--mut:#9AA5BD;--line:#2A3552;--pri:#F2A93B;--onpri:#13203A}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.app{max-width:440px;margin:0 auto;padding:16px 16px 28px}
+.scr{display:none;flex-direction:column;gap:12px;min-height:80vh}.scr.on{display:flex}
+h1{font-size:28px;line-height:1.15;margin:8px 0 0;font-weight:800;letter-spacing:-.5px}h2{font-size:22px;margin:4px 0 0;font-weight:700}
+p{margin:0}.m{color:var(--mut);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.row{display:flex;align-items:center;gap:12px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px;font-size:16px;color:var(--ink);width:100%;text-align:left;cursor:pointer}
+.row.sel{border-color:var(--acc)}.row.dis{opacity:.55;cursor:default}
+.tag{margin-left:auto;font-size:12px;padding:3px 10px;border-radius:99px;background:var(--bg);color:var(--mut)}.tag.ok{background:#128C5A22;color:var(--ok)}
+.btn{border:0;border-radius:14px;padding:15px;font-size:16px;font-weight:700;background:var(--pri);color:var(--onpri);width:100%;cursor:pointer;text-align:center;text-decoration:none;display:block}
+.btn.s{background:transparent;color:var(--ink);border:1.5px solid var(--line)}.btn.wa{background:#128C5A;color:#fff}
+.sp{margin-top:auto}input{width:100%;padding:13px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:16px}
+.err{color:#D6453D;font-size:13px;min-height:18px}.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:7px 14px;font-size:14px;cursor:pointer}
+.av{width:112px;height:112px;border-radius:50%;object-fit:cover;border:4px solid var(--acc);align-self:center}
+.ad{border:1px dashed var(--line);border-radius:10px;padding:10px;text-align:center;font-size:12px;color:var(--mut)}
+.nav{position:sticky;bottom:0;display:flex;gap:10px;padding:12px 0 4px;margin-top:14px;background:var(--bg)}.nav .btn{flex:1}.nav .btn[hidden]{display:none}.price{font-size:34px;font-weight:800}.hero{background:var(--pri);color:var(--onpri);border-radius:18px;padding:20px}
+</style></head><body><div class="app">
+
+<div class="scr on" id="welcome">
+<div class="top"><button class="chip" onclick="go('lang')" data-i="langBtn"></button><button class="chip" onclick="go('about')" data-i="aboutBtn"></button></div>
+<div class="hero"><h1 data-i="h1"></h1><p style="margin-top:10px;opacity:.9" data-i="sub"></p></div>
+<div class="card"><p data-i="f1"></p><p data-i="f2"></p><p data-i="f3"></p><p data-i="f4"></p></div>
+<p class="m" data-i="plat"></p>
+<button class="btn sp" onclick="go('cats')" data-i="start"></button>
+</div>
+
+<div class="scr" id="lang"><h2 data-i="pickLang"></h2><p class="m" data-i="langNote"></p>
+<button class="row" id="l-ur" onclick="setLang('ur')">Roman Urdu</button>
+<button class="row" id="l-en" onclick="setLang('en')">English</button>
+</div>
+
+<div class="scr" id="cats"><div class="top"><h2 data-i="pickCat"></h2><button class="chip" onclick="go('about')" data-i="aboutBtn"></button></div>
+<button class="row sel" onclick="pick('ai')"><b>AI &amp; Tech Tips</b><span class="tag ok" data-i="active"></span></button>
+<div class="row dis"><b>Animal &amp; Wildlife Facts</b><span class="tag" data-i="soon"></span></div>
+<div class="row dis"><b>Motivation &amp; Self Growth</b><span class="tag" data-i="soon"></span></div>
+<div class="row dis"><b>Amazing Facts &amp; History</b><span class="tag" data-i="soon"></span></div>
+<div class="row dis"><b>Psychology &amp; Life Hacks</b><span class="tag" data-i="soon"></span></div>
+<div class="row dis"><b>Short Stories &amp; Moral Tales</b><span class="tag" data-i="soon"></span></div>
+<div class="ad">Ad space (Adsterra / Monetag / AdMob)</div></div>
+
+<div class="scr" id="keys"><h2 data-i="keyH"></h2><p class="m" data-i="keyNote"></p>
+<input id="kin" placeholder="Gemini API key" autocomplete="off"><p class="err" id="kerr"></p>
+<button class="btn s" onclick="addKey()" data-i="addKey"></button>
+<div id="klist" style="display:flex;flex-direction:column;gap:8px"></div><p class="m" id="kcnt"></p>
+</div>
+
+<div class="scr" id="plan"><h2 data-i="planH"></h2><p class="m" id="acct"></p><div style="display:flex;gap:8px"><button class="chip" id="adm" hidden onclick="loadAdmin()">Admin</button><button class="chip" id="lo" hidden onclick="doOut()">Logout</button></div>
+<div class="card" style="border-color:var(--acc);border-width:2px"><p class="m" data-i="paid"></p><p class="price">Rs. 150<span class="m"> / <span data-i="mo"></span></span></p><p data-i="allCats"></p>
+<p class="m" style="margin-top:8px" data-i="payHow"></p>
+<input id="tid" placeholder="Transaction ID" style="margin-top:8px"><p class="err" id="terr"></p>
+<button class="btn" onclick="pay()" data-i="payBtn"></button></div>
+<div class="card"><p><b data-i="free"></b></p><p class="m" data-i="freeD"></p>
+<div class="row" style="margin-top:8px" onclick="copyRef()"><span id="rc"></span><span class="tag" id="cp">Copy</span></div><p class="m" style="margin-top:6px" id="inv"></p></div>
+<p class="m" id="pmsg" style="color:var(--ok)"></p></div>
+
+<div class="scr" id="about"><div class="top"><button class="chip" onclick="go('welcome')">&larr;</button></div>
+<img class="av" alt="Muhammad Sajid" src="data:image/jpeg;base64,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">
+<div style="text-align:center"><h2>Muhammad Sajid</h2><p class="m">App creator</p></div>
+<p style="text-align:center" class="m" data-i="bio"></p>
+<a class="btn wa sp" href="https://wa.me/923265265202" target="_blank" rel="noopener" data-i="wa"></a></div>
+
+<div class="scr" id="auth"><h2 id="atitle"></h2><input id="em" type="email" placeholder="Email" autocomplete="email"><input id="pw" type="password" placeholder="Password (6+)" autocomplete="current-password"><input id="rf" placeholder="Referral code (optional)" style="display:none"><p class="err" id="aerr"></p><button class="btn" id="abtn" onclick="doAuth()"></button><button class="btn s" id="atog" onclick="togAuth()"></button></div>
+<div class="scr" id="admin"><h2>Admin</h2><div id="plist"></div></div>
+<div class="nav"><button class="btn s" id="bk" onclick="back()" data-i="back"></button><button class="btn" id="nx" onclick="nxt()" data-i="next"></button></div>
+</div><script>
+var T={ur:{back:"Pichla",langBtn:"Language",aboutBtn:"Mere baray me",h1:"Sirf 1 click. Poori video tayyar.",sub:"Topic chuno, voice chuno. Baaqi sab kaam AI karega.",f1:"AI voiceover",f2:"Viral hook script",f3:"Poori video 9:16",f4:"Captions, hashtags aur covers",plat:"TikTok, YouTube Shorts, Facebook aur Instagram par upload ke liye tayyar.",start:"Abhi shuru karein",pickLang:"Apni language chunein",langNote:"App ke functions isi language me samjhaye jayenge.",next:"Agla",pickCat:"Category chunein",active:"Active",soon:"Jald",keyH:"Gemini API key add karein",keyNote:"10 tak keys add ho sakti hain. Ek khatam ho to dusri use hogi.",addKey:"Key add karein",planH:"Access chunein",paid:"Paid plan",mo:"mahina",allCats:"Saari categories, jitni marzi videos.",payHow:"JazzCash ya Easypaisa se paise bhejein, phir Transaction ID likhein. Approval ke baad access khul jayega.",payBtn:"Request bhejein",free:"Free plan",freeD:"Apna link share karein. 5 naye log join karein to access khul jaye.",inv:"Invites: 2 / 5",bio:"Assalam o Alaikum! Main ne ye app is liye banayi hai ke aap bina editing seekhe, kuch hi minutes me professional videos bana saken. Koi masla ho ya naya idea ho, to seedha mujhe likhein.",wa:"WhatsApp par message karein",e1:"Sahi Gemini API key likhein",e2:"Ye key pehle se add hai",e3:"Zyada se zyada 10 keys",e4:"Pehle kam az kam 1 key add karein",e5:"Transaction ID likhein",ok:"Request mil gayi. Approval ka intezar karein.",cnt:"Keys"},
+en:{back:"Back",langBtn:"Language",aboutBtn:"About me",h1:"One tap. Your whole video, ready.",sub:"Pick a topic and a voice. AI does the rest.",f1:"AI voiceover",f2:"Viral hook script",f3:"Full 9:16 video",f4:"Captions, hashtags and covers",plat:"Ready to upload to TikTok, YouTube Shorts, Facebook and Instagram.",start:"Get started",pickLang:"Choose your language",langNote:"App functions will be explained in this language.",next:"Next",pickCat:"Choose a category",active:"Active",soon:"Soon",keyH:"Add Gemini API key",keyNote:"You can add up to 10 keys. When one runs out, the next is used.",addKey:"Add key",planH:"Choose access",paid:"Paid plan",mo:"month",allCats:"All categories, unlimited videos.",payHow:"Send money by JazzCash or Easypaisa, then enter the Transaction ID. Access opens after approval.",payBtn:"Send request",free:"Free plan",freeD:"Share your link. When 5 new people join, access unlocks.",inv:"Invites: 2 / 5",bio:"Assalam o Alaikum! I built this app so you can make professional videos in minutes without learning editing. If you hit a problem or have an idea, message me directly.",wa:"Message me on WhatsApp",e1:"Enter a valid Gemini API key",e2:"This key is already added",e3:"Up to 10 keys only",e4:"Add at least 1 key first",e5:"Enter the Transaction ID",ok:"Request received. Please wait for approval.",cnt:"Keys"}};
+var S={lang:"ur",keys:[]};try{var z=JSON.parse(localStorage.getItem("vsa")||"{}");if(z.lang)S.lang=z.lang;if(z.keys)S.keys=z.keys}catch(e){}
+function save(){try{localStorage.setItem("vsa",JSON.stringify(S))}catch(e){}}
+function tr(k){return T[S.lang][k]||k}
+function render(){document.querySelectorAll("[data-i]").forEach(function(e){e.textContent=tr(e.dataset.i)});
+["ur","en"].forEach(function(l){document.getElementById("l-"+l).classList.toggle("sel",S.lang===l)});
+var L=document.getElementById("klist");L.innerHTML="";S.keys.forEach(function(k,i){var d=document.createElement("div");d.className="row";d.style.padding="10px 14px";var s=document.createElement("span");s.textContent=k.slice(0,4)+"..."+k.slice(-4);var x=document.createElement("button");x.className="tag";x.textContent="x";x.setAttribute("aria-label","Remove");x.onclick=function(){S.keys.splice(i,1);save();render()};d.appendChild(s);d.appendChild(x);L.appendChild(d)});
+document.getElementById("kcnt").textContent=tr("cnt")+": "+S.keys.length+" / 10"}
+var cur="welcome",stk=[],NX={welcome:"lang",lang:"cats",cats:"keys",keys:"plan"};
+function upd(){document.getElementById("bk").hidden=!stk.length;document.getElementById("nx").hidden=!NX[cur]}
+function go(id,isBack){if(!isBack&&id!==cur)stk.push(cur);cur=id;document.querySelectorAll(".scr").forEach(function(s){s.classList.toggle("on",s.id===id)});scrollTo(0,0);if(location.hash!=="#"+id)history.replaceState(null,"","#"+id);upd()}
+function back(){var p=stk.pop();if(p)go(p,true);else upd()}
+function nxt(){if(cur==="keys"){nextKeys();return}if(NX[cur])go(NX[cur])}
+function setLang(l){S.lang=l;save();render()}
+function pick(){go("keys")}
+function addKey(){var v=document.getElementById("kin").value.trim(),e=document.getElementById("kerr");
+if(!/^[A-Za-z0-9._-]{30,}$/.test(v)){e.textContent=tr("e1");return}
+if(S.keys.indexOf(v)>-1){e.textContent=tr("e2");return}
+if(S.keys.length>=10){e.textContent=tr("e3");return}
+S.keys.push(v);save();e.textContent="";document.getElementById("kin").value="";render()}
+function nextKeys(){if(!S.keys.length){document.getElementById("kerr").textContent=tr("e4");return}go("plan")}
+function pay(){var v=document.getElementById("tid").value.trim();if(!v){document.getElementById("terr").textContent=tr("e5");return}document.getElementById("terr").textContent="";document.getElementById("pmsg").textContent=tr("ok")}
+function copyRef(){try{navigator.clipboard.writeText("app.com/join/ALI123")}catch(e){}document.getElementById("cp").textContent="Copied"}
+document.getElementById("kin").addEventListener("input",function(){document.getElementById("kerr").textContent=""});
+render();var h=location.hash.slice(1);if(h&&document.getElementById(h))go(h);upd();
+</script>
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import{getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import{getFirestore,doc,getDoc,setDoc,addDoc,updateDoc,collection,query,where,getDocs,serverTimestamp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const app=initializeApp({apiKey:"AIzaSyAZm9p45A8N2i4EecfZjTf5Vqptyl7LLUE",authDomain:"sajid-studio-2bf8e.firebaseapp.com",projectId:"sajid-studio-2bf8e",storageBucket:"sajid-studio-2bf8e.firebasestorage.app",messagingSenderId:"529805997408",appId:"1:529805997408:web:2495516c963a2a6bf5da05"});
+const au=getAuth(app),db=getFirestore(app),$=i=>document.getElementById(i);
+let user=null,isAdm=false,signup=false;
+const code=()=>user.uid.slice(0,6).toUpperCase();
+const og=window.go;window.go=function(id,b){if(!user&&["cats","keys","plan"].includes(id))id="auth";og(id,b)};
+function authUI(){$("atitle").textContent=signup?"Naya account banayein":"Login";$("abtn").textContent=signup?"Signup":"Login";$("atog").textContent=signup?"Pehle se account hai? Login":"Naya account banayein";$("rf").style.display=signup?"block":"none";$("aerr").textContent=""}
+window.togAuth=function(){signup=!signup;authUI()};
+window.doAuth=async function(){const e=$("em").value.trim(),p=$("pw").value;$("aerr").textContent="";
+try{if(signup){const c=await createUserWithEmailAndPassword(au,e,p);await setDoc(doc(db,"users",c.user.uid),{email:e,paid:false,until:0,created:serverTimestamp()});const r=$("rf").value.trim().toUpperCase();if(r)await setDoc(doc(db,"referrals",c.user.uid),{code:r,email:e})}else await signInWithEmailAndPassword(au,e,p)}
+catch(x){const m={"auth/invalid-credential":"Email ya password ghalat hai","auth/email-already-in-use":"Ye email pehle se maujood hai","auth/weak-password":"Password kam az kam 6 characters ka rakhein","auth/invalid-email":"Email sahi likhein"};$("aerr").textContent=m[x.code]||x.code}};
+async function refresh(){const c=code();$("rc").textContent=c;
+let ud=await getDoc(doc(db,"users",user.uid));ud=ud.exists()?ud.data():{};
+const n=(await getDocs(query(collection(db,"referrals"),where("code","==",c)))).size,paid=ud.paid&&ud.until>Date.now();
+$("inv").textContent="Invites: "+n+" / 5";
+$("acct").textContent=user.email+" - "+(paid?"Paid access active":n>=5?"Free access active":"Access abhi nahi");$("lo").hidden=false;
+try{isAdm=(await getDoc(doc(db,"admins",user.uid))).exists()}catch(e){isAdm=false}$("adm").hidden=!isAdm}
+onAuthStateChanged(au,async u=>{user=u;if(!u)return;await refresh();if($("auth").classList.contains("on"))go("cats")});
+window.pay=async function(){const v=$("tid").value.trim();if(!v){$("terr").textContent="Transaction ID likhein";return}
+try{await addDoc(collection(db,"payments"),{uid:user.uid,email:user.email,tid:v,status:"pending",at:Date.now()});$("terr").textContent="";$("tid").value="";$("pmsg").textContent="Request mil gayi. Approval ka intezar karein."}catch(e){$("terr").textContent="Request nahi gayi: "+e.code}};
+window.loadAdmin=async function(){go("admin");const L=$("plist");L.textContent="Loading...";
+const s=await getDocs(query(collection(db,"payments"),where("status","==","pending")));L.textContent="";
+if(s.empty){L.textContent="Koi pending request nahi.";return}
+s.forEach(d=>{const x=d.data(),r=document.createElement("div");r.className="card";r.style.marginBottom="8px";r.textContent=x.email+" | "+x.tid;
+const b=document.createElement("button");b.className="btn";b.style.marginTop="8px";b.textContent="Approve (30 din)";
+b.onclick=async()=>{await updateDoc(doc(db,"users",x.uid),{paid:true,until:Date.now()+2592e6});await updateDoc(d.ref,{status:"approved"});r.remove()};r.appendChild(b);L.appendChild(r)})};
+window.doOut=async function(){await signOut(au);location.hash="";location.reload()};
+window.copyRef=function(){const l=location.origin+location.pathname+"?ref="+code();try{navigator.clipboard.writeText(l)}catch(e){}$("cp").textContent="Copied"};
+const rf=new URLSearchParams(location.search).get("ref");if(rf){$("rf").value=rf;signup=true}
+authUI();
+</script>
+</body></html>

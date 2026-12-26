@@ -2,7 +2,7 @@
    Muhammad: ye file index.html ke sath GitHub repo root mein upload karna zaroori hai.
    Har nayi version par neeche VERSION number barha dein (v76, v77...) taake users ko
    foran naya version mile, bar bar refresh na karna pare. */
-const VERSION = 'klipzo-v81';
+const VERSION = 'klipzo-v84';
 const CORE = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {

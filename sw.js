@@ -2,7 +2,7 @@
    Muhammad: ye file index.html ke sath GitHub repo root mein upload karna zaroori hai.
    Har nayi version par neeche VERSION number barha dein (v76, v77...) taake users ko
    foran naya version mile, bar bar refresh na karna pare. */
-const VERSION = 'klipzo-v92';
+const VERSION = 'klipzo-v93';
 const CORE = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {
@@ -61,4 +61,44 @@ self.addEventListener('fetch', (event) => {
       return cached || network;
     })
   );
+});
+
+// --- Firebase Cloud Messaging (push, app band ho tab bhi) ---
+try {
+  importScripts('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js');
+  importScripts('https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js');
+  firebase.initializeApp({apiKey:"AIzaSyAZm9p45A8N2i4EecfZjTf5Vqptyl7LLUE",authDomain:"sajid-studio-2bf8e.firebaseapp.com",projectId:"sajid-studio-2bf8e",storageBucket:"sajid-studio-2bf8e.firebasestorage.app",messagingSenderId:"529805997408",appId:"1:529805997408:web:2495516c963a2a6bf5da05"});
+  const messaging = firebase.messaging();
+  messaging.onBackgroundMessage((payload) => {
+    const n = payload.notification || payload.data || {};
+    let link = (payload.fcmOptions && payload.fcmOptions.link) || (payload.data && payload.data.url) || './';
+    try { if (new URL(link, self.location.href).origin !== self.location.origin) link = './'; } catch (e) { link = './'; }
+    self.registration.showNotification(n.title || 'Klipzo Studio', {
+      body: n.body || '', icon: 'icon-192.png', badge: 'icon-192.png', data: { url: link }
+    });
+  });
+} catch (e) { /* push unavailable, cache logic still works */ }
+
+self.addEventListener('push', (event) => {
+  // Fallback for data-only pushes not handled above
+  if (!event.data) return;
+  let p = {};
+  try { p = event.data.json(); } catch (e) { return; }
+  if (p.notification) return; // FCM background handler already shows it
+  const d = p.data || {};
+  if (!d.title && !d.body) return;
+  event.waitUntil(self.registration.showNotification(d.title || 'Klipzo Studio', {
+    body: d.body || '', icon: 'icon-192.png', badge: 'icon-192.png', data: { url: d.url || './' }
+  }));
+});
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const url = new URL((event.notification.data && event.notification.data.url) || './', self.location.href).href;
+  event.waitUntil(clients.matchAll({ type: 'window', includeUncontrolled: true }).then((list) => {
+    for (const c of list) {
+      if ('focus' in c) { if (c.navigate) { try { c.navigate(url); } catch (e) {} } return c.focus(); }
+    }
+    return clients.openWindow(url);
+  }));
 });

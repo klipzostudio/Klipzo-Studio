@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Klipzo Studio v84 — Professional AI Video Maker + Free Tools</title><meta name="description" content="Klipzo Studio: create original, copyright-free AI videos in minutes for TikTok, Reels, Shorts, Facebook and YouTube. Plans in PKR and USD."><meta property="og:title" content="Klipzo Studio"><meta property="og:description" content="One tap. Your full professional video is ready."><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#4F46E5"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" type="image/png" href="icon-192.png"><meta property="og:image" content="icon-512.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Klipzo Studio v85 — Professional AI Video Maker + Free Tools</title><meta name="description" content="Klipzo Studio: create original, copyright-free AI videos in minutes for TikTok, Reels, Shorts, Facebook and YouTube. Plans in PKR and USD."><meta property="og:title" content="Klipzo Studio"><meta property="og:description" content="One tap. Your full professional video is ready."><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#4F46E5"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" type="image/png" href="icon-192.png"><meta property="og:image" content="icon-512.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <style>
 :root{--bg:#F4F5FB;--card:#fff;--ink:#14162B;--mut:#6B7090;--line:#E3E5F2;--p1:#4F46E5;--p2:#9333EA;--acc:#F59E0B;--ok:#10B981;--bad:#EF4444;padding-top:env(safe-area-inset-top)}
 @media(prefers-color-scheme:dark){:root{--bg:#0D0F1F;--card:#171A33;--ink:#F1F2FA;--mut:#9CA0C3;--line:#2A2E52}}
@@ -186,6 +186,23 @@ body{overflow-wrap:break-word}
 .tlpanel textarea{width:100%;padding:13px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px;resize:vertical}
 .tlout{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px;font-size:14px;line-height:1.6;word-break:break-word;white-space:pre-wrap}
 .tlout:empty{display:none}
+.klrich{white-space:normal;font-size:15.5px;line-height:1.75;color:var(--ink)}
+.klrich h3{font-size:17px;margin:14px 0 6px;line-height:1.4}
+.klrich h4{font-size:16px;margin:12px 0 5px;line-height:1.4}
+.klrich hr{border:none;border-top:1px solid var(--line);margin:12px 0}
+.klrich .kli{margin:3px 0 3px 18px;text-indent:-14px}
+.klrich code{background:rgba(127,127,127,.16);border-radius:6px;padding:1px 5px;font-size:.92em}
+.kmath{font-family:Georgia,'Times New Roman',serif;font-size:1.1em;white-space:nowrap}
+.kmath-block{display:block;text-align:center;font-size:1.3em;margin:10px 0;padding:8px 4px;overflow-x:auto;overflow-y:hidden}
+.kfrac{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;margin:0 .18em;line-height:1.25}
+.kfrac>span:first-child{border-bottom:1.6px solid currentColor;padding:0 .4em}
+.kfrac>span:last-child{padding:0 .4em}
+.ksqrt{border-top:1.6px solid currentColor;padding:0 .18em}
+.kmath sup,.kmath sub{font-size:.68em;line-height:1}
+.klrich .katex{font-size:1.12em}
+.klrich .katex-display{margin:.5em 0;overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.askmsg{margin:8px 0}
+.askmsg .who{font-weight:800}
 .tlrow{display:flex;gap:8px}.tlrow>*{flex:1;min-width:0}
 .tlimg{width:100%;border-radius:14px;border:1px solid var(--line)}
 .tlfree{display:inline-block;background:#D1FAE5;color:#047857;font-size:11.5px;font-weight:800;border-radius:99px;padding:3px 10px}
@@ -749,7 +766,7 @@ canvas.game{width:100%;max-width:340px;margin:0 auto;background:#0f172a;border-r
 <div class="card" style="margin-top:8px"><b data-i="fbH"></b><p class="m" data-i="fbD"></p><textarea id="fbtext" rows="4" placeholder="Apni rai likhein…" style="width:100%;margin-top:8px;padding:10px;border-radius:10px"></textarea><button class="btn" style="margin-top:8px" onclick="sendFeedback()" data-i="sendFb"></button><p class="m" id="fbst" style="margin-top:6px"></p></div>
 <div class="card" style="margin-top:8px"><b data-i="myFb"></b><div id="myfb" style="display:flex;flex-direction:column;gap:8px;margin-top:8px"><p class="m" data-i="myFbD"></p></div></div></div>
 
-<div class="scr" id="me"><img class="av" alt="Muhammad Sajid" src="data:image/jpeg;base64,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"><div style="text-align:center"><h2>Muhammad Sajid</h2><p class="m" data-i="creator"></p></div><p class="m" style="text-align:center" data-i="bio"></p><a class="btn wa" data-wa="support" href="https://wa.me/923265265202" target="_blank" rel="noopener" onclick="return waOpen(event,'support')"><span class="waico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.6-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg></span><span data-i="wa"></span></a><a class="btn wach" data-wach href="https://whatsapp.com/channel/0029VbERA5xGpLHKwq3TAb0V" target="_blank" rel="noopener" onclick="return waChannel(event)" style="margin-top:10px"><span class="waico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.6-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg></span><span data-i="waChannelOffers"></span></a><div class="qgrid"><button class="btn s" onclick="shareApp()" data-i="shareApp"></button><a class="btn wa" data-wa="feedback" href="https://wa.me/923265265202" target="_blank" rel="noopener" onclick="return waOpen(event,'feedback')"><span class="waico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.6-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg></span><span data-i="rateFb"></span></a><a class="btn wa" data-wa="support" href="https://wa.me/923265265202" target="_blank" rel="noopener" onclick="return waOpen(event,'support')"><span class="waico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.6-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg></span><span data-i="supportHelp"></span></a><button class="btn s" onclick="toggleDark()" data-i="darkLight"></button></div><div class="card"><b data-i="faq"></b><p class="m"><b data-i="faq1q"></b> <span data-i="faq1a"></span><br><b data-i="faq2q"></b> <span data-i="faq2a"></span><br><b data-i="faq3q"></b> <span data-i="faq3a"></span></p></div><div class="card"><b data-i="termsH"></b><p class="m" data-i="termsD"></p><p class="m" style="margin-top:6px">Version 84</p></div></div>
+<div class="scr" id="me"><img class="av" alt="Muhammad Sajid" src="data:image/jpeg;base64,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"><div style="text-align:center"><h2>Muhammad Sajid</h2><p class="m" data-i="creator"></p></div><p class="m" style="text-align:center" data-i="bio"></p><a class="btn wa" data-wa="support" href="https://wa.me/923265265202" target="_blank" rel="noopener" onclick="return waOpen(event,'support')"><span class="waico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.6-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg></span><span data-i="wa"></span></a><a class="btn wach" data-wach href="https://whatsapp.com/channel/0029VbERA5xGpLHKwq3TAb0V" target="_blank" rel="noopener" onclick="return waChannel(event)" style="margin-top:10px"><span class="waico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.6-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg></span><span data-i="waChannelOffers"></span></a><div class="qgrid"><button class="btn s" onclick="shareApp()" data-i="shareApp"></button><a class="btn wa" data-wa="feedback" href="https://wa.me/923265265202" target="_blank" rel="noopener" onclick="return waOpen(event,'feedback')"><span class="waico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.6-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg></span><span data-i="rateFb"></span></a><a class="btn wa" data-wa="support" href="https://wa.me/923265265202" target="_blank" rel="noopener" onclick="return waOpen(event,'support')"><span class="waico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.6-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg></span><span data-i="supportHelp"></span></a><button class="btn s" onclick="toggleDark()" data-i="darkLight"></button></div><div class="card"><b data-i="faq"></b><p class="m"><b data-i="faq1q"></b> <span data-i="faq1a"></span><br><b data-i="faq2q"></b> <span data-i="faq2a"></span><br><b data-i="faq3q"></b> <span data-i="faq3a"></span></p></div><div class="card"><b data-i="termsH"></b><p class="m" data-i="termsD"></p><p class="m" style="margin-top:6px">Version 85</p></div></div>
 
 <div class="scr" id="admin"><h2>Admin Dashboard</h2><div class="card"><b>📊 Requests summary</b><p class="m" id="admSum">Loading…</p><button class="btn s" style="margin-top:8px" onclick="loadAdmin()">↻ Refresh all requests</button></div><div class="card" style="margin-top:8px"><b>👤 Users — plan check / email ya WhatsApp search</b><p class="m" style="margin-top:4px">Email ya WhatsApp number likh kar search karein, pata chal jayega user ne plan liya tha ya nahi, kab tak valid hai. User email bhool gaya ho to us ka WhatsApp number search karein, plan mil jayega, phir "Naye email par gift" se wohi plan naye email par de dein (naya email pehle app mein signup hona chahiye).</p><input id="uq" type="search" placeholder="Email ya WhatsApp number search karein, masalan 03265265202" style="margin-top:8px" oninput="renderUsers()"><div style="display:flex;gap:8px;margin-top:8px"><button class="btn s" style="flex:1" onclick="loadUsersAdmin()">↻ Users load / refresh</button><select id="uf" style="flex:1" onchange="renderUsers()"><option value="all">Sab users</option><option value="paid">Sirf paid plan wale</option><option value="free">Sirf free</option><option value="expired">Plan expire ho gaya</option></select></div><p class="m" id="ustat" style="margin-top:6px">Users load ho rahe hain…</p><div id="ulist" style="display:flex;flex-direction:column;gap:8px;margin-top:8px"></div></div><div class="card" style="margin-top:8px"><b>👥 Referral overview — har user, code/link, kis ne kis ko invite kiya</b><p class="m" style="margin-top:4px">Har user ka referral code/link, us ke invited users, total referrals, total earning, available balance (koi pending/hold nahi — commission foran available, monthly Rs. 100 / yearly Rs. 500, withdraw minimum Rs. 1,000) aur withdraw status yahan nazar ayega. Email, referral code, WhatsApp number ya invited user ke email se search karein.</p><input id="refq" type="search" placeholder="Referral search: email, code, WhatsApp ya invited email" style="margin-top:8px" oninput="renderReferralAdmin()"><div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn s" style="flex:1;min-width:140px" onclick="loadReferralAdmin()">↻ Referrals refresh</button><select id="reff" style="flex:1;min-width:150px" onchange="renderReferralAdmin()"><option value="all">Sab users</option><option value="referrals">Sirf referrals wale</option><option value="earnings">Sirf earning wale</option><option value="available">Available balance wale</option><option value="none">Koi referral nahi</option><option value="unmatched">Unmatched/invalid code</option></select><select id="refsrt" style="flex:1;min-width:150px" onchange="renderReferralAdmin()"><option value="referrals">Sort: zyada referrals</option><option value="earnings">Sort: zyada earning</option><option value="available">Sort: zyada available</option><option value="email">Sort: email A–Z</option></select></div><p class="m" id="refstat" style="margin-top:8px;line-height:1.6">Referral overview load ho raha hai…</p><div id="reflist" style="display:flex;flex-direction:column;gap:8px;margin-top:8px"></div></div><div class="card" style="margin-top:8px"><b>🔔 Send notification to all users (free)</b><input id="nt" placeholder="Notification title" style="margin-top:8px"><textarea id="nbody" rows="3" placeholder="Notification message" style="width:100%;margin-top:8px;padding:10px;border-radius:10px"></textarea><button class="btn" style="margin-top:8px" onclick="postNews()">Send notification</button><p class="m" id="nst" style="margin-top:6px"></p><p class="m">Yeh message app inbox mein foran sab users ko nazar ayega. Mobile push (app band ho tab bhi) ke liye neeche VAPID key save karein aur Firebase Console &gt; Messaging se campaign bhejein, ya pushQueue collection se server bhejay. FCM free hai.</p><input id="vapid" placeholder="Web Push VAPID public key (Firebase Console se)" style="margin-top:8px"><button class="btn s" style="margin-top:8px" onclick="saveVapid()">Save VAPID key</button><p class="m" id="vst"></p></div>
 <div class="card" style="margin-top:8px"><b>💬 WhatsApp settings — support number + Channel</b><p class="m" style="margin-top:4px">Support number woh hai jis par users ke WhatsApp message ayenge (floating button, Home aur About sab isi par jayenge). WhatsApp Channel button default link se pehle se live hai. Naya link paste karein to wohi use hoga, khaali chhorein to default Channel link hi chalega.</p><input id="wasupport" type="tel" inputmode="tel" placeholder="Support WhatsApp number, masalan 0326 5265202" style="margin-top:8px"><input id="wachlink" type="url" placeholder="WhatsApp Channel link, masalan https://whatsapp.com/channel/..." style="margin-top:8px"><button class="btn wa" style="margin-top:8px" onclick="saveWASettings()">Save WhatsApp settings</button><p class="m" id="wast" style="margin-top:6px"></p></div>
@@ -1801,7 +1818,7 @@ btn.disabled=false}
 </script>
 <script>
 /* ===== v75: Students / Islam (ads off) / Games / external ad gate / auto-update ===== */
-window.KLIPZO_VERSION=84;
+window.KLIPZO_VERSION=85;
 var V75_ISLAM=['prayer','hijri','tasbeeh','dua','qibla','names','quran'];
 var _v75ToolOpen=toolOpen;
 toolOpen=function(id){_v75ToolOpen(id);window.__islamOpen=V75_ISLAM.indexOf(id)>-1;if(window.applyAds)applyAds();
@@ -1999,12 +2016,101 @@ function parentGo(w){
   for(var i=0;i<heads.length;i++){if(heads[i].textContent.indexOf(map[w]||'')>-1){heads[i].scrollIntoView({behavior:'smooth',block:'start'});break}}
  },90);
 }
+
+/* v85: clear maths rendering (KaTeX online, built-in offline fallback) */
+function klEsc(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+var _klSym={times:'×',div:'÷',cdot:'·',pm:'±',mp:'∓',leq:'≤',le:'≤',geq:'≥',ge:'≥',neq:'≠',ne:'≠',approx:'≈',implies:'⇒',Rightarrow:'⇒',to:'→',rightarrow:'→',leftarrow:'←',infty:'∞',pi:'π',theta:'θ',alpha:'α',beta:'β',gamma:'γ',delta:'δ',Delta:'Δ',lambda:'λ',mu:'μ',sigma:'σ',omega:'ω',Omega:'Ω',degree:'°',circ:'°',angle:'∠',triangle:'△',perp:'⊥',parallel:'∥',in:'∈',cup:'∪',cap:'∩',emptyset:'∅',therefore:'∴',because:'∵',propto:'∝',sum:'Σ',prod:'Π',int:'∫',partial:'∂',nabla:'∇',pm2:'±'};
+function klTexGroup(t,i){ /* t[i]=='{' -> [inside, nextIndex] */
+ var d=0,out='';
+ for(var j=i;j<t.length;j++){var c=t[j];
+  if(c==='{'){d++;if(d>1)out+=c}
+  else if(c==='}'){d--;if(d===0)return[out,j+1];out+=c}
+  else out+=c}
+ return[out,t.length]}
+function klTexHtml(t){
+ t=String(t||'');var out='',i=0;
+ while(i<t.length){var c=t[i];
+  if(c==='\\'){
+   var m=/^\\([a-zA-Z]+)/.exec(t.slice(i));
+   if(m){var cmd=m[1];i+=m[0].length;
+    if(cmd==='frac'||cmd==='dfrac'||cmd==='tfrac'){
+     var a='',b='';
+     if(t[i]==='{'){var g1=klTexGroup(t,i);a=g1[0];i=g1[1]}else if(i<t.length){a=t[i];i++}
+     if(t[i]==='{'){var g2=klTexGroup(t,i);b=g2[0];i=g2[1]}else if(i<t.length){b=t[i];i++}
+     out+='<span class="kfrac"><span>'+klTexHtml(a)+'</span><span>'+klTexHtml(b)+'</span></span>';continue}
+    if(cmd==='sqrt'){
+     var r='';
+     if(t[i]==='['){var e=t.indexOf(']',i);r=e>-1?t.slice(i+1,e):'';i=e>-1?e+1:t.length;out+='<sup>'+klTexHtml(r)+'</sup>'}
+     if(t[i]==='{'){var g3=klTexGroup(t,i);r=g3[0];i=g3[1]}else if(i<t.length){r=t[i];i++}
+     out+='√<span class="ksqrt">'+klTexHtml(r)+'</span>';continue}
+    if(cmd==='text'||cmd==='mathrm'||cmd==='mathbf'||cmd==='textbf'||cmd==='textit'||cmd==='operatorname'){
+     var tx='';
+     if(t[i]==='{'){var g4=klTexGroup(t,i);tx=g4[0];i=g4[1]}
+     out+=(cmd==='mathbf'||cmd==='textbf'?'<b>'+klEsc(tx)+'</b>':klEsc(tx));continue}
+    if(cmd==='left'||cmd==='right'||cmd==='displaystyle'||cmd==='limits')continue;
+    if(cmd==='quad'||cmd==='qquad'){out+='&nbsp;&nbsp;';continue}
+    if(_klSym[cmd]){out+=_klSym[cmd];continue}
+    out+=klEsc(cmd);continue}
+   var n=t[i+1]||'';i+=2;
+   if(n===','||n===';'||n===':'||n===' '){out+=' ';continue}
+   if(n==='%'||n==='$'||n==='#'||n==='&'||n==='_'||n==='{'||n==='}'){out+=klEsc(n);continue}
+   if(n==='\\'){out+='<br>';continue}
+   out+=klEsc(n);continue}
+  if(c==='^'||c==='_'){
+   var tag=c==='^'?'sup':'sub';i++;var v='';
+   if(t[i]==='{'){var g5=klTexGroup(t,i);v=g5[0];i=g5[1]}else if(i<t.length){v=t[i];i++}
+   out+='<'+tag+'>'+klTexHtml(v)+'</'+tag+'>';continue}
+  if(c==='{'||c==='}'){i++;continue}
+  if(c==='-'){out+='−';i++;continue}
+  out+=klEsc(c);i++}
+ return out}
+function klMathHtml(tex,display){
+ if(window.katex){try{return window.katex.renderToString(tex,{displayMode:!!display,throwOnError:false,strict:false})}catch(e){}}
+ return '<span class="kmath'+(display?' kmath-block':'')+'">'+klTexHtml(tex)+'</span>'}
+var _klKatexLoading=false;
+function klEnsureKatex(){
+ if(window.katex||_klKatexLoading||!document.head)return;_klKatexLoading=true;
+ try{
+  var l=document.createElement('link');l.rel='stylesheet';l.href='https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css';document.head.appendChild(l);
+  var sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js';sc.async=true;
+  sc.onload=function(){var els=document.querySelectorAll('.klrich');for(var i=0;i<els.length;i++){if(els[i]._klRaw!=null)els[i].innerHTML=klRenderMd(els[i]._klRaw)}};
+  sc.onerror=function(){_klKatexLoading=false};
+  document.head.appendChild(sc);
+ }catch(e){_klKatexLoading=false}}
+function klRenderMd(text){
+ var maths=[];
+ var t=String(text==null?'':text).replace(/\r\n?/g,'\n');
+ t=t.replace(/\$\$([\s\S]+?)\$\$/g,function(_,tex){maths.push({tex:tex.trim(),d:true});return '\n\u0001'+(maths.length-1)+'\u0002\n'});
+ t=t.replace(/\\\[([\s\S]+?)\\\]/g,function(_,tex){maths.push({tex:tex.trim(),d:true});return '\n\u0001'+(maths.length-1)+'\u0002\n'});
+ t=t.replace(/\$([^$\n]+?)\$/g,function(_,tex){maths.push({tex:tex.trim(),d:false});return '\u0001'+(maths.length-1)+'\u0002'});
+ t=t.replace(/\\\(([\s\S]+?)\\\)/g,function(_,tex){maths.push({tex:tex.trim(),d:false});return '\u0001'+(maths.length-1)+'\u0002'});
+ var lines=t.split('\n'),out=[];
+ for(var i=0;i<lines.length;i++){var ln=lines[i].trim();
+  if(!ln)continue;
+  if(/^([-*_])(\s*\1){2,}$/.test(ln)){out.push('<hr>');continue}
+  var h=/^(#{1,6})\s+(.*)$/.exec(ln);
+  if(h){var tag=h[1].length<=2?'h3':'h4';out.push('<'+tag+'>'+klInline(h[2],maths)+'</'+tag+'>');continue}
+  var li=/^([-*•]|\d+[.)])\s+(.*)$/.exec(ln);
+  if(li){out.push('<div class="kli">'+klEsc(li[1])+' '+klInline(li[2],maths)+'</div>');continue}
+  out.push('<div>'+klInline(ln,maths)+'</div>')}
+ return out.join('')}
+function klInline(t,maths){
+ var h=klEsc(t);
+ h=h.replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
+ h=h.replace(/__([^_]+)__/g,'<b>$1</b>');
+ h=h.replace(/(^|[^*])\*([^*\n]+)\*/g,'$1<i>$2</i>');
+ h=h.replace(/`([^`]+)`/g,'<code>$1</code>');
+ h=h.replace(/\u0001(\d+)\u0002/g,function(_,n){var m=maths[+n];return m?klMathHtml(m.tex,m.d):''});
+ return h}
+function klSetRich(el,text){if(!el)return;el.classList.add('klrich');el._klRaw=String(text==null?'':text);el.innerHTML=klRenderMd(el._klRaw);klEnsureKatex()}
+function klSetPlain(el,text){if(!el)return;el.classList.remove('klrich');el._klRaw=null;el.textContent=text}
+window.klRenderMd=klRenderMd;window.klTexHtml=klTexHtml;window.klSetRich=klSetRich;
 var _svData=null,_svMime='image/jpeg';
 function tlSolvePreview(inp){var f=inp.files&&inp.files[0];if(!f)return;
  var out=document.getElementById('tl-sv-out');
- if(!/^image\//.test(f.type||'')){out.textContent='Ye image file nahi hai. Sawal ki photo choose karein (JPG/PNG).';return}
- if(/heic|heif/i.test(f.type||'')||/\.hei[cf]$/i.test(f.name||'')){out.textContent='HEIC photo browser mein nahi khulti. Camera settings mein JPG choose karein ya screenshot le kar upload karein.';return}
- out.textContent='Photo tayyar ho rahi hai...';
+ if(!/^image\//.test(f.type||'')){klSetPlain(out,'Ye image file nahi hai. Sawal ki photo choose karein (JPG/PNG).');return}
+ if(/heic|heif/i.test(f.type||'')||/\.hei[cf]$/i.test(f.name||'')){klSetPlain(out,'HEIC photo browser mein nahi khulti. Camera settings mein JPG choose karein ya screenshot le kar upload karein.');return}
+ klSetPlain(out,'Photo tayyar ho rahi hai...');
  var url=URL.createObjectURL(f),im=new Image();
  im.onload=function(){try{
    var max=1600,scale=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight));
@@ -2013,40 +2119,47 @@ function tlSolvePreview(inp){var f=inp.files&&inp.files[0];if(!f)return;
    var dataUrl=cv.toDataURL('image/jpeg',0.85);
    _svData=dataUrl.split(',')[1];_svMime='image/jpeg';
    var pv=document.getElementById('tl-sv-img');pv.src=dataUrl;pv.style.display='block';
-   out.textContent='Photo ready hai. Ab "Hal Batao / Solve" dabayein.';
- }catch(e){out.textContent='Photo parhi nahi gayi. Dusri photo try karein.'}
+   klSetPlain(out,'Photo ready hai. Ab "Hal Batao / Solve" dabayein.');
+ }catch(e){klSetPlain(out,'Photo parhi nahi gayi. Dusri photo try karein.')}
   URL.revokeObjectURL(url)};
- im.onerror=function(){URL.revokeObjectURL(url);out.textContent='Photo khuli nahi. JPG/PNG photo try karein.'};
+ im.onerror=function(){URL.revokeObjectURL(url);klSetPlain(out,'Photo khuli nahi. JPG/PNG photo try karein.')};
  im.src=url}
 async function tlSolve(){var out=document.getElementById('tl-sv-out'),btn=document.getElementById('tl-sv-btn');
- if(!(window.S&&S.keys&&S.keys.length)){out.textContent='Pehle free Gemini key add karein — Home par "Free Gemini Key Guide" button hai, key Guide tab mein paste karein.';return}
+ if(!(window.S&&S.keys&&S.keys.length)){klSetPlain(out,'Pehle free Gemini key add karein — Home par "Free Gemini Key Guide" button hai, key Guide tab mein paste karein.');return}
  var q=document.getElementById('tl-sv-q').value.trim(),sub=document.getElementById('tl-sv-sub').value;
- if(!_svData&&!q){out.textContent='Pehle camera/gallery se sawal ki photo lein, ya sawal likhein.';return}
- btn.disabled=true;out.textContent='Klipzo Studio hal soch raha hai...';
- var prompt='You are a kind teacher. Subject: '+sub+'. Solve this question step by step in easy Roman Urdu mixed with simple English. First write the question you see, then steps, then final answer clearly. If image is unclear, say so honestly.'+(q?' Student note: '+q:'');
+ if(!_svData&&!q){klSetPlain(out,'Pehle camera/gallery se sawal ki photo lein, ya sawal likhein.');return}
+ btn.disabled=true;klSetPlain(out,'Klipzo Studio hal soch raha hai...');
+ var prompt='You are a kind teacher. Subject: '+sub+'. Solve this question step by step in easy Roman Urdu mixed with simple English. First write the question you see, then steps, then final answer clearly. Format maths in simple LaTeX: $...$ for inline maths and $$...$$ on its own line for final answers (example $$x^2+2x+1=(x+1)^2$$). Use markdown headings like ### Sawaal 1 and **Final Answer:** so it renders clearly. If image is unclear, say so honestly.'+(q?' Student note: '+q:'');
  var parts=[{text:prompt}];if(_svData)parts.push({inlineData:{mimeType:_svMime,data:_svData}});
  var lastErr='';
  try{
   for(var ki=0;ki<S.keys.length;ki++){
-   try{var d=await geminiCall(S.keys[ki],{contents:[{parts:parts}]},{timeout:90000,onStatus:function(m){out.textContent=m}});
+   try{var d=await geminiCall(S.keys[ki],{contents:[{parts:parts}]},{timeout:90000,onStatus:function(m){klSetPlain(out,m)}});
     var txt='';try{txt=d.candidates[0].content.parts.map(function(p){return p.text||''}).join('')}catch(e){}
-    out.textContent=txt.trim()||'Jawab khaali aaya. Photo saaf kar ke dobara try karein.';
+    if(txt.trim())klSetRich(out,txt.trim());else klSetPlain(out,'Jawab khaali aaya. Photo saaf kar ke dobara try karein.');
     lastErr='';break;
    }catch(e){lastErr=String(e&&e.message||e);if(/busy hai|free limit/i.test(lastErr))break}
   }
-  if(lastErr)out.textContent='Masla aa gaya: '+lastErr;
+  if(lastErr)klSetPlain(out,'Masla aa gaya: '+lastErr);
  }finally{btn.disabled=false}}
 var _askHist=[];
+function klAskBubble(log,who,body,rich){var d=document.createElement('div');d.className='askmsg';
+ var w=document.createElement('span');w.className='who';w.textContent=who+' ';d.appendChild(w);
+ var b=document.createElement('span');d.appendChild(b);log.appendChild(d);
+ if(rich)klSetRich(b,body);else b.textContent=body;
+ log.scrollTop=log.scrollHeight;return b}
 async function tlAsk(){var q=document.getElementById('tl-ask-q'),log=document.getElementById('tl-ask-log'),btn=document.getElementById('tl-ask-btn');
  var text=q.value.trim();if(!text)return;
- if(!(window.S&&S.keys&&S.keys.length)){log.textContent='Pehle free Gemini key add karein — Home par guide button hai, key Guide tab mein paste karein.';return}
- log.textContent+='\n\n🧑 Aap: '+text+'\n🤖 Klipzo: soch raha hoon...';q.value='';btn.disabled=true;
+ if(!(window.S&&S.keys&&S.keys.length)){klAskBubble(log,'🤖 Klipzo:','Pehle free Gemini key add karein — Home par guide button hai, key Guide tab mein paste karein.',false);return}
+ klAskBubble(log,'🧑 Aap:',text,false);
+ var pending=klAskBubble(log,'🤖 Klipzo:','soch raha hoon...',false);
+ q.value='';btn.disabled=true;
  try{var ctx=_askHist.slice(-6).join('\n');
-  var a=await gtext('Reply helpfully in the same language as the user (Roman Urdu if Roman Urdu).'+(ctx?'\nPrevious chat:\n'+ctx:'')+'\nUser: '+text,false,false);
+  var a=await gtext('Reply helpfully in the same language as the user (Roman Urdu if Roman Urdu). If maths is needed, format it in simple LaTeX: $...$ inline and $$...$$ for display/final answers. Use markdown headings/bold/lists when helpful.'+(ctx?'\nPrevious chat:\n'+ctx:'')+'\nUser: '+text,false,false);
   a=(a||'').trim()||'Jawab khaali aaya, dobara poochein.';
-  log.textContent=log.textContent.replace('soch raha hoon...',a);
+  klSetRich(pending,a);
   _askHist.push('User: '+text);_askHist.push('Klipzo: '+a);
- }catch(e){log.textContent=log.textContent.replace('soch raha hoon...','Masla: '+(e.message||e))}
+ }catch(e){klSetPlain(pending,'Masla: '+(e.message||e))}
  finally{btn.disabled=false;log.scrollTop=log.scrollHeight}}
 window.parentGo=parentGo;window.tlSolve=tlSolve;window.tlSolvePreview=tlSolvePreview;window.tlAsk=tlAsk;
 </script>

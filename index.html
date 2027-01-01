@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Klipzo Studio v115 — Professional AI Video Maker + Free Tools</title><meta name="description" content="Klipzo Studio: create original, copyright-free AI videos in minutes for TikTok, Reels, Shorts, Facebook and YouTube. Plans in PKR and USD."><meta property="og:title" content="Klipzo Studio"><meta property="og:description" content="One tap. Your full professional video is ready."><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#4F46E5"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" type="image/png" href="icon-192.png"><meta property="og:image" content="icon-512.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Klipzo Studio v117 — Professional AI Video Maker + Free Tools</title><meta name="description" content="Klipzo Studio: create original, copyright-free AI videos in minutes for TikTok, Reels, Shorts, Facebook and YouTube. Plans in PKR and USD."><meta property="og:title" content="Klipzo Studio"><meta property="og:description" content="One tap. Your full professional video is ready."><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#4F46E5"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" type="image/png" href="icon-192.png"><meta property="og:image" content="icon-512.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <style>
 :root{--bg:#F4F5FB;--card:#fff;--ink:#14162B;--mut:#6B7090;--line:#E3E5F2;--p1:#4F46E5;--p2:#9333EA;--acc:#F59E0B;--ok:#10B981;--bad:#EF4444;padding-top:env(safe-area-inset-top)}
 @media(prefers-color-scheme:dark){:root{--bg:#0D0F1F;--card:#171A33;--ink:#F1F2FA;--mut:#9CA0C3;--line:#2A2E52}}
@@ -608,10 +608,10 @@ body{padding-bottom:82px}
 <select id="s3lang" style="width:100%;font-size:18px;font-weight:800;padding:14px;border-radius:12px"><option>Roman Urdu</option><option>Urdu</option><option>English</option><option>Hindi</option><option>Arabic</option></select>
 <label for="s3shape" style="display:block;font-size:18px;font-weight:900;margin-top:14px">📐 Video Ratio</label>
 <select id="s3shape" style="width:100%;font-size:18px;font-weight:800;padding:14px;border-radius:12px"><option value="tall">9:16 — Short / TikTok / Reels / Shorts</option><option value="wide">16:9 — Long / YouTube</option></select>
-<label for="s3duration" style="display:block;font-size:18px;font-weight:900;margin-top:14px">⏱️ Video Duration</label>
-<select id="s3duration" style="width:100%;font-size:18px;font-weight:800;padding:14px;border-radius:12px"><option value="1" selected>1 Minute — 1 Part (sab se fast)</option><option value="2">2 Minute — Part 1, phir Part 2</option><option value="3">3 Minute — 3 Parts (1-1 minute)</option><option value="4">4 Minute — 4 Parts (1-1 minute)</option><option value="5">5 Minute — 5 Parts (1-1 minute)</option></select>
-<div id="s3optionsummary" style="margin-top:14px;background:#fff;color:#14532d;border-radius:12px;padding:12px;font-size:17px;font-weight:900">✅ Selected: Roman Urdu | 9:16 Short | 1 Minute</div>
-<p class="m" style="color:#dcfce7">Lambi video ek saath nahi bane gi — pehle Part 1 ready/save hoga, phir Part 2, phir Part 3. Is se time kam lage ga aur phone hang nahi hoga.</p>
+<label for="s3duration" style="display:block;font-size:18px;font-weight:900;margin-top:14px">⏱️ Complete Story Video Duration</label>
+<select id="s3duration" style="width:100%;font-size:18px;font-weight:800;padding:14px;border-radius:12px"><option value="complete" selected>🎬 Complete Story — poori kahani ek hi video mein (beginning, twist, ending)</option><option value="1">1 Minute — 1 Part (sab se fast)</option><option value="2">2 Minute — Part 1, phir Part 2</option><option value="3">3 Minute — 3 Parts (1-1 minute)</option><option value="4">4 Minute — 4 Parts (1-1 minute)</option><option value="5">5 Minute — 5 Parts (1-1 minute)</option></select>
+<div id="s3optionsummary" style="margin-top:14px;background:#fff;color:#14532d;border-radius:12px;padding:12px;font-size:17px;font-weight:900">✅ Selected: Roman Urdu | 9:16 Short | Complete Story (ek hi video)</div>
+<p class="m" style="color:#dcfce7">Complete Story mein poori kahani ek hi video mein bane gi. 2–5 minute select karein to pehle Part 1 ready/save hoga, phir Part 2, phir Part 3 — time kam lage ga aur phone hang nahi hoga.</p>
 </div>
 <div id="kl3d-flow"></div><div id="s3paidlock" style="border:2px solid #F59E0B;background:linear-gradient(135deg,#451a03,#7c2d12);color:#fff;border-radius:16px;padding:16px;margin:12px 0">
 <div style="font-size:22px;font-weight:900">👑 Shocking Story Topics — Sirf Paid Plan Mein</div>
@@ -625,13 +625,13 @@ body{padding-bottom:82px}
 <button class="btn" id="s3newtopics" onclick="kl3dNewTopics()" style="margin-top:14px;background:#F59E0B;color:#111827">🔄 New Topics — Naye 10 Topics Dikhao</button>
 <p class="m" id="s3topiccount" style="color:#ddd6fe;margin-top:8px"></p>
 </div>
-<label for="s3topic" style="font-size:18px;font-weight:900">✍️ Step 2 — Story Topic (ya upar se topic select karein)</label><textarea id="s3topic" rows="3" placeholder="e.g. Ek chhota larka khoya hua khilona dhoondta hai aur dost ki madad seekhta hai"></textarea>
+<label for="s3topic" style="display:block;width:100%;box-sizing:border-box;font-size:18px;font-weight:900;line-height:1.35;margin:16px 0 8px">✍️ Step 2 — Story Topic<br><span style="font-size:15px">(ya upar se topic select karein)</span></label><textarea id="s3topic" rows="3" style="display:block;width:100%;box-sizing:border-box;max-width:100%;clear:both" placeholder="e.g. Ek chhota larka khoya hua khilona dhoondta hai aur dost ki madad seekhta hai"></textarea>
 <p class="m">⚙️ Language, ratio aur duration upar Step 1 mein select karein — summary wahi show hogi.</p><div id="kl111-queue"></div>
 <p class="err" id="s3err"></p><p class="m" id="s3status"></p>
 <button class="btn" id="s3go" onclick="kl3dGo()">✅ Ready — Video Banana Start Karo</button>
 <button class="btn s" onclick="show('guide')">Gemini Key Guide</button>
 <p class="m">Video bantay hi khud <b>Save MP4</b> start hoga aur file phone ki <b>Gallery / Downloads</b> mein chali jayegi. Best result Chrome browser mein milega. Free key ki daily voice limit khatam ho to dusri key add karein ya kal try karein.</p></div>
-<div class="card" id="s3wrap" hidden style="padding:0;overflow:hidden"><iframe id="s3frame" title="Klipzo 3D Story preview" sandbox="allow-scripts allow-downloads allow-modals" style="width:100%;height:78vh;border:0;background:#07080d" referrerpolicy="no-referrer"></iframe></div>
+<div class="card" id="s3wrap" hidden style="padding:0;overflow:hidden"><iframe id="s3frame" title="Klipzo 3D Story preview" sandbox="allow-scripts allow-downloads allow-modals" style="width:100%;height:78vh;border:0;background:linear-gradient(160deg,#312e81,#7c3aed 55%,#db2777)" referrerpolicy="no-referrer"></iframe></div>
 </div>
 
 <div class="scr" id="tech">
@@ -2230,7 +2230,7 @@ function kl3dFixCall(name,args){
 /* v115: PEOPLE/scene auto-repair — "A is not in PEOPLE (or has no look)"
    wala error user ko kabhi nahi milega; naam wale keys A/B/C mein map,
    missing/string look safe default look se bhar diya jata hai. */
-function kl3dRepairPeople(PEOPLE,SCENES,PLACES){
+function kl3dRepairPeople(PEOPLE,SCENES,PLACES,FILM){
  var KEYS=['A','B','C'];
  var VOICES=['Kore','Aoede','Leda','Zephyr','Sulafat','Achernar','Vindemiatrix','Gacrux','Callirrhoe','Autonoe','Despina','Erinome','Laomedeia','Pulcherrima','Charon','Puck','Fenrir','Orus','Algieba','Algenib','Iapetus','Sadaltager','Enceladus','Umbriel','Rasalgethi','Alnilam','Schedar','Achird','Zubenelgenubi','Sadachbia'];
  var SKINS=['#b97a56','#c68863','#8d5a3b'],TOPS=['#0f766e','#ec4899','#78350f'];
@@ -2242,6 +2242,48 @@ function kl3dRepairPeople(PEOPLE,SCENES,PLACES){
    if(isObj(src[k])&&isObj(dst[k]))mergeLook(dst[k],src[k]);
    else if(src[k]!==undefined&&src[k]!==null&&src[k]!=='')dst[k]=src[k];
   });return dst;
+ }
+
+ /* v117 root fix: engine se pehle har value sanitize — ghalat music/enum/
+    color/number par engine kabhi crash nahi hoga. */
+ function clampNum(x,lo,hi,def){var n=parseFloat(x);return isFinite(n)?Math.max(lo,Math.min(hi,n)):def}
+ function safeColor(x,def){return /^#[0-9a-fA-F]{6}$/.test(String(x||''))?String(x):def}
+ function safeEnum(x,list,def){x=String(x||'').toLowerCase();return list.indexOf(x)>-1?x:def}
+ if(isObj(FILM)){
+  FILM.shape=(FILM.shape==='wide')?'wide':'tall';
+  FILM.title=String(FILM.title||'Klipzo Story').slice(0,80)||'Klipzo Story';
+  FILM.music=safeEnum(FILM.music,['warm','happy','sad','mystery','tense','wonder','funny','epic'],'mystery');
+  if(FILM.musicVolume!==undefined)FILM.musicVolume=clampNum(FILM.musicVolume,0,1,.7);
+ }
+ function sanitizeLook(look,i){
+  var d=defLook(i);
+  look.skin=safeColor(look.skin,d.skin);
+  ['body','face','nose','eyes','brows','mouth','hair'].forEach(function(sec){
+   if(!isObj(look[sec]))look[sec]=d[sec];
+   Object.keys(d[sec]).forEach(function(k){
+    if(k==='color')look[sec][k]=safeColor(look[sec][k],d[sec][k]);
+    else if(k==='lashes')look[sec][k]=!!look[sec][k];
+    else look[sec][k]=clampNum(look[sec][k],0,2.5,d[sec][k]);
+   });
+  });
+  look.beard=safeEnum(look.beard,['none','mustache','goatee','short','long'],d.beard);
+  look.glasses=safeEnum(look.glasses,['none','round','sun'],'none');
+  if(!isObj(look.hat))look.hat=d.hat;
+  look.hat.kind=safeEnum(look.hat.kind,['none','cap','beanie','turban','cowboy','chef','helmet'],'none');
+  look.hat.color=safeColor(look.hat.color,'#ffffff');
+  if(look.hat.color2!==undefined)look.hat.color2=safeColor(look.hat.color2,look.hat.color);
+  if(!isObj(look.top))look.top=d.top;
+  look.top.kind=safeEnum(look.top.kind,['tshirt','kurta','dress','robe','hoodie','suit','overalls','sweater'],d.top.kind);
+  look.top.color=safeColor(look.top.color,d.top.color);
+  look.top.color2=safeColor(look.top.color2,d.top.color2);
+  look.top.pattern=safeEnum(look.top.pattern,['none','stripes','checks','dots','zigzag'],'none');
+  if(!isObj(look.bottom))look.bottom=d.bottom;
+  look.bottom.kind=safeEnum(look.bottom.kind,['trousers','shorts'],'trousers');
+  look.bottom.color=safeColor(look.bottom.color,d.bottom.color);
+  if(!isObj(look.shoes))look.shoes=d.shoes;
+  look.shoes.kind=safeEnum(look.shoes.kind,['shoes','boots','barefoot','slippers'],'shoes');
+  look.shoes.color=safeColor(look.shoes.color,d.shoes.color);
+  return look;
  }
  var entries=[];
  if(Array.isArray(PEOPLE))PEOPLE.forEach(function(p,i){if(isObj(p))entries.push([String(i),p])});
@@ -2267,7 +2309,7 @@ function kl3dRepairPeople(PEOPLE,SCENES,PLACES){
    if(p[f]!==undefined)topLevel[f]=p[f];
   });
   mergeLook(look,topLevel);
-  p.look=look;
+  p.look=sanitizeLook(look,i);
   if(!p.style)p.style=p.name||('Character '+key);
   var v=p['voi'+'ce'];
   if(VOICES.indexOf(v)<0||usedVoices[v]){
@@ -2295,6 +2337,23 @@ function kl3dRepairPeople(PEOPLE,SCENES,PLACES){
  var FEEL=['calm','happy','laugh','love','proud','sly','sad','cry','scared','shock','worried','angry','serious','tired','think','disgust'];
  var DO=['talk','explain','ask','shrug','point','stop','hip','hips','fists','up','cheer','wave','chest','heart','mouth','cheek','hush','pray','give','offer','reach','grab','show','palm','hug','back','lap','eyes','rest'];
  if(!Array.isArray(SCENES)||!SCENES.length)SCENES=[{place:placeKeys[0]||'P1',at:{},beats:[]}];
+
+ /* v117: places light/room/build sanitize */
+ if(isObj(PLACES))Object.keys(PLACES).forEach(function(pk){
+  var pl=PLACES[pk];if(!isObj(pl))pl=PLACES[pk]={};
+  if(!isObj(pl.light))pl.light={};
+  pl.light.key=safeColor(pl.light.key,'#ffffff');
+  pl.light.fill=safeColor(pl.light.fill,'#bcd7ff');
+  pl.light.rim=safeColor(pl.light.rim,'#ffd9a0');
+  pl.light.keyPower=clampNum(pl.light.keyPower,.2,4,1.9);
+  pl.light.fillPower=clampNum(pl.light.fillPower,0,2,.42);
+  pl.light.rimPower=clampNum(pl.light.rimPower,0,4,1.5);
+  if(!(Array.isArray(pl.light.from)&&pl.light.from.length===3&&pl.light.from.every(function(x){return isFinite(+x)})))pl.light.from=[-.5,.75,1];
+  else pl.light.from=pl.light.from.map(function(x){return clampNum(x,-3,3,0)});
+  if(!(Array.isArray(pl.room)&&pl.room.length===5&&pl.room.every(function(x){return isFinite(+x)})))pl.room=[-3,3,3,-2.2,5];
+  else pl.room=pl.room.map(function(x){return clampNum(x,-8,8,0)});
+  if(typeof pl.build!=='function')pl.build=function(K){K.floor(7,6,'#c9a876',[0,0,0]);K.wall([-3,-2.2],[3,-2.2],3,'#f3e2c7');K.box([1.6,.08,.8],'#8a5a33',[0,.78,-1.2],[0,0,0]);K.ball(.28,'#e2543e',[1.4,.28,-.8]);K.lamp('#ffd9a0',14,[0,2.4,.4],7);};
+ });
  SCENES.forEach(function(sc,si){
   if(!isObj(sc))return;
   if(placeKeys.indexOf(sc.place)<0)sc.place=placeKeys[0]||'P1';
@@ -2307,10 +2366,36 @@ function kl3dRepairPeople(PEOPLE,SCENES,PLACES){
   sc.at=at;
   if(sc.sit&&isObj(sc.sit)){var sit={};Object.keys(sc.sit).forEach(function(k){var nk=mapKey(k,null);if(nk)sit[nk]=sc.sit[k];});sc.sit=sit;}
   if(sc.feel&&isObj(sc.feel)){var fl={};Object.keys(sc.feel).forEach(function(k){var nk=mapKey(k,null);if(nk&&FEEL.indexOf(sc.feel[k])>-1)fl[nk]=sc.feel[k];});sc.feel=fl;}
+  /* v116: sfx/music/sound auto-repair — ghalat naam par engine error na de */
+  var SFX=['door','pop','coin','sparkle','whoosh','glass','thud','paper','clap','splash','gulp','horn','bird','tick','knock','heartbeat','hit','scream','sting','creak','steps','whisper','breath','thunder','slam','bell','drip','rise','static','lullaby'];
+  var SFX_ALIAS={doorbell:'bell',door_bell:'bell',knocking:'knock',footsteps:'steps',step:'steps',walking:'steps',rain:'splash',water:'splash',laugh:'pop',laughing:'pop',giggle:'pop',cry:'whisper',crying:'whisper',wind:'whoosh',magic:'sparkle',chime:'bell',phone:'bell',ring:'bell',alarm:'bell',explosion:'thunder',boom:'thunder',crash:'glass',break:'glass',eat:'gulp',drink:'gulp',car:'horn',traffic:'horn',clock:'tick',heart:'heartbeat',breathing:'breath',sigh:'breath',snore:'breath',music:'lullaby',song:'lullaby',noise:'static',tv:'static'};
+  function fixSfxName(x){var n=String(x||'').toLowerCase().trim().replace(/[\s-]+/g,'_');if(SFX.indexOf(n)>-1)return n;if(SFX_ALIAS[n])return SFX_ALIAS[n];var first=n.split('_')[0];return SFX.indexOf(first)>-1?first:(SFX_ALIAS[first]||null)}
+  function fixSfx(v){
+   if(v===undefined||v===null)return undefined;
+   if(typeof v==='string'){var one=fixSfxName(v);return one?[[one]]:undefined}
+   if(Array.isArray(v)){
+    if(typeof v[0]==='string'&&typeof v[1]==='number'){var nm=fixSfxName(v[0]);return nm?[[nm,Math.max(0,Math.min(5,+v[1]||0)),isFinite(+v[2])?Math.max(0,Math.min(2,+v[2])):1]]:undefined}
+    var out=[];v.forEach(function(item){
+     if(typeof item==='string'){var a=fixSfxName(item);if(a)out.push([a])}
+     else if(Array.isArray(item)){var b=fixSfxName(item[0]);if(b)out.push([b,Math.max(0,Math.min(5,+item[1]||0)),isFinite(+item[2])?Math.max(0,Math.min(2,+item[2])):1])}
+     else if(isObj(item)){var c=fixSfxName(item.name||item.sfx||item.sound);if(c)out.push([c,Math.max(0,Math.min(5,+(item.at||item.delay)||0)),1])}
+    });return out.length?out:undefined;
+   }
+   if(isObj(v)){var d=fixSfxName(v.name||v.sfx||v.sound);return d?[[d,Math.max(0,Math.min(5,+(v.at||v.delay)||0)),1]]:undefined}
+   return undefined;
+  }
+  var MUSIC=['warm','happy','sad','mystery','tense','wonder','funny','epic'];
+  var SOUND=['none','room','night','birds','wind','rain','river','crowd','fire'];
+  if(sc.music!==undefined&&MUSIC.indexOf(String(sc.music).toLowerCase())<0)sc.music='mystery';else if(sc.music)sc.music=String(sc.music).toLowerCase();
+  if(sc.sound!==undefined&&SOUND.indexOf(String(sc.sound).toLowerCase())<0)sc.sound='room';else if(sc.sound)sc.sound=String(sc.sound).toLowerCase();
+  if(sc.sfx!==undefined){var _ss=fixSfx(sc.sfx);if(_ss)sc.sfx=_ss;else delete sc.sfx;}
+  Object.keys(PLACES||{}).forEach(function(pk){var pl=PLACES[pk];if(isObj(pl)&&pl.sound!==undefined){pl.sound=SOUND.indexOf(String(pl.sound).toLowerCase())>-1?String(pl.sound).toLowerCase():'room'}});
+  sc._fixSfx=fixSfx;
   if(sc.hold&&isObj(sc.hold)){var hd={};Object.keys(sc.hold).forEach(function(k){var nk=mapKey(k,null);if(nk)hd[nk]=sc.hold[k];});sc.hold=hd;}
   if(!Array.isArray(sc.beats))sc.beats=[];
   sc.beats.forEach(function(b,bi){
    if(!isObj(b))return;
+   if(b['s'+'ay']!==undefined){b['s'+'ay']=String(b['s'+'ay']||'').slice(0,220);b.cap=String(b.cap||b['s'+'ay']).slice(0,220);if(!b['s'+'ay'])delete b['s'+'ay'];}
    if(b.who!==undefined||b['s'+'ay']!==undefined){
     b.who=mapKey(b.who,KEYS[bi%Object.keys(out).length]);
     var other=Object.keys(out).filter(function(k){return k!==b.who})[0]||b.who;
@@ -2321,9 +2406,13 @@ function kl3dRepairPeople(PEOPLE,SCENES,PLACES){
     if(b.do&&DO.indexOf(b.do)<0)b.do='talk';
     if(b.shot&&!/^(close|medium|react):[ABC]$/.test(b.shot)&&!/^two:[ABC]\+[ABC]$/.test(b.shot)&&b.shot!=='wide')delete b.shot;
     if(b.go&&!(Array.isArray(b.go)&&b.go.length>=2))delete b.go;
+    if(b.sfx!==undefined){var _bs=sc._fixSfx?sc._fixSfx(b.sfx):undefined;if(_bs)b.sfx=_bs;else delete b.sfx;}
+    if(b.music!==undefined&&['warm','happy','sad','mystery','tense','wonder','funny','epic'].indexOf(String(b.music).toLowerCase())<0)delete b.music;
+    if(b.sound!==undefined&&['none','room','night','birds','wind','rain','river','crowd','fire'].indexOf(String(b.sound).toLowerCase())<0)delete b.sound;
    }
   });
  });
+ SCENES.forEach(function(sc){if(sc)delete sc._fixSfx});
  return{PEOPLE:out,SCENES:SCENES,PLACES:PLACES};
 }
 function kl3dNormalize(story,shape){
@@ -2362,7 +2451,22 @@ function kl3dNormalize(story,shape){
   out+=story.slice(i,m.index)+"K."+m[1]+"("+kl3dFixCall(m[1],args).join(",")+")";
   i=end+1;re.lastIndex=end+1}
  out+=story.slice(i);
- if(out.indexOf('kl3dRepairPeople(PEOPLE,SCENES,PLACES)')<0)out+='\n;try{'+kl3dRepairPeople.toString()+'var _klr=kl3dRepairPeople(PEOPLE,SCENES,PLACES);Object.keys(PEOPLE).forEach(function(k){delete PEOPLE[k]});Object.keys(_klr.PEOPLE).forEach(function(k){PEOPLE[k]=_klr.PEOPLE[k]});var _sc=_klr.SCENES.slice();SCENES.length=0;_sc.forEach(function(x){SCENES.push(x)});}catch(e){}';
+ /* v117: unknown K.xxx() call par story reject/retry nahi hogi — woh call
+    khud hata di jati hai, baqi place normal banta hai. */
+ (function(){
+  var allowed={floor:1,wall:1,box:1,ball:1,post:1,ring:1,tube:1,text:1,lamp:1,sky:1};
+  var res='',pos=0,re2=/\bK\.([A-Za-z_$][\w$]*)\s*\(/g,mm;
+  while((mm=re2.exec(out))!==null){
+   if(allowed[mm[1]])continue;
+   var open=out.indexOf('(',mm.index),end=kl3dCallEnd(out,open);
+   if(end<0)break;
+   res+=out.slice(pos,mm.index);pos=end+1;
+   if(out[pos]===';')pos++;
+   re2.lastIndex=pos;
+  }
+  out=res+out.slice(pos);
+ })();
+ if(out.indexOf('kl3dRepairPeople(PEOPLE,SCENES,PLACES,FILM)')<0)out+='\n;try{'+kl3dRepairPeople.toString()+'var _klr=kl3dRepairPeople(PEOPLE,SCENES,PLACES,FILM);Object.keys(PEOPLE).forEach(function(k){delete PEOPLE[k]});Object.keys(_klr.PEOPLE).forEach(function(k){PEOPLE[k]=_klr.PEOPLE[k]});var _sc=_klr.SCENES.slice();SCENES.length=0;_sc.forEach(function(x){SCENES.push(x)});}catch(e){}';
  return out}
 function kl3dCheckCalls(story,errs){
  var allowed=["floor","wall","box","ball","post","ring","tube","text","lamp","sky"];
@@ -2527,18 +2631,18 @@ async function kl3dGo(){
  if(!S.keys.length){err.textContent="Pehle apni free Gemini key add karein.";show("guide");return}
  btn.disabled=true;var prev="",errs=[];
  try{
-  for(var attempt=1;attempt<=5;attempt++){
+  for(var attempt=1;attempt<=3;attempt++){
    st.textContent="Story likhi ja rahi hai...";
    var out=await gtext(kl3dPrompt(topic,lang,shape,prev,errs),false,false);
    var story=String(out||"").replace(/^```(?:js|javascript)?\s*/i,"").replace(/```\s*$/,"").trim();
    var start=story.indexOf("const FILM");if(start>0)story=story.slice(start);
    story=kl3dNormalize(story,shape);errs=kl3dValidate(story,shape);prev=story;
    if(!errs.length){KL3D.story=story;break}
-   if(attempt===5){story=kl3dNormalize(kl3dFallbackStory(topic,lang,shape,null),shape);errs=kl3dValidate(story,shape);if(!errs.length){KL3D.story=story;break}throw new Error("Story abhi nahi ban saki. Internet check karke dobara Ready dabayein.");}
+   if(attempt===3){story=kl3dNormalize(kl3dFallbackStory(topic,lang,shape,null),shape);errs=kl3dValidate(story,shape);if(!errs.length){KL3D.story=story;break}throw new Error("Story abhi nahi ban saki. Internet check karke dobara Ready dabayein.");}
    st.textContent="Story check mein masla mila, khud theek kar raha hoon...";
   }
   $("s3wrap").hidden=false;KL3D.ready=false;KL3D.waiting=true;
-  var f=$("s3frame");f.src="story3d.html?v=115&t="+Date.now();
+  var f=$("s3frame");f.src="story3d.html?v=117&t="+Date.now();
   st.textContent="3D duniya ban rahi hai...";
   setTimeout(function(){if(KL3D.waiting&&KL3D.story)kl3dSend()},2500);
  }catch(e){err.textContent=e.message||String(e);st.textContent=""}
@@ -2546,7 +2650,7 @@ async function kl3dGo(){
 </script>
 <script>
 /* ===== v75: Students / Islam (ads off) / Games / external ad gate / auto-update ===== */
-window.KLIPZO_VERSION=115;
+window.KLIPZO_VERSION=117;
 var V75_ISLAM=['prayer','hijri','tasbeeh','dua','qibla','names','quran'];
 var _v75ToolOpen=toolOpen;
 toolOpen=function(id){_v75ToolOpen(id);window.__islamOpen=V75_ISLAM.indexOf(id)>-1;if(window.applyAds)applyAds();
@@ -3441,7 +3545,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   return 'youngMale';
  }
  function voicesFor(x){return VOICE_GROUPS[voiceGroupFor(x)].voices}
- window.KL111={parts:1,running:false,stop:false,current:0,statuses:[],prefetch:null};
+ window.KL111={parts:1,running:false,stop:false,current:0,statuses:[],prefetch:null,complete:true};
  function $(id){return document.getElementById(id)}
  function esc(x){return String(x||'').replace(/[&<>\"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
  function paid(){return typeof kl3dPaid==='function'&&kl3dPaid()}
@@ -3450,14 +3554,15 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  function allVoices(){return cast().length>0&&cast().every(function(c){return !!c.selVoice})&&new Set(cast().map(function(c){return c.selVoice})).size===cast().length}
  function status(t){var e=$('s3status');if(e)e.textContent=t}
  function err(t){var e=$('s3err');if(e)e.textContent=t||''}
- function partsVal(){var d=$('s3duration');return Math.max(1,Math.min(5,parseInt(d&&d.value||'1',10)||1))}
+ function durationMode(){var d=$('s3duration');return d?d.value:'complete'}
+ function partsVal(){if(durationMode()==='complete')return 1;return Math.max(1,Math.min(5,parseInt(durationMode()||'1',10)||1))}
  function renderQueue(){
   var q=$('kl111-queue');if(!q)return;
   if(!window.KL111.statuses.length){q.innerHTML='';return}
   q.innerHTML='<div class="kl-step"><h3>🎬 Parts Progress</h3><div class="kl111-parts">'+window.KL111.statuses.map(function(st,i){
    var cls=st.state==='done'?'done':st.state==='fail'?'fail':st.state==='run'?'run':'';
    var icon=st.state==='done'?'✅':st.state==='fail'?'❌':st.state==='run'?'⏳':'⚪';
-   return '<div class="kl111-part '+cls+'"><span>'+icon+' Part '+(i+1)+' / '+window.KL111.statuses.length+'</span><small>'+esc(st.text)+'</small></div>';
+   return '<div class="kl111-part '+cls+'"><span>'+icon+' '+(window.KL111.complete?'🎬 Complete Story':'Part '+(i+1)+' / '+window.KL111.statuses.length)+'</span><small>'+esc(st.text)+'</small></div>';
   }).join('')+'</div>'+(window.KL111.running?'<button class="btn s" type="button" id="kl111-stop" style="margin-top:12px">⏹ Queue Roko</button>':'')+'</div>';
   var b=$('kl111-stop');if(b)b.onclick=function(){window.KL111.stop=true;status('Queue ruk rahi hai — jo part chal raha hai woh ruk jayega.');var f=$('s3frame');if(f)f.src='about:blank';if(window.KL111._reject)window.KL111._reject(new Error('User ne queue roki'))};
  }
@@ -3489,7 +3594,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    });
   }
   html+='</div>';
-  html+='<div class="kl-step"><h3>4️⃣ Ready — Video Banana Start Karo</h3><p class="m" style="color:#e0e7ff">Neeche language, shape aur video length select karein. 5 minute chahiye to 5 parts banein ge: pehle Part 1 ready/save, phir Part 2, phir Part 3 — har part taqreeban 1 minute.</p>';
+  html+='<div class="kl-step"><h3>4️⃣ Ready — Video Banana Start Karo</h3><p class="m" style="color:#e0e7ff">Upar Step 1 mein language, ratio aur Complete Story duration select karein. Complete Story = poori kahani ek hi video. 5 minute chahiye to 5 parts banein ge: pehle Part 1 ready/save, phir Part 2, phir Part 3.</p>';
   if(allLooks()&&allVoices())html+='<div class="kl110-summary">✅ Sab ready hai:<br>'+c.map(function(x){return esc(x.name)+' — '+esc(x.looks[x.selLook].label)+' — '+esc(x.selVoice)+' voice'}).join('<br>')+'</div>';
   html+='<button class="btn" type="button" id="kl111-ready" style="margin-top:14px;background:#22c55e;color:#052e16;font-size:18px">✅ Ready — Video Banana Start Karo</button></div>';
   flow.innerHTML=html;
@@ -3518,6 +3623,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  };
  window.kl3dRenderFlow=render;
  function partTopic(base,part,total){
+  if(total===1&&durationMode()==='complete')return base+'\nCOMPLETE STORY in ONE video: full beginning, problem, shocking safe twist and kind ending in this single video — no Part 1, no cliffhanger, no continuation. Override the usual length: 14-18 short dialogue lines, about 75-100 seconds. FILM title must NOT end with Part. Same exact characters, names, looks and voices.';
   if(total===1)return base;
   var arc=part===1?'This is Part 1 of '+total+': strong shocking hook and beginning only, end on a cliffhanger question.':
    part===total?'This is final Part '+part+' of '+total+': continue directly from previous part, reveal the secret, shocking safe twist and kind ending.':
@@ -3531,43 +3637,95 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   c.forEach(function(x){if(voices.indexOf(x.selVoice)<0)errs.push(x.name+' ki selected voice '+x.selVoice+' use nahi hui')});
   return errs;
  }
+ function forceCastVoices(story){
+  var c=cast(),i=0;
+  return String(story||'').replace(/voice\s*:\s*['"][^'"]+['"]/g,function(m){
+   if(i<c.length&&c[i].selVoice)return "voice:'"+c[i++].selVoice+"'";
+   i++;return m;
+  });
+ }
  async function genStory(part,total,base,lang,shape){
   var prev='',errs=[];
-  for(var attempt=1;attempt<=5;attempt++){
-   status('Part '+part+'/'+total+' ki story likhi ja rahi hai...');
+  for(var attempt=1;attempt<=3;attempt++){
+   status(durationMode()==='complete'?'Complete story likhi ja rahi hai...':'Part '+part+'/'+total+' ki story likhi ja rahi hai...');
    var out=await gtext(kl3dPrompt(partTopic(base,part,total),lang,shape,prev,errs),false,true);
    var story=String(out||'').replace(/^```(?:js|javascript)?\s*/i,'').replace(/```\s*$/,'').trim();
    var start=story.indexOf('const FILM');if(start>0)story=story.slice(start);
-   story=kl3dNormalize(story,shape);
+   story=kl3dNormalize(forceCastVoices(story),shape);
    errs=kl3dValidate(story,shape).concat(exactCastErrors(story));
    prev=story;
    if(!errs.length)return story;
-   if(attempt===5){story=kl3dNormalize(kl3dFallbackStory(base,lang,shape,cast()),shape);errs=kl3dValidate(story,shape).concat(exactCastErrors(story));if(!errs.length)return story;throw new Error('Part '+part+' abhi nahi ban saka. Internet check karke dobara Ready dabayein.');}
-   status('Part '+part+' check mein masla mila, khud theek kar raha hoon...');
+   if(attempt===3){story=kl3dNormalize(kl3dFallbackStory(base,lang,shape,cast()),shape);errs=kl3dValidate(story,shape).concat(exactCastErrors(story));if(!errs.length)return story;throw new Error('Part '+part+' abhi nahi ban saka. Internet check karke dobara Ready dabayein.');}
+   status('Story check mein masla mila, khud theek kar raha hoon...');
   }
  }
  function loadPart(part,total,story){
   return new Promise(function(resolve,reject){
-   var done=false;
-   var timer=setTimeout(function(){finish(new Error('Part '+part+' mein bohat time lag gaya. Internet/key check karke dobara try karein.'))},15*60*1000);
-   function finish(e,val){if(done)return;done=true;clearTimeout(timer);window.removeEventListener('message',onMsg);window.KL111._reject=null;e?reject(e):resolve(val)}
+   var done=false,attempt=0,lastActivity=Date.now(),started=Date.now(),saving=false,usedFallback=false,currentStory=story;
+   var tick=setInterval(check,5000);
+   function finish(e,val){if(done)return;done=true;clearInterval(tick);window.removeEventListener('message',onMsg);window.KL111._reject=null;e?reject(e):resolve(val)}
    window.KL111._reject=function(e){finish(e)};
+   function partStatus(text){if(window.KL111.statuses[part-1]){window.KL111.statuses[part-1]={state:'run',text:text};renderQueue()}}
+   function loadFrame(){
+    attempt++;lastActivity=Date.now();saving=false;
+    window.KL3D.story=currentStory;window.KL3D.ready=false;window.KL3D.waiting=true;
+    $('s3wrap').hidden=false;
+    var f=$('s3frame');f.src='story3d.html?v=117&part='+part+'&try='+attempt+'&t='+Date.now();
+    partStatus(attempt>1?'Dobara try ho raha hai — voices + video save':'Voices + video save ho rahi hai');
+    status('Part '+part+'/'+total+' — 3D duniya aur voices ban rahi hain'+(attempt>1?' (dobara try)':'')+', phir video khud Gallery/Downloads mein save hogi.');
+    setTimeout(function(){if(!done&&window.KL3D.waiting&&window.KL3D.story)kl3dSend()},2500);
+   }
+   function retryOrFail(reason){
+    if(done)return;
+    if(window.KL111.stop){finish(new Error('Queue rok di gayi.'));return}
+    if(attempt<2){status('Video ruk gayi thi, khud dobara try ho raha hai...');loadFrame();return}
+    finish(new Error('Part '+part+' abhi nahi ban saka. Internet/key check karke dobara Ready dabayein.'));
+   }
+   function check(){
+    if(done)return;
+    var idle=Math.round((Date.now()-lastActivity)/1000),elapsed=Math.round((Date.now()-started)/1000);
+    if(elapsed>10*60){retryOrFail('timeout');return}
+    if(idle>=150){retryOrFail('stuck');return}
+    if(idle>=20)partStatus((saving?'Video save ho rahi hai':'Voices ban rahi hain')+' — '+elapsed+' sec ho gaye, intezar karein');
+   }
    function onMsg(ev){
     var f=$('s3frame');if(!f||ev.source!==f.contentWindow||!ev.data)return;
-    if(ev.data.type==='klipzo3d-saved')finish(null,ev.data.message||('Part '+part+'.mp4'));
-    if(ev.data.type==='klipzo3d-error')finish(new Error('Part '+part+' error: '+(ev.data.message||'dobara try karein')));
+    if(ev.data.type==='klipzo3d-file'&&ev.data.blob){
+     try{
+      var a=document.createElement('a');a.href=URL.createObjectURL(ev.data.blob);a.download=ev.data.message||('klipzo-story-part'+part+'.mp4');
+      document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},6000);
+     }catch(e){}
+     finish(null,ev.data.message||('Part '+part+'.mp4'));return;
+    }
+    if(ev.data.type==='klipzo3d-saved'){finish(null,ev.data.message||('Part '+part+'.mp4'));return}
+    if(ev.data.type==='klipzo3d-progress'){lastActivity=Date.now();saving=true;partStatus('Video save ho rahi hai — '+Math.round(ev.data.percent||0)+'%');return}
+    if(ev.data.type==='klipzo3d-status'){
+     lastActivity=Date.now();var m=String(ev.data.message||'');
+     if(/save ho rahi|Saving video/i.test(m))saving=true;
+     if(/Making voice/i.test(m))partStatus(m.replace('Making voice','Voice ban rahi hai'));
+     else if(m)partStatus(m.slice(0,90));
+     return;
+    }
+    if(ev.data.type==='klipzo3d-error'){
+     var msg=String(ev.data.message||'');
+     /* v116: sfx/scene jaisi technical story ghalti par safe fallback story se khud retry */
+     if(!usedFallback&&/sfx|scene|PEOPLE|PLACES|does not exist|not in|Story/i.test(msg)){
+      usedFallback=true;attempt=0;
+      try{currentStory=kl3dNormalize(kl3dFallbackStory($('s3topic').value.trim(),$('s3lang').value,$('s3shape').value,cast()),$('s3shape').value)}catch(e){}
+      status('Part '+part+' ki story mein masla mila, safe story se khud dobara ban raha hai...');
+      loadFrame();return;
+     }
+     if(/key|Google cannot|free voices/i.test(msg)){finish(new Error('Part '+part+': '+msg));return}
+     retryOrFail(msg);
+    }
    }
    window.addEventListener('message',onMsg);
-   window.KL3D.story=story;window.KL3D.ready=false;window.KL3D.waiting=true;
-   $('s3wrap').hidden=false;
-   var f=$('s3frame');f.src='story3d.html?v=115&part='+part+'&t='+Date.now();
-   status('Part '+part+'/'+total+' — 3D duniya aur voices ban rahi hain, phir video khud Gallery/Downloads mein save hogi.');
-   setTimeout(function(){if(!done&&window.KL3D.waiting&&window.KL3D.story)kl3dSend()},2500);
+   loadFrame();
   });
  }
  async function runQueue(){
   var total=partsVal(),base=$('s3topic').value.trim(),lang=$('s3lang').value,shape=$('s3shape').value;
-  window.KL111.parts=total;window.KL111.running=true;window.KL111.stop=false;
+  window.KL111.parts=total;window.KL111.complete=(durationMode()==='complete');window.KL111.running=true;window.KL111.stop=false;
   window.KL111.statuses=[];for(var i=0;i<total;i++)window.KL111.statuses.push({state:'wait',text:'Intezar'});
   renderQueue();
   var nextStory=null;
@@ -3575,7 +3733,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    for(var part=1;part<=total;part++){
     if(window.KL111.stop)throw new Error('Queue rok di gayi.');
     window.KL111.current=part;
-    window.KL111.statuses[part-1]={state:'run',text:'Story ban rahi hai'};renderQueue();
+    window.KL111.statuses[part-1]={state:'run',text:window.KL111.complete?'Complete story ban rahi hai':'Story ban rahi hai'};renderQueue();
     var story=nextStory?await nextStory:await genStory(part,total,base,lang,shape);
     nextStory=null;
     if(window.KL111.stop)throw new Error('Queue rok di gayi.');
@@ -3585,7 +3743,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     if(part<total){nextStory=genStory(part+1,total,base,lang,shape);nextStory.catch(function(){})}
     var file=await saving;
     window.KL111.statuses[part-1]={state:'done',text:'Gallery/Downloads: '+file};renderQueue();
-    status('✅ Part '+part+'/'+total+' ready aur save ho gaya'+(part<total?' — ab Part '+(part+1)+' start ho raha hai.':' — tamam parts complete!'));
+    status(window.KL111.complete?'✅ Complete story ready aur Gallery/Downloads mein save ho gayi!':'✅ Part '+part+'/'+total+' ready aur save ho gaya'+(part<total?' — ab Part '+(part+1)+' start ho raha hai.':' — tamam parts complete!'));
    }
   }catch(e){
    var cur=window.KL111.current||1;
@@ -3611,11 +3769,11 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   runQueue();
  };
  var btn=$('s3go');if(btn){btn.textContent='✅ Ready — Video Banana Start Karo';btn.onclick=function(){window.kl3dGo()}}
- var dur=$('s3duration');if(dur)dur.onchange=function(){window.KL111.parts=partsVal();status(dur.value==='1'?'1 minute ki video — 1 part bane ga.':dur.value+' minute ki video — '+dur.value+' parts banein ge, har part taqreeban 1 minute, ek ke baad ek save hoga.')};
+ var dur=$('s3duration');if(dur)dur.onchange=function(){window.KL111.parts=partsVal();window.KL111.complete=(dur.value==='complete');status(dur.value==='complete'?'🎬 Complete Story select hai — poori kahani ek hi video mein bane gi.':dur.value==='1'?'1 minute ki video — 1 part bane ga.':dur.value+' minute ki video — '+dur.value+' parts banein ge, har part taqreeban 1 minute, ek ke baad ek save hoga.')};
  render();
  /* purane intervals flow overwrite karein to foran wapas apna flow */
  setInterval(function(){var f=$('kl3d-flow');if(f&&!$('kl111-ready')&&!$('kl111-manual'))render()},1200);
- window.KL111_TEST={render:render,allLooks:allLooks,allVoices:allVoices,exactCastErrors:exactCastErrors,partTopic:partTopic,partsVal:partsVal,voiceGroupFor:voiceGroupFor,voicesFor:voicesFor,VOICE_GROUPS:VOICE_GROUPS};
+ window.KL111_TEST={render:render,allLooks:allLooks,allVoices:allVoices,exactCastErrors:exactCastErrors,partTopic:partTopic,partsVal:partsVal,durationMode:durationMode,forceCastVoices:forceCastVoices,voiceGroupFor:voiceGroupFor,voicesFor:voicesFor,VOICE_GROUPS:VOICE_GROUPS};
 })();
 </script>
 
@@ -3717,7 +3875,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   c.forEach(function(x){
    lines.push(x.name+': image '+(x.selLook>-1?x.looks[x.selLook].label:'select karni hai')+' | voice '+(x.selVoice||'select karni hai'));
   });
-  lines.push('Language: '+(lang?lang.value:'Roman Urdu')+' | Shape: '+(shape&&shape.value==='wide'?'16:9 Long':'9:16 Short')+' | Length: '+(dur?dur.value:'1')+' minute ('+(dur?dur.value:'1')+' part, har part taqreeban 1 minute)');
+  lines.push('Language: '+(lang?lang.value:'Roman Urdu')+' | Shape: '+(shape&&shape.value==='wide'?'16:9 Long':'9:16 Short')+' | Duration: '+(dur&&dur.value==='complete'?'Complete Story — poori kahani ek hi video mein':(dur?dur.value:'1')+' minute ('+(dur?dur.value:'1')+' part, har part taqreeban 1 minute)'));
   lines.push('Family-safe shocking twist, khoon/khatarnaak manzar nahi, aakhir mein achha paighaam. Har character wahi naam, wahi image aur wahi voice rakhe.');
   return lines.join('\n');
  }
@@ -3901,7 +4059,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   m=txt.match(/Making voice\s+(\d+)\s+of\s+(\d+):\s*([^…\.]+)/i);
   if(m)return{frac:.35+.28*((+m[1]-1)/Math.max(1,+m[2])),now:m[3].trim()+' ki voice ban rahi hai ('+m[1]+'/'+m[2]+')'};
   if(/voices ready|video save ho rahi/i.test(txt))return{frac:.65,now:'voices ready hain, ab video save start ho rahi hai'};
-  if(/voices ban rahi/i.test(txt))return{frac:.45,now:'characters ki voices ban rahi hain'};
+  if(/voices ban rahi/i.test(txt))return{frac:.45,now:txt};
+  if(/dobara try|safe story/i.test(txt))return{frac:.4,now:txt};
   if(/3D duniya|Building/i.test(txt))return{frac:.3,now:'characters aur 3D jagah ban rahi hai'};
   if(/check mein masla|theek kar raha/i.test(txt))return{frac:.2,now:'kahani check ho rahi hai, masla khud theek ho raha hai'};
   if(/story likhi ja rahi/i.test(txt))return{frac:.12,now:'kahani likhi ja rahi hai'};
@@ -3936,12 +4095,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   $('kl111b-fill').style.width=pct+'%';
   var now;
   if(failed&&!running)now='❌ Masla aa gaya: '+(($('s3err')&&$('s3err').textContent)||'dobara Video Ready dabayein.');
-  else if(done>=total&&!running)now='✅ Tamam parts ready hain — download start ho gaya, video Gallery/Downloads mein hai.';
+  else if(done>=total&&!running)now=K.complete?'✅ Complete story ready hai — download start ho gaya, video Gallery/Downloads mein hai.':'✅ Tamam parts ready hain — download start ho gaya, video Gallery/Downloads mein hai.';
   else now='Abhi ho raha hai: '+(st.now||'video ban rahi hai…');
   if($('kl111b-now').textContent!==now)$('kl111b-now').textContent=now;
   $('kl111b-parts').innerHTML=statuses.map(function(x,i){
    var icon=x.state==='done'?'✅':x.state==='fail'?'❌':x.state==='run'?'⏳':'⚪';
-   return '<span class="kl111b-chip '+x.state+'">'+icon+' Part '+(i+1)+'/'+total+'</span>';
+   return '<span class="kl111b-chip '+x.state+'">'+icon+' '+(K.complete?'🎬 Complete Story':'Part '+(i+1)+'/'+total)+'</span>';
   }).join('');
   state.finished=!running&&statuses.length>0&&(done>=total||failed);
   var tg2=$('kl111b-toggle');
@@ -3972,8 +4131,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   var lang=$('s3lang'),shape=$('s3shape'),dur=$('s3duration'),sum=$('s3optionsummary');
   if(!lang||!shape||!dur||!sum)return;
   var ratio=shape.value==='wide'?'16:9 Long':'9:16 Short';
-  var mins=dur.value||'1';
-  sum.textContent='✅ Selected: '+lang.value+' | '+ratio+' | '+mins+' Minute'+(mins==='1'?' (1 Part)':' ('+mins+' Parts, 1-1 minute)');
+  var mins=dur.value||'complete';
+  sum.textContent='✅ Selected: '+lang.value+' | '+ratio+' | '+(mins==='complete'?'🎬 Complete Story (ek hi video)':mins+' Minute'+(mins==='1'?' (1 Part)':' ('+mins+' Parts, 1-1 minute)'));
  }
  ['s3lang','s3shape','s3duration'].forEach(function(id){var e=$(id);if(e)e.addEventListener('change',update)});
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',update);else update();

@@ -2,7 +2,7 @@
    Muhammad: ye file index.html ke sath GitHub repo root mein upload karna zaroori hai.
    Har nayi version par neeche VERSION number barha dein (v76, v77...) taake users ko
    foran naya version mile, bar bar refresh na karna pare. */
-const VERSION = 'klipzo-v115';
+const VERSION = 'klipzo-v117';
 const CORE = ['./', './index.html', './story3d.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {
@@ -32,7 +32,8 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return; // external: browser/internet handles it
 
   const isPage = req.mode === 'navigate' ||
-    url.pathname.endsWith('/') || url.pathname.endsWith('index.html');
+    url.pathname.endsWith('/') || url.pathname.endsWith('index.html') ||
+    url.pathname.endsWith('story3d.html');
 
   if (isPage) {
     // Network-first for the app page: new features appear immediately when online.
@@ -43,7 +44,7 @@ self.addEventListener('fetch', (event) => {
           caches.open(VERSION).then((c) => c.put('./index.html', copy));
           return res;
         })
-        .catch(() => caches.match('./index.html').then((r) => r || caches.match('./')))
+        .catch(() => caches.match(req, { ignoreSearch: true }).then((r) => r || caches.match('./index.html')))
     );
     return;
   }

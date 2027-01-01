@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Klipzo Studio v118 — Professional AI Video Maker + Free Tools</title><meta name="description" content="Klipzo Studio: create original, copyright-free AI videos in minutes for TikTok, Reels, Shorts, Facebook and YouTube. Plans in PKR and USD."><meta property="og:title" content="Klipzo Studio"><meta property="og:description" content="One tap. Your full professional video is ready."><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#4F46E5"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" type="image/png" href="icon-192.png"><meta property="og:image" content="icon-512.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Klipzo Studio v119 — Professional AI Video Maker + Free Tools</title><meta name="description" content="Klipzo Studio: create original, copyright-free AI videos in minutes for TikTok, Reels, Shorts, Facebook and YouTube. Plans in PKR and USD."><meta property="og:title" content="Klipzo Studio"><meta property="og:description" content="One tap. Your full professional video is ready."><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#4F46E5"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" type="image/png" href="icon-192.png"><meta property="og:image" content="icon-512.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <style>
 :root{--bg:#F4F5FB;--card:#fff;--ink:#14162B;--mut:#6B7090;--line:#E3E5F2;--p1:#4F46E5;--p2:#9333EA;--acc:#F59E0B;--ok:#10B981;--bad:#EF4444;padding-top:env(safe-area-inset-top)}
 @media(prefers-color-scheme:dark){:root{--bg:#0D0F1F;--card:#171A33;--ink:#F1F2FA;--mut:#9CA0C3;--line:#2A2E52}}
@@ -2683,7 +2683,7 @@ async function kl3dGo(){
    st.textContent="Story check mein masla mila, khud theek kar raha hoon...";
   }
   $("s3wrap").hidden=false;KL3D.ready=false;KL3D.waiting=true;
-  var f=$("s3frame");f.src="story3d.html?v=118&t="+Date.now();
+  var f=$("s3frame");f.src="story3d.html?v=120&t="+Date.now();
   st.textContent="3D duniya ban rahi hai...";
   setTimeout(function(){if(KL3D.waiting&&KL3D.story)kl3dSend()},2500);
  }catch(e){err.textContent=e.message||String(e);st.textContent=""}
@@ -2691,7 +2691,7 @@ async function kl3dGo(){
 </script>
 <script>
 /* ===== v75: Students / Islam (ads off) / Games / external ad gate / auto-update ===== */
-window.KLIPZO_VERSION=118;
+window.KLIPZO_VERSION=120;
 var V75_ISLAM=['prayer','hijri','tasbeeh','dua','qibla','names','quran'];
 var _v75ToolOpen=toolOpen;
 toolOpen=function(id){_v75ToolOpen(id);window.__islamOpen=V75_ISLAM.indexOf(id)>-1;if(window.applyAds)applyAds();
@@ -3688,10 +3688,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  async function genStory(part,total,base,lang,shape){
   var prev='',errs=[];
   function fallback(reason){
-   var story=kl3dNormalize(forceCastVoices(kl3dFallbackStory(base,lang,shape,cast())),shape);
-   var ferrs=kl3dValidate(story,shape).concat(exactCastErrors(story));
+   window.KL111.storyFallback=true;
+   var story;
+   try{story=kl3dNormalize(forceCastVoices(kl3dFallbackStory(base,lang,shape,cast())),shape)}
+   catch(e1){try{story=kl3dNormalize(kl3dFallbackStory(base,lang,shape,null),shape)}catch(e2){story=kl3dFallbackStory('Klipzo Story',lang,shape,null)}}
+   var ferrs=[];try{ferrs=kl3dValidate(story,shape).concat(exactCastErrors(story))}catch(e3){ferrs=[String(e3&&e3.message||e3)]}
    if(window.kl118Diag)window.kl118Diag({stage:'story-text',category:(reason&&reason.klDiag&&reason.klDiag.category)||'story',status:(reason&&reason.klDiag&&reason.klDiag.status)||0,model:(reason&&reason.klDiag&&reason.klDiag.model)||'',raw:(reason&&reason.klDiag&&reason.klDiag.raw)||String(reason&&reason.message||reason||'Story validation fail'),attempts:(reason&&reason.klDiag&&reason.klDiag.attempts)||[],fallback:'Safe fallback story use hui — selected characters aur selected voices ke saath video ban rahi hai.',part:part});
-   status('⚠️ '+(reason&&reason.message?reason.message:'Story check mein masla mila.')+' Safe fallback story se video ban rahi hai — rukegi nahi.');
+   status('⚠️ Network/story masla aaya — safe fallback story + fallback voices se video complete ho rahi hai, rukegi nahi.');
    if(ferrs.length&&window.kl118Diag)window.kl118Diag({stage:'fallback-story-check',category:'story',raw:ferrs.join('; '),fallback:'Fallback story engine repair ke saath bheji gayi.',part:part});
    return story;
   }
@@ -3699,7 +3702,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    status(durationMode()==='complete'?'Complete story likhi ja rahi hai...':'Part '+part+'/'+total+' ki story likhi ja rahi hai...');
    var out;
    try{out=await gtext(kl3dPrompt(partTopic(base,part,total),lang,shape,prev,errs),false,true)}
-   catch(e){return fallback(e)}
+   catch(e){
+    var cat=e&&e.klDiag&&e.klDiag.category;
+    if((cat==='network'||cat==='busy')&&attempt<3){
+     status('⚠️ Network masla aaya — dobara try '+attempt+'/2 ho raha hai, phir fallback chalega...');
+     await new Promise(function(r){setTimeout(r,1500*attempt)});continue;
+    }
+    return fallback(e)}
    var story=String(out||'').replace(/^```(?:js|javascript)?\s*/i,'').replace(/```\s*$/,'').trim();
    var start=story.indexOf('const FILM');if(start>0)story=story.slice(start);
    story=kl3dNormalize(forceCastVoices(story),shape);
@@ -3712,18 +3721,18 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  }
  function loadPart(part,total,story){
   return new Promise(function(resolve,reject){
-   var done=false,attempt=0,lastActivity=Date.now(),started=Date.now(),saving=false,currentStory=story;
-   var mode=0; /* 0 normal, 1 fallback story, 2 fallback voices, 3 dono fallback */
+   var done=false,attempt=0,lastActivity=Date.now(),started=Date.now(),saving=false,currentStory=story,lastPercent=-1,lastProgressAt=Date.now(),lastHeartbeatAt=Date.now();
+   var mode=window.KL111.storyFallback?3:0;window.KL111.storyFallback=false; /* v119: story fallback hua to seedha fallback voices bhi */
    var tick=setInterval(check,5000);
    function finish(e,val){if(done)return;done=true;clearInterval(tick);window.removeEventListener('message',onMsg);window.KL111._reject=null;e?reject(e):resolve(val)}
    window.KL111._reject=function(e){finish(e)};
    function partStatus(text){if(window.KL111.statuses[part-1]){window.KL111.statuses[part-1]={state:'run',text:text};renderQueue()}}
    function fallbackStory(){try{return kl3dNormalize(forceCastVoices(kl3dFallbackStory($('s3topic').value.trim(),$('s3lang').value,$('s3shape').value,cast())),$('s3shape').value)}catch(e){return currentStory}}
    function loadFrame(){
-    attempt++;lastActivity=Date.now();saving=false;
+    attempt++;lastActivity=Date.now();lastProgressAt=Date.now();lastHeartbeatAt=Date.now();lastPercent=-1;saving=false;
     window.KL3D.story=currentStory;window.KL3D.ready=false;window.KL3D.waiting=true;window.KL3D.fallbackVoices=(mode>=2);
     $('s3wrap').hidden=false;
-    var f=$('s3frame');f.src='story3d.html?v=118&part='+part+'&try='+attempt+'&mode='+mode+'&t='+Date.now();
+    var f=$('s3frame');f.src='story3d.html?v=120&part='+part+'&try='+attempt+'&mode='+mode+'&t='+Date.now();
     partStatus(mode===3?'Safe fallback story + fallback voices — video save ho rahi hai':mode===2?'Fallback voices (captions + music) — video save ho rahi hai':mode===1?'Safe fallback story — voices + video save ho rahi hai':attempt>1?'Dobara try ho raha hai — voices + video save':'Voices + video save ho rahi hai');
     status((window.KL111.complete?'Complete Story':'Part '+part+'/'+total)+' — '+(mode>=2?'fallback voices ke saath video ban rahi hai, captions aur music honge.':'3D duniya aur voices ban rahi hain')+' Video khud Gallery/Downloads mein save hogi.');
     setTimeout(function(){if(!done&&window.KL3D.waiting&&window.KL3D.story)kl3dSend()},2500);
@@ -3744,7 +3753,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     if(done)return;
     if(window.KL111.stop){finish(new Error('Queue rok di gayi.'));return}
     var cat=diag(stage||'voices',reason,diagObj,'');
-    var nm=nextMode(cat);
+    var nm=mode<3?3:mode; /* v119 root fix: pehle nextMode mode1 par atak jata tha, fallback complete nahi hota tha */
     var userMsg=(diagObj&&diagObj.userMessage)||(window.kl118UserMessage?window.kl118UserMessage(cat,(diagObj&&diagObj.status)||0,(diagObj&&diagObj.model)||'',stage||'voices'):String(reason||'Masla aaya'));
     if(nm!==mode){
      mode=nm;attempt=0;started=Date.now();
@@ -3762,8 +3771,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    function check(){
     if(done)return;
     var idle=Math.round((Date.now()-lastActivity)/1000),elapsed=Math.round((Date.now()-started)/1000);
-    if(elapsed>10*60){failOrFallback('Video banane mein 10 minute se zyada lag gaye (timeout)',{category:'network',raw:'Parent timeout: elapsed '+elapsed+'s, idle '+idle+'s, mode '+mode},'timeout');return}
-    if(idle>=150){failOrFallback('Video 150 seconds se ruki hui hai (stuck)',{category:'network',raw:'Parent stuck: idle '+idle+'s, elapsed '+elapsed+'s, mode '+mode},'timeout');return}
+    var progressIdle=Math.round((Date.now()-lastProgressAt)/1000);
+    if(saving&&lastPercent>=0&&progressIdle>=240){failOrFallback('Video save progress 4 minute se ruka hua hai (stuck)',{category:'network',raw:'Parent progress stuck: percent '+lastPercent+', progressIdle '+progressIdle+'s, elapsed '+elapsed+'s, idle '+idle+'s, mode '+mode},'timeout');return}
+    if(idle>=180){failOrFallback('Video 180 seconds se ruki hui hai (stuck)',{category:'network',raw:'Parent stuck: idle '+idle+'s, elapsed '+elapsed+'s, mode '+mode},'timeout');return}
+    /* v120: heartbeat/progress aata rahe to absolute 10-min cap nahi lagegi — slow phone par save complete hoga */
     if(idle>=20)partStatus((saving?'Video save ho rahi hai':'Voices ban rahi hain')+' — '+elapsed+' sec ho gaye, intezar karein');
    }
    function onMsg(ev){
@@ -3777,8 +3788,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
      finish(null,ev.data.message||('Part '+part+'.mp4'));return;
     }
     if(ev.data.type==='klipzo3d-saved'){finish(null,ev.data.message||('Part '+part+'.mp4'));return}
-    if(ev.data.type==='klipzo3d-progress'){lastActivity=Date.now();saving=true;partStatus('Video save ho rahi hai — '+Math.round(ev.data.percent||0)+'%');return}
-    if(ev.data.type==='klipzo3d-heartbeat'){lastActivity=Date.now();return}
+    if(ev.data.type==='klipzo3d-progress'){lastActivity=Date.now();lastHeartbeatAt=Date.now();saving=true;var pct=+ev.data.percent||0;if(pct>lastPercent+0.1){lastPercent=pct;lastProgressAt=Date.now()}partStatus('Video save ho rahi hai — '+Math.round(pct)+'%');return}
+    if(ev.data.type==='klipzo3d-heartbeat'){lastActivity=Date.now();lastHeartbeatAt=Date.now();return}
     if(ev.data.type==='klipzo3d-status'){
      lastActivity=Date.now();var m=String(ev.data.message||'');
      if(/save ho rahi|Saving video/i.test(m))saving=true;
@@ -4134,7 +4145,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   if(m)return{frac:.35+.28*((+m[1]-1)/Math.max(1,+m[2])),now:m[3].trim()+' ki voice ban rahi hai ('+m[1]+'/'+m[2]+')'};
   if(/voices ready|video save ho rahi/i.test(txt))return{frac:.65,now:'voices ready hain, ab video save start ho rahi hai'};
   if(/voices ban rahi/i.test(txt))return{frac:.45,now:txt};
-  if(/fallback|dobara try|safe story/i.test(txt))return{frac:.45,now:txt};
+   m=txt.match(/(\d+)%/);if(m&&/save|video/i.test(txt))return{frac:.65+.34*(+m[1]/100),now:txt};
+  if(/fallback|dobara try|safe story/i.test(txt))return{frac:null,now:txt}; /* v119: 90% ke baad 45% par wapas nahi */
   if(/3D duniya|Building/i.test(txt))return{frac:.3,now:'characters aur 3D jagah ban rahi hai'};
   if(/check mein masla|theek kar raha/i.test(txt))return{frac:.2,now:'kahani check ho rahi hai, masla khud theek ho raha hai'};
   if(/story likhi ja rahi/i.test(txt))return{frac:.12,now:'kahani likhi ja rahi hai'};
@@ -4242,7 +4254,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  function context(){
   var lang=$('s3lang'),shape=$('s3shape'),dur=$('s3duration');
   var cast=(window.KL110&&window.KL110.cast)||[];
-  return{version:window.KLIPZO_VERSION||118,time:new Date().toISOString(),language:lang?lang.value:'',ratio:shape?(shape.value==='wide'?'16:9':'9:16'):'',duration:dur?dur.value:'',characters:cast.map(function(x){return x.name+' / '+(x.selVoice||x.voice||'')}),online:navigator.onLine,userAgent:navigator.userAgent};
+  return{version:window.KLIPZO_VERSION||120,time:new Date().toISOString(),language:lang?lang.value:'',ratio:shape?(shape.value==='wide'?'16:9':'9:16'):'',duration:dur?dur.value:'',characters:cast.map(function(x){return x.name+' / '+(x.selVoice||x.voice||'')}),online:navigator.onLine,userAgent:navigator.userAgent};
  }
  function diagText(){
   return 'KLIPZO 3D STORY DIAGNOSTIC\n'+JSON.stringify({context:context(),events:events},null,2);

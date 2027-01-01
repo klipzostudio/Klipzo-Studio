@@ -18,13 +18,20 @@
   try{
    var story=String(ev.data.story||"");
    if(!story||/<\/?script|fetch\s*\(|XMLHttpRequest|WebSocket|eval\s*\(|Function\s*\(|document\b|window\b|localStorage|parent\b|postMessage/i.test(story))throw new Error("Story safety check fail");
-   globalThis.EMBED_KEY=(ev.data.keys||[]).join(" ");var autoSave=!!ev.data.auto;
+   globalThis.EMBED_KEY=(ev.data.keys||[]).join(" ");var autoSave=!!ev.data.auto;globalThis.KLIPZO_PART=new URLSearchParams(location.search).get("part")||"";
    var sc=document.createElement("script");
    sc.textContent=story+"\n;Object.assign(globalThis,{FILM,PEOPLE,PLACES,SCENES});";
    document.body.appendChild(sc);
    var code=document.getElementById("kl3d-engine").textContent;
    var blob=new Blob([code],{type:"text/javascript"});
-   import(URL.createObjectURL(blob)).then(function(){send("klipzo3d-status","Voices ban rahi hain — video bantay hi Gallery/Downloads mein save ho jayegi.");if(autoSave){var tries=0,iv=setInterval(function(){tries++;var m=document.getElementById("msg"),r=document.getElementById("rec");if(m&&r&&/Ready:|Press Play/.test(m.textContent)){clearInterval(iv);send("klipzo3d-status","Voices ready — video save ho rahi hai, Gallery/Downloads mein jayegi.");r.click()}if(tries>600)clearInterval(iv)},1000)}}).catch(function(err){send("klipzo3d-error",String(err&&err.message||err))});
+   import(URL.createObjectURL(blob)).then(function(){send("klipzo3d-status","Voices ban rahi hain — video bantay hi Gallery/Downloads mein save ho jayegi.");
+    /* v111 busy screen: engine ka live status + save % parent ko bhejo (halka, 700ms) */
+    var lastMsg="",polls=0,poll=setInterval(function(){polls++;var m=document.getElementById("msg"),fl=document.getElementById("fill");if(!m)return;var t=m.textContent||"";
+     if(t&&t!==lastMsg){lastMsg=t;send("klipzo3d-status",t)}
+     var pct=fl?parseFloat(fl.style.width):NaN;
+     if(isFinite(pct)&&/Saving video|final file/i.test(t))try{parent.postMessage({type:"klipzo3d-progress",percent:pct,message:t},"*")}catch(e){}
+     if(/Gallery\/Downloads mein save ho gayi|Stopped/.test(t)||polls>1700)clearInterval(poll);
+    },700);if(autoSave){var tries=0,iv=setInterval(function(){tries++;var m=document.getElementById("msg"),r=document.getElementById("rec");if(m&&r&&/Ready:|Press Play/.test(m.textContent)){clearInterval(iv);send("klipzo3d-status","Voices ready — video save ho rahi hai, Gallery/Downloads mein jayegi.");r.click()}else if(m&&/Paste your free Gemini key|key does not work|free voices of this key are finished|Google cannot be reached|Story error|error/i.test(m.textContent)&&tries>3){clearInterval(iv);send("klipzo3d-error",m.textContent)}if(tries>600){clearInterval(iv);send("klipzo3d-error","Voices mein bohat time lag gaya. Key/internet check karke dobara try karein.")}},1000)}}).catch(function(err){send("klipzo3d-error",String(err&&err.message||err))});
   }catch(err){send("klipzo3d-error",String(err&&err.message||err))}
  });
  send("klipzo3d-ready","");

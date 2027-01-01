@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Klipzo Studio v110 — Professional AI Video Maker + Free Tools</title><meta name="description" content="Klipzo Studio: create original, copyright-free AI videos in minutes for TikTok, Reels, Shorts, Facebook and YouTube. Plans in PKR and USD."><meta property="og:title" content="Klipzo Studio"><meta property="og:description" content="One tap. Your full professional video is ready."><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#4F46E5"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" type="image/png" href="icon-192.png"><meta property="og:image" content="icon-512.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Klipzo Studio v111 — Professional AI Video Maker + Free Tools</title><meta name="description" content="Klipzo Studio: create original, copyright-free AI videos in minutes for TikTok, Reels, Shorts, Facebook and YouTube. Plans in PKR and USD."><meta property="og:title" content="Klipzo Studio"><meta property="og:description" content="One tap. Your full professional video is ready."><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#4F46E5"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" type="image/png" href="icon-192.png"><meta property="og:image" content="icon-512.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <style>
 :root{--bg:#F4F5FB;--card:#fff;--ink:#14162B;--mut:#6B7090;--line:#E3E5F2;--p1:#4F46E5;--p2:#9333EA;--acc:#F59E0B;--ok:#10B981;--bad:#EF4444;padding-top:env(safe-area-inset-top)}
 @media(prefers-color-scheme:dark){:root{--bg:#0D0F1F;--card:#171A33;--ink:#F1F2FA;--mut:#9CA0C3;--line:#2A2E52}}
@@ -615,9 +615,9 @@ body{padding-bottom:82px}
 </div>
 <label>Story topic</label><textarea id="s3topic" rows="3" placeholder="e.g. Ek chhota larka khoya hua khilona dhoondta hai aur dost ki madad seekhta hai"></textarea>
 <label>Language</label><select id="s3lang"><option>Roman Urdu</option><option>Urdu</option><option>English</option><option>Hindi</option><option>Arabic</option></select>
-<label>Video shape</label><select id="s3shape"><option value="tall">9:16 Short — TikTok / Reels / Shorts</option><option value="wide">16:9 Long — YouTube</option></select>
+<label>Video shape</label><select id="s3shape"><option value="tall">9:16 Short — TikTok / Reels / Shorts</option><option value="wide">16:9 Long — YouTube</option></select><label>Video kitni lambi ho?</label><select id="s3duration"><option value="1" selected>1 Minute — 1 Part (sab se fast)</option><option value="2">2 Minute — Part 1, phir Part 2</option><option value="3">3 Minute — 3 Parts (1-1 minute)</option><option value="4">4 Minute — 4 Parts (1-1 minute)</option><option value="5">5 Minute — 5 Parts (1-1 minute)</option></select><p class="m">Lambi video ek saath nahi bane gi — pehle Part 1 ready/save hoga, phir Part 2, phir Part 3. Is se time kam lage ga aur phone hang nahi hoga.</p><div id="kl111-queue"></div>
 <p class="err" id="s3err"></p><p class="m" id="s3status"></p>
-<button class="btn" id="s3go" onclick="kl3dGo()">🎬 Step 3 — Video Ready Karo (Gallery Mein Save)</button>
+<button class="btn" id="s3go" onclick="kl3dGo()">✅ Ready — Video Banana Start Karo</button>
 <button class="btn s" onclick="show('guide')">Gemini Key Guide</button>
 <p class="m">Video bantay hi khud <b>Save MP4</b> start hoga aur file phone ki <b>Gallery / Downloads</b> mein chali jayegi. Best result Chrome browser mein milega. Free key ki daily voice limit khatam ho to dusri key add karein ya kal try karein.</p></div>
 <div class="card" id="s3wrap" hidden style="padding:0;overflow:hidden"><iframe id="s3frame" title="Klipzo 3D Story preview" sandbox="allow-scripts allow-downloads allow-modals" style="width:100%;height:78vh;border:0;background:#07080d" referrerpolicy="no-referrer"></iframe></div>
@@ -1072,7 +1072,7 @@ canvas.game{width:100%;max-width:340px;margin:0 auto;background:#0f172a;border-r
 <div class="card" style="margin-top:8px"><b data-i="fbH"></b><p class="m" data-i="fbD"></p><textarea id="fbtext" rows="4" placeholder="Apni rai likhein…" style="width:100%;margin-top:8px;padding:10px;border-radius:10px"></textarea><button class="btn" style="margin-top:8px" onclick="sendFeedback()" data-i="sendFb"></button><p class="m" id="fbst" style="margin-top:6px"></p></div>
 <div class="card" style="margin-top:8px"><b data-i="myFb"></b><div id="myfb" style="display:flex;flex-direction:column;gap:8px;margin-top:8px"><p class="m" data-i="myFbD"></p></div></div></div>
 
-<div class="scr" id="me"><div class="kl109-login about" id="kl-login-about"><span class="ic">🔐</span><span class="tx"><b>Gmail Se Login Karein</b><small>Logout ho gaye hain to yahan se dobara login karein. Admin button sirf Sajid ke admin Gmail login ke baad show hoga.</small></span><button type="button" onclick="klLoginGo()">Login</button></div><div class="card" id="kl-admin-about" hidden><b>🛠️ Sajid Admin</b><p class="m">App handle karein: users, payments, referrals aur requests.</p><button class="btn" onclick="loadAdmin()">Admin Dashboard Kholein</button></div><img class="av" alt="Muhammad Sajid" src="data:image/jpeg;base64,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"><div style="text-align:center"><h2>Muhammad Sajid</h2><p class="m" data-i="creator"></p></div><p class="m" style="text-align:center" data-i="bio"></p><a class="btn wa" data-wa="support" href="https://wa.me/923265265202" target="_blank" rel="noopener" onclick="return waOpen(event,'support')"><span class="waico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.6-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg></span><span data-i="wa"></span></a><a class="btn wach" data-wach href="https://whatsapp.com/channel/0029VbERA5xGpLHKwq3TAb0V" target="_blank" rel="noopener" onclick="return waChannel(event)" style="margin-top:10px"><span class="waico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.6-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg></span><span data-i="waChannelOffers"></span></a><div class="qgrid"><button class="btn s" onclick="shareApp()" data-i="shareApp"></button><a class="btn wa" data-wa="feedback" href="https://wa.me/923265265202" target="_blank" rel="noopener" onclick="return waOpen(event,'feedback')"><span class="waico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.6-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg></span><span data-i="rateFb"></span></a><a class="btn wa" data-wa="support" href="https://wa.me/923265265202" target="_blank" rel="noopener" onclick="return waOpen(event,'support')"><span class="waico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.6-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg></span><span data-i="supportHelp"></span></a><button class="btn s" onclick="toggleDark()" data-i="darkLight"></button></div><div class="card"><b data-i="faq"></b><p class="m"><b data-i="faq1q"></b> <span data-i="faq1a"></span><br><b data-i="faq2q"></b> <span data-i="faq2a"></span><br><b data-i="faq3q"></b> <span data-i="faq3a"></span></p></div><div class="card"><b data-i="termsH"></b><p class="m" data-i="termsD"></p><p class="m" style="margin-top:6px">Version 110</p></div></div>
+<div class="scr" id="me"><div class="kl109-login about" id="kl-login-about"><span class="ic">🔐</span><span class="tx"><b>Gmail Se Login Karein</b><small>Logout ho gaye hain to yahan se dobara login karein. Admin button sirf Sajid ke admin Gmail login ke baad show hoga.</small></span><button type="button" onclick="klLoginGo()">Login</button></div><div class="card" id="kl-admin-about" hidden><b>🛠️ Sajid Admin</b><p class="m">App handle karein: users, payments, referrals aur requests.</p><button class="btn" onclick="loadAdmin()">Admin Dashboard Kholein</button></div><img class="av" alt="Muhammad Sajid" src="data:image/jpeg;base64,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"><div style="text-align:center"><h2>Muhammad Sajid</h2><p class="m" data-i="creator"></p></div><p class="m" style="text-align:center" data-i="bio"></p><a class="btn wa" data-wa="support" href="https://wa.me/923265265202" target="_blank" rel="noopener" onclick="return waOpen(event,'support')"><span class="waico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.6-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg></span><span data-i="wa"></span></a><a class="btn wach" data-wach href="https://whatsapp.com/channel/0029VbERA5xGpLHKwq3TAb0V" target="_blank" rel="noopener" onclick="return waChannel(event)" style="margin-top:10px"><span class="waico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.6-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg></span><span data-i="waChannelOffers"></span></a><div class="qgrid"><button class="btn s" onclick="shareApp()" data-i="shareApp"></button><a class="btn wa" data-wa="feedback" href="https://wa.me/923265265202" target="_blank" rel="noopener" onclick="return waOpen(event,'feedback')"><span class="waico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.6-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg></span><span data-i="rateFb"></span></a><a class="btn wa" data-wa="support" href="https://wa.me/923265265202" target="_blank" rel="noopener" onclick="return waOpen(event,'support')"><span class="waico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.6-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg></span><span data-i="supportHelp"></span></a><button class="btn s" onclick="toggleDark()" data-i="darkLight"></button></div><div class="card"><b data-i="faq"></b><p class="m"><b data-i="faq1q"></b> <span data-i="faq1a"></span><br><b data-i="faq2q"></b> <span data-i="faq2a"></span><br><b data-i="faq3q"></b> <span data-i="faq3a"></span></p></div><div class="card"><b data-i="termsH"></b><p class="m" data-i="termsD"></p><p class="m" style="margin-top:6px">Version 111</p></div></div>
 
 <div class="scr" id="admin"><h2>Admin Dashboard</h2><div class="card"><b>🆕 New signups</b> <span class="badge" id="signupCount">0</span><p class="m" id="signupStat" style="margin-top:4px">Loading…</p><div id="signuplist" style="display:flex;flex-direction:column;gap:8px;margin-top:8px"></div><button class="btn s" style="margin-top:8px" onclick="markSignupsRead()">✓ Sab parh liye / Mark read</button></div><div class="card" style="margin-top:8px"><b>📊 Requests summary</b><p class="m" id="admSum">Loading…</p><button class="btn s" style="margin-top:8px" onclick="loadAdmin()">↻ Refresh all requests</button></div><div class="card" style="margin-top:8px"><b>👤 Users — plan check / email ya WhatsApp search</b><p class="m" style="margin-top:4px">Email ya WhatsApp number likh kar search karein, pata chal jayega user ne plan liya tha ya nahi, kab tak valid hai. User email bhool gaya ho to us ka WhatsApp number search karein, plan mil jayega, phir "Naye email par gift" se wohi plan naye email par de dein (naya email pehle app mein signup hona chahiye).</p><input id="uq" type="search" placeholder="Email ya WhatsApp number search karein, masalan 03265265202" style="margin-top:8px" oninput="renderUsers()"><div style="display:flex;gap:8px;margin-top:8px"><button class="btn s" style="flex:1" onclick="loadUsersAdmin()">↻ Users load / refresh</button><select id="uf" style="flex:1" onchange="renderUsers()"><option value="all">Sab users</option><option value="paid">Sirf paid plan wale</option><option value="free">Sirf free</option><option value="expired">Plan expire ho gaya</option></select></div><p class="m" id="ustat" style="margin-top:6px">Users load ho rahe hain…</p><div id="ulist" style="display:flex;flex-direction:column;gap:8px;margin-top:8px"></div></div><div class="card" style="margin-top:8px"><b>👥 Referral overview — har user, code/link, kis ne kis ko invite kiya</b><p class="m" style="margin-top:4px">Har user ka referral code/link, us ke invited users, total referrals, total earning, available balance (koi pending/hold nahi — commission foran available, monthly Rs. 100 / yearly Rs. 500, withdraw minimum Rs. 1,000) aur withdraw status yahan nazar ayega. Email, referral code, WhatsApp number ya invited user ke email se search karein.</p><input id="refq" type="search" placeholder="Referral search: email, code, WhatsApp ya invited email" style="margin-top:8px" oninput="renderReferralAdmin()"><div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn s" style="flex:1;min-width:140px" onclick="loadReferralAdmin()">↻ Referrals refresh</button><select id="reff" style="flex:1;min-width:150px" onchange="renderReferralAdmin()"><option value="all">Sab users</option><option value="referrals">Sirf referrals wale</option><option value="earnings">Sirf earning wale</option><option value="available">Available balance wale</option><option value="none">Koi referral nahi</option><option value="unmatched">Unmatched/invalid code</option></select><select id="refsrt" style="flex:1;min-width:150px" onchange="renderReferralAdmin()"><option value="referrals">Sort: zyada referrals</option><option value="earnings">Sort: zyada earning</option><option value="available">Sort: zyada available</option><option value="email">Sort: email A–Z</option></select></div><p class="m" id="refstat" style="margin-top:8px;line-height:1.6">Referral overview load ho raha hai…</p><div id="reflist" style="display:flex;flex-direction:column;gap:8px;margin-top:8px"></div></div><div class="card" style="margin-top:8px"><b>🔔 Send notification to all users (free)</b><input id="nt" placeholder="Notification title" style="margin-top:8px"><textarea id="nbody" rows="3" placeholder="Notification message" style="width:100%;margin-top:8px;padding:10px;border-radius:10px"></textarea><button class="btn" style="margin-top:8px" onclick="postNews()">Send notification</button><p class="m" id="nst" style="margin-top:6px"></p><p class="m">Yeh message app inbox mein foran sab users ko nazar ayega. VAPID key app mein set hai. Mobile push (app band ho tab bhi) bhejne ke liye Firebase Console &gt; Messaging &gt; Create campaign se bhejein. Sirf un users ko jayegi jinhon ne notifications ON ki hain. FCM free hai.</p><input id="vapid" placeholder="Web Push VAPID public key (Firebase Console se)" style="margin-top:8px"><button class="btn s" style="margin-top:8px" onclick="saveVapid()">Save VAPID key</button><p class="m" id="vst"></p></div>
 <div class="card" style="margin-top:8px"><b>💬 WhatsApp settings — support number + Channel</b><p class="m" style="margin-top:4px">Support number woh hai jis par users ke WhatsApp message ayenge (floating button, Home aur About sab isi par jayenge). WhatsApp Channel button default link se pehle se live hai. Naya link paste karein to wohi use hoga, khaali chhorein to default Channel link hi chalega.</p><input id="wasupport" type="tel" inputmode="tel" placeholder="Support WhatsApp number, masalan 0326 5265202" style="margin-top:8px"><input id="wachlink" type="url" placeholder="WhatsApp Channel link, masalan https://whatsapp.com/channel/..." style="margin-top:8px"><button class="btn wa" style="margin-top:8px" onclick="saveWASettings()">Save WhatsApp settings</button><p class="m" id="wast" style="margin-top:6px"></p></div>
@@ -2367,7 +2367,7 @@ async function kl3dGo(){
    st.textContent="Story check mein masla mila, khud theek kar raha hoon...";
   }
   $("s3wrap").hidden=false;KL3D.ready=false;KL3D.waiting=true;
-  var f=$("s3frame");f.src="story3d.html?v=110&t="+Date.now();
+  var f=$("s3frame");f.src="story3d.html?v=111&t="+Date.now();
   st.textContent="3D duniya ban rahi hai...";
   setTimeout(function(){if(KL3D.waiting&&KL3D.story)kl3dSend()},2500);
  }catch(e){err.textContent=e.message||String(e);st.textContent=""}
@@ -2375,7 +2375,7 @@ async function kl3dGo(){
 </script>
 <script>
 /* ===== v75: Students / Islam (ads off) / Games / external ad gate / auto-update ===== */
-window.KLIPZO_VERSION=110;
+window.KLIPZO_VERSION=111;
 var V75_ISLAM=['prayer','hijri','tasbeeh','dua','qibla','names','quran'];
 var _v75ToolOpen=toolOpen;
 toolOpen=function(id){_v75ToolOpen(id);window.__islamOpen=V75_ISLAM.indexOf(id)>-1;if(window.applyAds)applyAds();
@@ -3232,6 +3232,513 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   window.updatePlansAuth=function(){_upd();ensureCheckout()};
  }
  ensureCheckout();setInterval(function(){var pl=document.getElementById('plans');if(pl&&pl.classList.contains('on'))ensureCheckout()},1500);
+})();
+</script>
+
+<style>
+.kl111-parts{display:grid;gap:8px;margin-top:12px}.kl111-part{display:flex;justify-content:space-between;gap:10px;background:#fff;color:#111827;border-radius:12px;padding:11px 13px;font-weight:800}.kl111-part small{color:#475569}.kl111-part.done{background:#dcfce7}.kl111-part.run{background:#fef3c7}.kl111-part.fail{background:#fee2e2}
+</style>
+<script>
+/* ===== v111: 3D Story fix — purana v103 flow naye flow ko overwrite kar raha tha
+   aur purana guard 2 purane characters maang raha tha, is liye Ready kaam nahi karta tha.
+   Ab ek hi flow hai: Topic -> characters (count+names) -> har character select ->
+   har naam ki voice -> Ready -> 1-1 minute parts queue (Part 1, 2, 3...).
+   Agla part ki story pehle part save hote hue background mein tayyar hoti hai (fast). */
+(function(){
+ var VOICES=['Kore','Aoede','Leda','Zephyr','Sulafat','Achernar','Charon','Puck','Fenrir','Orus','Algieba','Iapetus','Achird','Sadachbia'];
+ window.KL111={parts:1,running:false,stop:false,current:0,statuses:[],prefetch:null};
+ function $(id){return document.getElementById(id)}
+ function esc(x){return String(x||'').replace(/[&<>\"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+ function paid(){return typeof kl3dPaid==='function'&&kl3dPaid()}
+ function cast(){return (window.KL110&&window.KL110.cast)||[]}
+ function allLooks(){return cast().length>0&&cast().every(function(c){return c.selLook>-1})}
+ function allVoices(){return cast().length>0&&cast().every(function(c){return !!c.selVoice})&&new Set(cast().map(function(c){return c.selVoice})).size===cast().length}
+ function status(t){var e=$('s3status');if(e)e.textContent=t}
+ function err(t){var e=$('s3err');if(e)e.textContent=t||''}
+ function partsVal(){var d=$('s3duration');return Math.max(1,Math.min(5,parseInt(d&&d.value||'1',10)||1))}
+ function renderQueue(){
+  var q=$('kl111-queue');if(!q)return;
+  if(!window.KL111.statuses.length){q.innerHTML='';return}
+  q.innerHTML='<div class="kl-step"><h3>🎬 Parts Progress</h3><div class="kl111-parts">'+window.KL111.statuses.map(function(st,i){
+   var cls=st.state==='done'?'done':st.state==='fail'?'fail':st.state==='run'?'run':'';
+   var icon=st.state==='done'?'✅':st.state==='fail'?'❌':st.state==='run'?'⏳':'⚪';
+   return '<div class="kl111-part '+cls+'"><span>'+icon+' Part '+(i+1)+' / '+window.KL111.statuses.length+'</span><small>'+esc(st.text)+'</small></div>';
+  }).join('')+'</div>'+(window.KL111.running?'<button class="btn s" type="button" id="kl111-stop" style="margin-top:12px">⏹ Queue Roko</button>':'')+'</div>';
+  var b=$('kl111-stop');if(b)b.onclick=function(){window.KL111.stop=true;status('Queue ruk rahi hai — jo part chal raha hai woh ruk jayega.');var f=$('s3frame');if(f)f.src='about:blank';if(window.KL111._reject)window.KL111._reject(new Error('User ne queue roki'))};
+ }
+ function render(){
+  var flow=$('kl3d-flow');if(!flow)return;
+  window.KL3D_SEL=[]; /* purana 2-character guard/flow band */
+  var c=cast();
+  if(!c.length){
+   flow.innerHTML='<span id="kl-chars" hidden></span><div class="kl-step"><h3>1️⃣ Topic Select Karein</h3><p class="m" style="color:#e0e7ff">Neeche 10 shocking topics mein se ek select karein. Select karte hi is story mein <b>kitne characters hain aur un ke naam</b> show ho jayenge. Apna topic ho to neeche likh kar button dabayein.</p><button class="btn" type="button" id="kl111-manual">👥 Mere Topic Ke Characters Dikhao</button></div>';
+   var mb=$('kl111-manual');if(mb)mb.onclick=manual;
+   return;
+  }
+  var names=c.map(function(x){return x.name}).join(', ');
+  var html='<span id="kl-chars" hidden></span>';
+  html+='<div class="kl-step"><h3>2️⃣ Characters Select Karein — '+c.length+' Characters</h3><p class="m" style="color:#e0e7ff">Topic: <b>'+esc(window.KL110.topic)+'</b><br>Is story mein <b>'+c.length+' characters</b> hain: <b>'+esc(names)+'</b>. Har character ki ek image select karein.</p><div class="kl110-cast">';
+  c.forEach(function(x,ci){
+   html+='<div class="kl110-person'+(x.selLook>-1?' done':'')+'"><b>'+['A','B','C'][ci]+' — '+esc(x.name)+'</b> <span>'+esc(x.role)+'</span>'+(x.selLook>-1?' <span class="kl110-check">✅ Select ho gaya</span>':'')+'<div class="kl110-looks">';
+   x.looks.forEach(function(l,li){html+='<button type="button" class="kl110-look'+(x.selLook===li?' sel':'')+'" data-cast="'+ci+'" data-look="'+li+'"><span class="face">'+x.faces[li]+'</span>'+esc(x.name)+'<small>'+esc(l.label)+'</small></button>'});
+   html+='</div></div>';
+  });
+  html+='</div></div>';
+  html+='<div class="kl-step"><h3>3️⃣ Har Naam Ki Voice Select Karein</h3>';
+  if(!allLooks())html+='<p class="m" style="color:#e0e7ff">Pehle tamam characters select karein, phir har naam ki voice yahan aayegi.</p>';
+  else{
+   c.forEach(function(x,ci){
+    html+='<div class="kl-voice-row"><b>'+x.faces[x.selLook]+' '+esc(x.name)+' ki voice</b><select id="kl111-voice-'+ci+'"><option value="">'+esc(x.name)+' ki voice select karein</option>'+VOICES.map(function(v){return '<option value="'+v+'"'+(x.selVoice===v?' selected':'')+'>'+v+' voice'+(v===x.voice?' (recommended)':'')+'</option>'}).join('')+'</select></div>';
+   });
+  }
+  html+='</div>';
+  html+='<div class="kl-step"><h3>4️⃣ Ready — Video Banana Start Karo</h3><p class="m" style="color:#e0e7ff">Neeche language, shape aur video length select karein. 5 minute chahiye to 5 parts banein ge: pehle Part 1 ready/save, phir Part 2, phir Part 3 — har part taqreeban 1 minute.</p>';
+  if(allLooks()&&allVoices())html+='<div class="kl110-summary">✅ Sab ready hai:<br>'+c.map(function(x){return esc(x.name)+' — '+esc(x.looks[x.selLook].label)+' — '+esc(x.selVoice)+' voice'}).join('<br>')+'</div>';
+  html+='<button class="btn" type="button" id="kl111-ready" style="margin-top:14px;background:#22c55e;color:#052e16;font-size:18px">✅ Ready — Video Banana Start Karo</button></div>';
+  flow.innerHTML=html;
+  flow.querySelectorAll('.kl110-look').forEach(function(b){b.onclick=function(){var x=cast()[+b.dataset.cast];x.selLook=+b.dataset.look;window.KL110.ready=false;render()}});
+  c.forEach(function(x,ci){var sel=$('kl111-voice-'+ci);if(sel)sel.onchange=function(){
+   if(cast().some(function(y,yi){return yi!==ci&&y.selVoice===sel.value})){alert('Ye voice pehle select ho chuki hai. Har character ki voice alag select karein.');sel.value=x.selVoice||'';return}
+   x.selVoice=sel.value;window.KL110.ready=false;render();
+  }});
+  var rb=$('kl111-ready');if(rb)rb.onclick=function(){window.kl3dGo()};
+ }
+ function manual(){
+  if(!paid()){show('plans');return}
+  var t=$('s3topic'),v=t?t.value.trim():'';
+  if(v.length<8){status('Pehle apna story topic likhein, phir Characters Dikhao dabayein.');if(t)t.focus();return}
+  /* v110 ka topic-change listener cast banata hai */
+  t.dispatchEvent(new Event('change'));
+  setTimeout(render,50);
+ }
+ var _pick110=window.kl3dPickTopic;
+ window.kl3dPickTopic=function(item){
+  if(!paid()){show('plans');return}
+  if(_pick110)_pick110(item); /* topic + cast (count/names) set karta hai */
+  render();
+  status('Topic select ho gaya: '+item.t+' — is story mein '+cast().length+' characters hain: '+cast().map(function(x){return x.name}).join(', ')+'. Ab har character select karein.');
+ };
+ window.kl3dRenderFlow=render;
+ function partTopic(base,part,total){
+  if(total===1)return base;
+  var arc=part===1?'This is Part 1 of '+total+': strong shocking hook and beginning only, end on a cliffhanger question.':
+   part===total?'This is final Part '+part+' of '+total+': continue directly from previous part, reveal the secret, shocking safe twist and kind ending.':
+   'This is Part '+part+' of '+total+': continue directly from previous part, new problem/clue, end on a cliffhanger.';
+  return base+'\n'+arc+' Same exact characters, names, looks, voices and place style in every part. FILM title must end with "Part '+part+'". This part alone is about 1 minute (50-75 seconds, 12-16 dialogue lines).';
+ }
+ function exactCastErrors(story){
+  var errs=[],c=cast();
+  var voices=[];story.replace(/voice\s*:\s*['"]([^'"]+)['"]/g,function(_,v){voices.push(v);return _});
+  if(voices.length!==c.length)errs.push('exactly '+c.length+' characters chahiyein, mile '+voices.length);
+  c.forEach(function(x){if(voices.indexOf(x.selVoice)<0)errs.push(x.name+' ki selected voice '+x.selVoice+' use nahi hui')});
+  return errs;
+ }
+ async function genStory(part,total,base,lang,shape){
+  var prev='',errs=[];
+  for(var attempt=1;attempt<=3;attempt++){
+   status('Part '+part+'/'+total+' ki story likhi ja rahi hai... try '+attempt+'/3');
+   var out=await gtext(kl3dPrompt(partTopic(base,part,total),lang,shape,prev,errs),false,true);
+   var story=String(out||'').replace(/^```(?:js|javascript)?\s*/i,'').replace(/```\s*$/,'').trim();
+   var start=story.indexOf('const FILM');if(start>0)story=story.slice(start);
+   story=kl3dNormalize(story);
+   errs=kl3dValidate(story,shape).concat(exactCastErrors(story));
+   prev=story;
+   if(!errs.length)return story;
+   if(attempt===3)throw new Error('Part '+part+' ki story theek nahi bani: '+errs.join('; ')+'. Topic thora simple karke dobara Ready dabayein.');
+   status('Part '+part+' check mein masla mila, khud theek kar raha hoon...');
+  }
+ }
+ function loadPart(part,total,story){
+  return new Promise(function(resolve,reject){
+   var done=false;
+   var timer=setTimeout(function(){finish(new Error('Part '+part+' mein bohat time lag gaya. Internet/key check karke dobara try karein.'))},15*60*1000);
+   function finish(e,val){if(done)return;done=true;clearTimeout(timer);window.removeEventListener('message',onMsg);window.KL111._reject=null;e?reject(e):resolve(val)}
+   window.KL111._reject=function(e){finish(e)};
+   function onMsg(ev){
+    var f=$('s3frame');if(!f||ev.source!==f.contentWindow||!ev.data)return;
+    if(ev.data.type==='klipzo3d-saved')finish(null,ev.data.message||('Part '+part+'.mp4'));
+    if(ev.data.type==='klipzo3d-error')finish(new Error('Part '+part+' error: '+(ev.data.message||'dobara try karein')));
+   }
+   window.addEventListener('message',onMsg);
+   window.KL3D.story=story;window.KL3D.ready=false;window.KL3D.waiting=true;
+   $('s3wrap').hidden=false;
+   var f=$('s3frame');f.src='story3d.html?v=111&part='+part+'&t='+Date.now();
+   status('Part '+part+'/'+total+' — 3D duniya aur voices ban rahi hain, phir video khud Gallery/Downloads mein save hogi.');
+   setTimeout(function(){if(!done&&window.KL3D.waiting&&window.KL3D.story)kl3dSend()},2500);
+  });
+ }
+ async function runQueue(){
+  var total=partsVal(),base=$('s3topic').value.trim(),lang=$('s3lang').value,shape=$('s3shape').value;
+  window.KL111.parts=total;window.KL111.running=true;window.KL111.stop=false;
+  window.KL111.statuses=[];for(var i=0;i<total;i++)window.KL111.statuses.push({state:'wait',text:'Intezar'});
+  renderQueue();
+  var nextStory=null;
+  try{
+   for(var part=1;part<=total;part++){
+    if(window.KL111.stop)throw new Error('Queue rok di gayi.');
+    window.KL111.current=part;
+    window.KL111.statuses[part-1]={state:'run',text:'Story ban rahi hai'};renderQueue();
+    var story=nextStory?await nextStory:await genStory(part,total,base,lang,shape);
+    nextStory=null;
+    if(window.KL111.stop)throw new Error('Queue rok di gayi.');
+    window.KL111.statuses[part-1]={state:'run',text:'Voices + video save ho rahi hai'};renderQueue();
+    var saving=loadPart(part,total,story);
+    /* fast: aglay part ki story isi waqt background mein tayyar */
+    if(part<total){nextStory=genStory(part+1,total,base,lang,shape);nextStory.catch(function(){})}
+    var file=await saving;
+    window.KL111.statuses[part-1]={state:'done',text:'Gallery/Downloads: '+file};renderQueue();
+    status('✅ Part '+part+'/'+total+' ready aur save ho gaya'+(part<total?' — ab Part '+(part+1)+' start ho raha hai.':' — tamam parts complete!'));
+   }
+  }catch(e){
+   var cur=window.KL111.current||1;
+   if(window.KL111.statuses[cur-1])window.KL111.statuses[cur-1]={state:'fail',text:e.message||String(e)};
+   err(e.message||String(e));renderQueue();
+  }
+  window.KL111.running=false;renderQueue();
+  var btn=$('s3go');if(btn)btn.disabled=false;
+ }
+ window.kl3dGo=function(){
+  err('');
+  if(!paid()){show('plans');err('👑 3D Story sirf Paid Plan mein hai. Plans se unlock karein.');return}
+  if(window.KL111.running){status('Video pehle se ban rahi hai — Parts Progress dekhein.');return}
+  if(!cast().length){status('Pehle topic select karein, phir characters show honge.');manual();return}
+  if(!allLooks()){status('Pehle har character ki image select karein: '+cast().map(function(x){return x.name}).join(', '));render();return}
+  if(!allVoices()){status('Ab har naam ki voice select karein: '+cast().map(function(x){return x.name+' ki voice'}).join(', '));render();return}
+  var topic=$('s3topic').value.trim();
+  if(topic.length<8){err('Pehle story topic select/likhein.');return}
+  if(!S.keys.length){err('Pehle apni free Gemini key add karein.');show('guide');return}
+  window.KL110.ready=true;window.KL3D_SEL=[];
+  var btn=$('s3go');if(btn)btn.disabled=true;
+  status('✅ Ready! Procedure start ho gaya hai — Part 1 ban raha hai.');
+  runQueue();
+ };
+ var btn=$('s3go');if(btn){btn.textContent='✅ Ready — Video Banana Start Karo';btn.onclick=function(){window.kl3dGo()}}
+ var dur=$('s3duration');if(dur)dur.onchange=function(){window.KL111.parts=partsVal();status(dur.value==='1'?'1 minute ki video — 1 part bane ga.':dur.value+' minute ki video — '+dur.value+' parts banein ge, har part taqreeban 1 minute, ek ke baad ek save hoga.')};
+ render();
+ /* purane intervals flow overwrite karein to foran wapas apna flow */
+ setInterval(function(){var f=$('kl3d-flow');if(f&&!$('kl111-ready')&&!$('kl111-manual'))render()},1200);
+ window.KL111_TEST={render:render,allLooks:allLooks,allVoices:allVoices,exactCastErrors:exactCastErrors,partTopic:partTopic,partsVal:partsVal};
+})();
+</script>
+
+<script>
+/* ===== v111b: Best flow — 10 topics -> Next = 10 naye generate -> select = pura
+   story prompt + characters (Ali, Postman, jo bhi story mein hai) -> character ke
+   mutabiq image select -> naam ke saath voice -> Video Ready start ===== */
+(function(){
+ function $(id){return document.getElementById(id)}
+ function esc(x){return String(x||'').replace(/[&<>\"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+ function paid(){return typeof kl3dPaid==='function'&&kl3dPaid()}
+ var LOOKS={
+  man:{faces:['🧑🏽','👨🏽','🧔🏽'],voice:'Charon',looks:[
+   {label:'Teal kurta',desc:'Young man, black hair, teal kurta',look:"skin '#b97a56', body tall slim, hair black short vol .5, top kurta color '#0f766e' color2 '#99f6e4', bottom trousers '#1f2937', shoes shoes '#111827', beard short, glasses none, hat none"},
+   {label:'Blue shirt',desc:'Young man, blue shirt, neat hair',look:"skin '#a9714b', body tall, hair black slick vol .4, top tshirt color '#2563eb' color2 '#dbeafe', bottom trousers '#111827', shoes shoes '#ffffff', beard none, glasses none, hat none"},
+   {label:'Brown waistcoat',desc:'Young man, beard, brown kurta',look:"skin '#8d5a3b', body medium shoulders 1.1, hair dark brown short, top kurta color '#92400e' color2 '#fde68a', bottom trousers '#451a03', shoes boots '#292524', beard short, glasses none, hat none"}]},
+  postman:{faces:['📬','🧢','🚲'],voice:'Fenrir',looks:[
+   {label:'Postman cap + bag',desc:'Postman, blue cap, uniform, mail bag style',look:"skin '#b97a56', body tall slim, hair black short, hat cap color '#1d4ed8', top tshirt color '#2563eb' color2 '#fbbf24', bottom trousers '#1e3a8a', shoes shoes '#111827', beard short, glasses none"},
+   {label:'Khaki uniform',desc:'Postman, khaki uniform, cap',look:"skin '#a9714b', body medium, hair black short, hat cap color '#92400e', top kurta color '#d6b25e' color2 '#fef3c7', bottom trousers '#78350f', shoes boots '#451a03', beard none, glasses none"},
+   {label:'Green uniform',desc:'Postman, green uniform, glasses',look:"skin '#8d5a3b', body tall, hair dark brown short, hat cap color '#065f46', top tshirt color '#059669' color2 '#a7f3d0', bottom trousers '#064e3b', shoes shoes '#ffffff', beard short, glasses round"}]},
+  woman:{faces:['👩🏽','🧕🏽','👧🏽'],voice:'Aoede',looks:[
+   {label:'Pink dress',desc:'Young woman, long hair, pink dress',look:"skin '#c68863', body medium, hair dark brown long vol .9 back .8, top dress color '#ec4899' color2 '#fbcfe8', bottom trousers '#7e22ce', shoes shoes '#ffffff', beard none, glasses none, hat none"},
+   {label:'Green dress',desc:'Young woman, green dress, gentle smile',look:"skin '#b97a56', body medium, hair black long vol .8 back .7, top dress color '#059669' color2 '#a7f3d0', bottom trousers '#064e3b', shoes shoes '#fef3c7', beard none, glasses none, hat none"},
+   {label:'Purple dress',desc:'Young woman, purple dress, glasses',look:"skin '#d29a73', body slim, hair black long vol .7 back .6, top dress color '#7c3aed' color2 '#ddd6fe', bottom trousers '#4c1d95', shoes shoes '#111827', beard none, glasses round, hat none"}]},
+  oldman:{faces:['👴🏽','👳🏽','🧓🏽'],voice:'Orus',looks:[
+   {label:'White beard',desc:'Old man, white beard, cream robe, turban',look:"skin '#a9714b', body medium belly .5, hair grey short, beard long, hat turban color '#f59e0b', top robe color '#fef3c7' color2 '#f59e0b', bottom trousers '#78350f', shoes boots '#451a03', glasses round"},
+   {label:'Brown coat',desc:'Old man, grey hair, brown coat',look:"skin '#8d5a3b', body medium belly .35, hair grey short vol .35, beard short, hat none, top suit color '#78350f' color2 '#fef3c7', bottom trousers '#292524', shoes shoes '#111827', glasses round"},
+   {label:'Cap wala buzurg',desc:'Old man, cap, blue kurta',look:"skin '#b97a56', body short medium, hair grey short, beard long, hat cap color '#1d4ed8', top kurta color '#1e40af' color2 '#bfdbfe', bottom trousers '#111827', shoes shoes '#ffffff', glasses none"}]},
+  oldwoman:{faces:['👵🏽','🧕🏽','👩🏽'],voice:'Kore',looks:[
+   {label:'Purple dress',desc:'Grandmother, grey bun, glasses, purple dress',look:"skin '#b97a56', body short medium, hair grey bun vol .7 back .5, glasses round, top dress color '#7c3aed' color2 '#ddd6fe', bottom trousers '#4c1d95', shoes shoes '#111827', beard none, hat none"},
+   {label:'Cream dress',desc:'Grandmother, cream dress, glasses',look:"skin '#c68863', body short medium, hair grey long back .6, glasses round, top dress color '#fef3c7' color2 '#f59e0b', bottom trousers '#78350f', shoes shoes '#451a03', beard none, hat none"},
+   {label:'Teal dress',desc:'Grandmother, teal dress',look:"skin '#a9714b', body medium, hair grey bun, top dress color '#0f766e' color2 '#99f6e4', bottom trousers '#134e4a', shoes shoes '#ffffff', beard none, glasses none, hat none"}]},
+  boy:{faces:['👦🏽','🧒🏽','👶🏽'],voice:'Puck',looks:[
+   {label:'Orange hoodie + cap',desc:'Small boy, cap, orange hoodie',look:"skin '#c68863', body short height .72 head 1.15, hair black fringe, hat cap color '#2563eb', top hoodie color '#f97316' color2 '#ffedd5', bottom shorts '#1d4ed8', shoes shoes '#dc2626', beard none, glasses none"},
+   {label:'Blue t-shirt',desc:'Small boy, blue t-shirt',look:"skin '#b97a56', body short height .75 head 1.1, hair black short, top tshirt color '#2563eb' color2 '#dbeafe', bottom shorts '#111827', shoes shoes '#ffffff', beard none, glasses none, hat none"},
+   {label:'Green kurta',desc:'Small boy, green kurta',look:"skin '#a9714b', body short height .7 head 1.15, hair dark brown fringe, top kurta color '#059669' color2 '#a7f3d0', bottom trousers '#064e3b', shoes shoes '#fef3c7', beard none, glasses none, hat none"}]},
+  girl:{faces:['👧🏽','👩🏽','🧕🏽'],voice:'Leda',looks:[
+   {label:'Pink dress',desc:'Young girl, pink dress, long hair',look:"skin '#d29a73', body short slim height .82, hair black long vol .8 back .7, top dress color '#ec4899' color2 '#fbcfe8', bottom trousers '#7e22ce', shoes shoes '#ffffff', beard none, glasses none, hat none"},
+   {label:'Yellow dress',desc:'Young girl, yellow dress',look:"skin '#c68863', body short slim height .8, hair dark brown long, top dress color '#f59e0b' color2 '#fef3c7', bottom trousers '#92400e', shoes shoes '#ffffff', beard none, glasses none, hat none"},
+   {label:'Blue dress',desc:'Young girl, blue dress, glasses',look:"skin '#b97a56', body short slim height .84, hair black long, top dress color '#2563eb' color2 '#dbeafe', bottom trousers '#1e3a8a', shoes shoes '#111827', beard none, glasses round, hat none"}]}
+ };
+ function person(name,role,type){
+  var t=LOOKS[type]||LOOKS.man;
+  return{name:name,role:role,faces:t.faces,looks:t.looks,voice:t.voice,selLook:-1,selVoice:''};
+ }
+ function castFor(item){
+  if(item&&Array.isArray(item.characters)&&item.characters.length>=2){
+   return item.characters.slice(0,3).map(function(c){return person(String(c.name||'Ali').slice(0,24),String(c.role||'Character').slice(0,40),String(c.type||'man').toLowerCase())});
+  }
+  var all=((item&&item.t)||'')+' '+((item&&item.d)||'');all=all.toLowerCase();
+  if(/postman|khat|daak/.test(all))return[person('Ali Postman','Postman / hero','postman'),person('Saima','Customer','woman'),person('Old Man','Buzurg / raaz wala','oldman')];
+  if(/darzi|kapray|seena/.test(all))return[person('Ali Darzi','Darzi / hero','man'),person('Saima','Customer','woman'),person('Old Man','Buzurg / raaz wala','oldman')];
+  if(/rickshaw|driver|bus|train|sawari/.test(all))return[person('Ahmed Driver','Driver / hero','man'),person('Fatima','Musafir','woman'),person('Chotu','Bacha','boy')];
+  if(/ustad|teacher|school|student|imtihan/.test(all))return[person('Ustad Ji','Ustad / guide','oldman'),person('Chotu','Student','boy'),person('Saima','Student','girl')];
+  if(/dadi|nani/.test(all))return[person('Dadi','Dadi jaan','oldwoman'),person('Chotu','Pota','boy'),person('Ali','Beta','man')];
+  if(/doctor|hospital|mareez/.test(all))return[person('Dr Ahmed','Doctor','man'),person('Saima','Mareez ki beti','woman'),person('Old Man','Mareez','oldman')];
+  if(/dukaan|shop|bazar|customer|chai wala/.test(all))return[person('Ahmed Dukaandaar','Dukaan daar','man'),person('Fatima','Customer','woman'),person('Old Man','Buzurg customer','oldman')];
+  if(/ladki|girl|aurat|mehman|tasveer/.test(all))return[person('Fatima','Heroine','woman'),person('Ahmed','Hero','man')];
+  if(/bacha|ladka|boy/.test(all))return[person('Chotu','Bacha hero','boy'),person('Dadi','Dadi jaan','oldwoman'),person('Ustad Ji','Guide','oldman')];
+  var h=0;for(var i=0;i<all.length;i++)h=(h*31+all.charCodeAt(i))|0;
+  var sets=[
+   [person('Ali','Hero','man'),person('Saima','Heroine','woman'),person('Old Man','Buzurg / raaz wala','oldman')],
+   [person('Ahmed','Hero','man'),person('Fatima','Heroine','woman')],
+   [person('Chotu','Bacha hero','boy'),person('Dadi','Dadi jaan','oldwoman'),person('Ustad Ji','Guide','oldman')]];
+  return sets[Math.abs(h)%sets.length];
+ }
+ function fullPrompt(){
+  var c=(window.KL110&&window.KL110.cast)||[];
+  var dur=$('s3duration'),lang=$('s3lang'),shape=$('s3shape'),topic=$('s3topic');
+  var lines=[];
+  lines.push('STORY PROMPT — '+((window.KL110&&window.KL110.topic)||''));
+  lines.push(topic?topic.value:'');
+  lines.push('Characters ('+c.length+'): '+c.map(function(x){return x.name+' ('+x.role+')'}).join(', '));
+  c.forEach(function(x){
+   lines.push(x.name+': image '+(x.selLook>-1?x.looks[x.selLook].label:'select karni hai')+' | voice '+(x.selVoice||'select karni hai'));
+  });
+  lines.push('Language: '+(lang?lang.value:'Roman Urdu')+' | Shape: '+(shape&&shape.value==='wide'?'16:9 Long':'9:16 Short')+' | Length: '+(dur?dur.value:'1')+' minute ('+(dur?dur.value:'1')+' part, har part taqreeban 1 minute)');
+  lines.push('Family-safe shocking twist, khoon/khatarnaak manzar nahi, aakhir mein achha paighaam. Har character wahi naam, wahi image aur wahi voice rakhe.');
+  return lines.join('\n');
+ }
+ function injectPrompt(){
+  var flow=$('kl3d-flow');if(!flow||!window.KL110||!window.KL110.cast.length)return;
+  var box=$('kl111-promptbox');
+  if(!box){
+   box=document.createElement('div');box.className='kl-step';box.id='kl111-promptbox';
+   flow.appendChild(box);
+  }
+  var txt=fullPrompt();
+  if(box.dataset.txt!==txt){
+   box.dataset.txt=txt;
+   box.innerHTML='<h3>📝 Pura Story Prompt</h3><p class="m" style="color:#e0e7ff">Topic select karte hi pura prompt ban gaya hai. Character/voice select karne se ye khud update hota hai.</p><textarea readonly rows="8" style="width:100%;border-radius:12px;padding:12px;font-weight:600">'+esc(txt)+'</textarea><button class="btn s" type="button" id="kl111-copy" style="margin-top:10px">📋 Prompt Copy Karo</button>';
+   var b=$('kl111-copy');if(b)b.onclick=function(){try{navigator.clipboard.writeText(txt);b.textContent='✅ Copy ho gaya'}catch(e){var ta=box.querySelector('textarea');ta.select();document.execCommand('copy');b.textContent='✅ Copy ho gaya'}};
+  }
+  var rb=$('kl111-ready');if(rb)rb.textContent='🎬 Video Ready — Video Tayyar Start Karo';
+  var go=$('s3go');if(go&&!window.KL111.running)go.textContent='🎬 Video Ready — Video Tayyar Start Karo';
+  var nt=$('s3newtopics');if(nt&&!nt.disabled)nt.textContent='➡️ Next — 10 Naye Topics Generate Karo';
+ }
+ function pick(item){
+  if(!paid()){show('plans');return}
+  var t=$('s3topic');
+  if(t)t.value=item.t+' — '+item.d+' Kahani family-safe rakho, khoon/khatarnaak manzar nahi, aakhir mein shocking lekin safe twist aur achha paighaam ho.';
+  window.KL110.topic=item.t;
+  window.KL110.cast=castFor(item);
+  window.KL110.ready=false;
+  if(window.KL111_TEST)window.KL111_TEST.render();
+  injectPrompt();
+  var st=$('s3status');
+  if(st)st.textContent='Topic select ho gaya: '+item.t+' — pura story prompt ban gaya. Is story mein '+window.KL110.cast.length+' characters hain: '+window.KL110.cast.map(function(x){return x.name}).join(', ')+'. Ab har character ki image select karein, phir naam ke saath voice.';
+  var f=$('kl3d-flow');if(f)f.scrollIntoView({behavior:'smooth',block:'start'});
+ }
+ window.kl3dPickTopic=pick;
+ /* manual topic: purana handler rok kar apna cast */
+ document.addEventListener('click',function(ev){
+  if(ev.target&&ev.target.id==='kl111-manual'){
+   ev.stopPropagation();ev.preventDefault();
+   if(!paid()){show('plans');return}
+   var t=$('s3topic'),v=t?t.value.trim():'';
+   if(v.length<8){var st=$('s3status');if(st)st.textContent='Pehle apna story topic likhein, phir Characters Dikhao dabayein.';if(t)t.focus();return}
+   pick({t:v.slice(0,70),d:v});
+  }
+ },true);
+ /* Next: 10 naye topics generate (Gemini), fail ho to purana batch */
+ var _oldNew=window.kl3dNewTopics;
+ window.kl3dNewTopics=async function(){
+  if(!paid()){show('plans');return}
+  var btn=$('s3newtopics'),box=$('s3topics'),st=$('s3status');
+  if(!window.S||!S.keys||!S.keys.length){if(_oldNew)_oldNew();return}
+  if(btn){btn.disabled=true;btn.textContent='⏳ 10 naye topics generate ho rahe hain...'}
+  try{
+   var prompt='Generate exactly 10 NEW original shocking family-safe story topics in Roman Urdu for 3D animated videos. Curiosity hook, mystery twist, no violence/gore, no copyrighted story. Each topic must have 2 or 3 named characters. Return ONLY a JSON array, no markdown: [{"t":"short title","d":"2-3 sentence Roman Urdu story hook","characters":[{"name":"Ali Postman","role":"Postman hero","type":"postman"},{"name":"Saima","role":"Customer","type":"woman"}]}]. type only one of man,woman,oldman,oldwoman,boy,girl,postman. Names must match the story (darzi, postman, driver, dadi, ustad, jo bhi ho).';
+   var out=await gtext(prompt,false,true);
+   var txt=String(out||'');var a=txt.indexOf('['),b=txt.lastIndexOf(']');
+   if(a<0||b<a)throw new Error('topics parse fail');
+   var items=JSON.parse(txt.slice(a,b+1)).filter(function(x){return x&&x.t&&x.d}).slice(0,10);
+   if(items.length<5)throw new Error('kam topics aaye');
+   if(box){
+    box.innerHTML='';
+    items.forEach(function(item,n){
+     var btn2=document.createElement('button');btn2.type='button';
+     btn2.style.cssText='text-align:left;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;border-radius:14px;padding:13px 14px;cursor:pointer;width:100%';
+     var chars=(item.characters||[]).map(function(c){return c.name}).join(', ');
+     btn2.innerHTML='<div style="font-weight:900;font-size:17px;line-height:1.35">'+(n+1)+'. 😲 '+esc(item.t)+'</div><div style="font-size:14px;line-height:1.55;color:#ede9fe;margin-top:5px">'+esc(item.d)+'</div>'+(chars?'<div style="font-size:13px;color:#fde68a;margin-top:6px">👥 Characters: '+esc(chars)+'</div>':'')+'<div style="font-weight:800;color:#fbbf24;margin-top:8px">▶ Ye topic select karo — pura prompt bane ga</div>';
+     btn2.onclick=function(){pick(item)};
+     box.appendChild(btn2);
+    });
+   }
+   var cc=$('s3topiccount');if(cc)cc.textContent='✨ 10 naye topics generate ho gaye. Pasand na aaye to dobara Next dabayein, aur 10 naye aayenge.';
+   if(st)st.textContent='10 naye topics tayyar hain — ek select karein.';
+   var w=$('s3topicswrap');if(w)w.scrollIntoView({behavior:'smooth',block:'start'});
+  }catch(e){
+   if(st)st.textContent='Naye topics generate nahi hue, purane batch se 10 dikha raha hoon.';
+   if(box)box.innerHTML='';
+   if(_oldNew)_oldNew();
+  }
+  if(btn){btn.disabled=false;btn.textContent='➡️ Next — 10 Naye Topics Generate Karo'}
+ };
+ setInterval(injectPrompt,900);
+ injectPrompt();
+ window.KL111B_TEST={castFor:castFor,fullPrompt:fullPrompt,pick:pick};
+})();
+</script>
+
+<style>
+/* v111 busy screen: progress + reading, lightweight (no images/network) */
+#kl111-busy{position:sticky;top:8px;z-index:60;margin:14px 0;border:2px solid #8b5cf6;border-radius:18px;background:linear-gradient(160deg,#111827,#2e1065);color:#fff;padding:14px;box-shadow:0 12px 30px rgba(0,0,0,.28)}
+#kl111-busy[hidden]{display:none}
+.kl111b-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.kl111b-head b{font-size:18px;line-height:1.35}
+#kl111b-pct{font-size:22px;font-weight:900;color:#fbbf24;white-space:nowrap}
+.kl111b-bar{height:14px;background:rgba(255,255,255,.18);border-radius:999px;overflow:hidden;margin:10px 0 8px}
+#kl111b-fill{display:block;height:100%;width:0;background:linear-gradient(90deg,#22c55e,#fbbf24);border-radius:999px;transition:width .35s ease}
+#kl111b-now{margin:6px 0;font-weight:800;line-height:1.55;color:#ede9fe}
+#kl111b-parts{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}
+.kl111b-chip{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:6px 10px;font-size:13px;font-weight:800}
+.kl111b-chip.done{background:#14532d}.kl111b-chip.run{background:#713f12}.kl111b-chip.fail{background:#7f1d1d}
+.kl111b-tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:12px 0 9px}
+.kl111b-tab{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;border-radius:12px;padding:10px 3px;font-weight:900;cursor:pointer}
+.kl111b-tab.on{background:#f59e0b;color:#111827;border-color:#f59e0b}
+.kl111b-items{display:grid;gap:7px}
+.kl111b-item{text-align:left;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;border-radius:12px;padding:10px 12px;font-weight:800;cursor:pointer}
+.kl111b-item.on{background:#fff;color:#111827}
+#kl111b-read{background:#fff;color:#111827;border-radius:14px;padding:13px;margin-top:9px;line-height:1.65;content-visibility:auto}
+#kl111b-read h4{margin:0 0 6px;font-size:17px}
+#kl111b-read p{margin:0}
+.kl111b-shop{display:inline-block;margin-top:10px;background:#f59e0b;color:#111827;font-weight:900;text-decoration:none;border-radius:11px;padding:11px 14px}
+.kl111b-foot{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:11px}
+.kl111b-foot small{color:#ddd6fe;line-height:1.45}
+#kl111b-toggle{flex:0 0 auto;border:0;border-radius:11px;padding:10px 12px;font-weight:900;cursor:pointer;background:#fff;color:#111827}
+@media(max-width:520px){.kl111b-tabs{grid-template-columns:repeat(3,1fr)}.kl111b-head b{font-size:16px}}
+</style>
+<script id="kl111-busy-script">
+/* ===== v111 busy screen: progress show + jokes/poetry/tech/stories/shop reading
+   Video background mein banti rehti hai; user isi jagah parhta hai, progress
+   upar sticky show hota hai. Ready part direct download hokar Gallery/Downloads
+   mein jata hai (engine anchor download). Halka code: static text, no images,
+   no network, throttled observer — app par bojh nahi. ===== */
+(function(){
+ function $(id){return document.getElementById(id)}
+ function esc(x){return String(x||'').replace(/[&<>\"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[c]})}
+ var DATA={
+  jokes:{label:'😂 Jokes',items:[
+   {t:'Teacher aur student',b:'Teacher: Agar tumhare paas 10 aam hon aur main 3 le loon to kya bachega? Student: Sir, jhagra bachega, aam to main dunga hi nahi! 😄'},
+   {t:'Mobile ki battery',b:'Ek aadmi bola: Mera mobile bohat wafadar hai. Dost: Kaise? Aadmi: Jab sab se zyada zaroorat hoti hai, tabhi battery khatam karke saath chhor deta hai! 😂'},
+   {t:'Doctor ki fees',b:'Mareez: Doctor sahab, fees bohat zyada hai. Doctor: Fikar na karein, aadhi fees mein main sirf aadhi bemari bataunga! 😄'}]},
+  poetry:{label:'🌙 Poetry',items:[
+   {t:'Umeed ka diya',b:'Andheri raat mein bhi ek diya jal sakta hai,<br>Jo dil mein ho umeed, woh raasta nikal sakta hai.<br>Thak kar baithna manzil ka faisla nahi hota,<br>Har girne wala insaan phir sambhal sakta hai.'},
+   {t:'Maa ki dua',b:'Maa ki dua mein woh asar hota hai,<br>Jo mushkil raaston ko bhi aasan kar deta hai.<br>Duniya ki har daulat ek taraf rakho,<br>Maa ka muskurana ghar ko jannat kar deta hai.'},
+   {t:'Mehnat ka phal',b:'Mehnat kabhi khaali haath nahi lautati,<br>Waqt lagta hai magar qismat jagati hai.<br>Jo roz thora thora aage barhta hai,<br>Uski manzil khud use awaaz lagati hai.'}]},
+  tech:{label:'📱 Tech',items:[
+   {t:'Mobile slow hai? Pehle ye karein',b:'Storage mein kam az kam 2 GB jagah khaali rakhein, ghair zaroori apps band karein aur phone ek dafa restart karein. Aksar mobile bina kisi app ke hi tez ho jata hai.'},
+   {t:'WhatsApp privacy check',b:'Settings → Privacy mein jaa kar profile photo, last seen aur status sirf apne contacts ko dikhayein. Anjaan number se aane wale link par click na karein.'},
+   {t:'Battery zyada chalane ka tareeqa',b:'Screen brightness auto rakhein, background apps band karein aur charging ke dauran heavy game/video editing na karein. Battery ki umar bhi barhegi aur phone garam bhi kam hoga.'}]},
+  stories:{label:'📖 Stories',items:[
+   {t:'Chhota diya aur hawa',b:'Ek chhota diya tez hawa se darta tha. Buzurg ne kaha: Tumhara kaam hawa ko rokna nahi, apni roshni bachana hai. Diya ne sheesha lagaya aur poori raat jalta raha. Seekh: Halat badalna mushkil ho to apna tareeqa badal lo.'},
+   {t:'Do dost aur pul',b:'Do doston ne mil kar nadi par chhota pul banaya. Pehle din sirf do takhtay lage, lekin roz ke kaam se ek haftay mein poora gaon us pul se guzarne laga. Seekh: Bara kaam roz ke chhote qadam se banta hai.'},
+   {t:'Gumshuda chabi',b:'Ali ki chabi gum ho gayi. Us ne ghabrahat mein poora ghar ulta kar diya, phir sakoon se socha ke aakhri dafa chabi kahan rakhi thi. Chabi darwazay ke paas hi mili. Seekh: Sakoon se sochna aksar sab se tez hal hota hai.'}]},
+  shop:{label:'🛍️ Shop',items:[
+   {t:'Paisay parcel milne par',b:'Aasaan Kharid par Cash on Delivery hai — pehle parcel ghar aaye, phir paisay dein. Total qeemat pehle se clear hoti hai aur delivery free hai.',shop:1},
+   {t:'Women fashion aur makeup',b:'Handbag, makeup, skincare aur women fashion ki cheezein ghar baithe order karein. Pasand aaye to shop khol kar order kar dein, video background mein banti rahegi.',shop:1},
+   {t:'Men fashion aur ghar ki cheezein',b:'Tracksuit, gloves, kitchen aur home essentials bhi shop par hain. Cash on Delivery, free delivery, pooray Pakistan mein.',shop:1}]}
+ };
+ var state={tab:'jokes',item:0,shown:false,closed:false,wasRunning:false,maxPct:0,enginePct:null,finished:false};
+ function build(){
+  if($('kl111-busy'))return $('kl111-busy');
+  var q=$('kl111-queue');if(!q)return null;
+  var box=document.createElement('section');box.id='kl111-busy';box.hidden=true;box.setAttribute('aria-label','Video progress aur parhne ke liye');
+  box.innerHTML='<div class="kl111b-head"><b>🎬 Video ban rahi hai — aap yahin parhein</b><span id="kl111b-pct">0%</span></div>'
+   +'<div class="kl111b-bar"><i id="kl111b-fill"></i></div>'
+   +'<p id="kl111b-now" aria-live="polite">Abhi ho raha hai: tayyari…</p>'
+   +'<div id="kl111b-parts"></div>'
+   +'<div id="kl111b-readwrap"><div class="kl111b-tabs" role="tablist">'
+   +Object.keys(DATA).map(function(k){return '<button type="button" class="kl111b-tab" data-tab="'+k+'" aria-pressed="false">'+DATA[k].label+'</button>'}).join('')
+   +'</div><div class="kl111b-items" id="kl111b-items"></div><article id="kl111b-read"></article></div>'
+   +'<div class="kl111b-foot"><small>Background mein video ready ho rahi hai. Ye page band na karein — ready hote hi direct download start hokar Gallery/Downloads mein jayegi.</small><button type="button" id="kl111b-toggle">Parhna chhupao</button></div>';
+  q.parentNode.insertBefore(box,q.nextSibling);
+  box.querySelectorAll('.kl111b-tab').forEach(function(b){b.onclick=function(){state.tab=b.dataset.tab;state.item=0;renderRead()}});
+  $('kl111b-toggle').onclick=function(){
+   if(state.finished){box.hidden=true;state.closed=true;return}
+   var w=$('kl111b-readwrap');w.hidden=!w.hidden;this.textContent=w.hidden?'Parhna dikhao':'Parhna chhupao';
+  };
+  renderRead();
+  return box;
+ }
+ function renderRead(){
+  var box=$('kl111-busy');if(!box)return;
+  box.querySelectorAll('.kl111b-tab').forEach(function(b){var on=b.dataset.tab===state.tab;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')});
+  var items=DATA[state.tab].items;
+  $('kl111b-items').innerHTML=items.map(function(x,i){return '<button type="button" class="kl111b-item'+(i===state.item?' on':'')+'" data-i="'+i+'">'+esc(x.t)+'</button>'}).join('');
+  $('kl111b-items').querySelectorAll('.kl111b-item').forEach(function(b){b.onclick=function(){state.item=+b.dataset.i;renderRead()}});
+  var x=items[state.item];
+  $('kl111b-read').innerHTML='<h4>'+esc(x.t)+'</h4><p>'+x.b+'</p>'+(x.shop?'<a class="kl111b-shop" href="https://aasaankharid.incart.pk/" target="_blank" rel="noopener" data-noad="1">🛒 Aasaan Kharid — Cash on Delivery Order Karein</a>':'');
+ }
+ function stage(txt){
+  txt=String(txt||'');
+  var m=txt.match(/Saving video\s+(\d+)%/i);
+  if(m)return{frac:.65+.34*(+m[1]/100),now:'video Gallery ke liye save ho rahi hai — '+m[1]+'%'};
+  if(/final file/i.test(txt))return{frac:.98,now:'final MP4 file ban rahi hai'};
+  m=txt.match(/Making voice\s+(\d+)\s+of\s+(\d+):\s*([^…\.]+)/i);
+  if(m)return{frac:.35+.28*((+m[1]-1)/Math.max(1,+m[2])),now:m[3].trim()+' ki voice ban rahi hai ('+m[1]+'/'+m[2]+')'};
+  if(/voices ready|video save ho rahi/i.test(txt))return{frac:.65,now:'voices ready hain, ab video save start ho rahi hai'};
+  if(/voices ban rahi/i.test(txt))return{frac:.45,now:'characters ki voices ban rahi hain'};
+  if(/3D duniya|Building/i.test(txt))return{frac:.3,now:'characters aur 3D jagah ban rahi hai'};
+  if(/check mein masla|theek kar raha/i.test(txt))return{frac:.2,now:'kahani check ho rahi hai, masla khud theek ho raha hai'};
+  if(/story likhi ja rahi/i.test(txt))return{frac:.12,now:'kahani likhi ja rahi hai'};
+  if(/Ready! Procedure start/i.test(txt))return{frac:.05,now:'procedure start ho gaya hai, Part 1 ban raha hai'};
+  if(/ready aur save ho gaya/i.test(txt))return{frac:1,now:txt};
+  return{frac:null,now:txt};
+ }
+ function update(){
+  var box=build();if(!box)return;
+  var K=window.KL111||{},running=!!K.running,statuses=K.statuses||[];
+  if(running&&!state.wasRunning){state.closed=false;state.finished=false;state.maxPct=0;state.enginePct=null;
+   var w=$('kl111b-readwrap');if(w)w.hidden=false;var tg=$('kl111b-toggle');if(tg)tg.textContent='Parhna chhupao';
+   setTimeout(function(){box.scrollIntoView({behavior:'smooth',block:'start'})},80);}
+  state.wasRunning=running;
+  if(!running&&!statuses.length)return;
+  if(state.closed&&!running)return;
+  box.hidden=false;state.shown=true;
+  var total=Math.max(1,statuses.length||K.parts||1);
+  var done=statuses.filter(function(x){return x.state==='done'}).length;
+  var failed=statuses.some(function(x){return x.state==='fail'});
+  var txt=($('s3status')&&$('s3status').textContent)||'';
+  var st=stage(txt);
+  var frac=st.frac;
+  if(state.enginePct!=null&&running)frac=Math.max(frac==null?0:frac,.65+.34*(state.enginePct/100));
+  var pct;
+  if(done>=total&&!running)pct=100;
+  else if(frac==null)pct=Math.round(done/total*100);
+  else pct=Math.round(Math.min(total,(done+Math.min(.99,frac)))/total*100);
+  if(running)pct=Math.max(pct,state.maxPct);
+  state.maxPct=Math.max(state.maxPct,pct);
+  $('kl111b-pct').textContent=pct+'%';
+  $('kl111b-fill').style.width=pct+'%';
+  var now;
+  if(failed&&!running)now='❌ Masla aa gaya: '+(($('s3err')&&$('s3err').textContent)||'dobara Video Ready dabayein.');
+  else if(done>=total&&!running)now='✅ Tamam parts ready hain — download start ho gaya, video Gallery/Downloads mein hai.';
+  else now='Abhi ho raha hai: '+(st.now||'video ban rahi hai…');
+  if($('kl111b-now').textContent!==now)$('kl111b-now').textContent=now;
+  $('kl111b-parts').innerHTML=statuses.map(function(x,i){
+   var icon=x.state==='done'?'✅':x.state==='fail'?'❌':x.state==='run'?'⏳':'⚪';
+   return '<span class="kl111b-chip '+x.state+'">'+icon+' Part '+(i+1)+'/'+total+'</span>';
+  }).join('');
+  state.finished=!running&&statuses.length>0&&(done>=total||failed);
+  var tg2=$('kl111b-toggle');
+  if(tg2&&state.finished)tg2.textContent='Band karo';
+ }
+ var timer=null;
+ function schedule(){if(timer)return;timer=setTimeout(function(){timer=null;update()},220)}
+ function init(){
+  build();
+  ['s3status','s3err','kl111-queue'].forEach(function(id){var e=$(id);if(e&&window.MutationObserver)new MutationObserver(schedule).observe(e,{childList:true,subtree:true,characterData:true})});
+  window.addEventListener('message',function(ev){
+   var f=$('s3frame');if(!f||ev.source!==f.contentWindow||!ev.data)return;
+   if(ev.data.type==='klipzo3d-progress'&&isFinite(ev.data.percent)){state.enginePct=Math.max(0,Math.min(100,+ev.data.percent));schedule()}
+   if(ev.data.type==='klipzo3d-status'||ev.data.type==='klipzo3d-saved'||ev.data.type==='klipzo3d-error')schedule();
+  });
+  setInterval(function(){if((window.KL111&&window.KL111.running)||state.shown)update()},800);
+  update();
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+ window.KL111_BUSY_TEST={data:DATA,stage:stage,update:update,state:state};
 })();
 </script>
 </body></html>

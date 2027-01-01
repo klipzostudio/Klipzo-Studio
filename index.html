@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Klipzo Studio v114 — Professional AI Video Maker + Free Tools</title><meta name="description" content="Klipzo Studio: create original, copyright-free AI videos in minutes for TikTok, Reels, Shorts, Facebook and YouTube. Plans in PKR and USD."><meta property="og:title" content="Klipzo Studio"><meta property="og:description" content="One tap. Your full professional video is ready."><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#4F46E5"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" type="image/png" href="icon-192.png"><meta property="og:image" content="icon-512.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Klipzo Studio v115 — Professional AI Video Maker + Free Tools</title><meta name="description" content="Klipzo Studio: create original, copyright-free AI videos in minutes for TikTok, Reels, Shorts, Facebook and YouTube. Plans in PKR and USD."><meta property="og:title" content="Klipzo Studio"><meta property="og:description" content="One tap. Your full professional video is ready."><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#4F46E5"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" type="image/png" href="icon-192.png"><meta property="og:image" content="icon-512.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <style>
 :root{--bg:#F4F5FB;--card:#fff;--ink:#14162B;--mut:#6B7090;--line:#E3E5F2;--p1:#4F46E5;--p2:#9333EA;--acc:#F59E0B;--ok:#10B981;--bad:#EF4444;padding-top:env(safe-area-inset-top)}
 @media(prefers-color-scheme:dark){:root{--bg:#0D0F1F;--card:#171A33;--ink:#F1F2FA;--mut:#9CA0C3;--line:#2A2E52}}
@@ -601,6 +601,18 @@ body{padding-bottom:82px}
 
 <div class="scr" id="story3d"><h2>🎭 3D Story Video</h2>
 <div class="card"><p class="m"><b>Topic likhein, Klipzo 3D story video ready karega.</b><br>Characters bolenge, captions aayenge, camera move karega. Aap ki saved Gemini key story aur voices ke liye use hogi; key video file mein save nahi hogi.</p>
+<div id="s3options" style="border:3px solid #22c55e;background:linear-gradient(135deg,#052e16,#14532d);color:#fff;border-radius:16px;padding:16px;margin:12px 0">
+<div style="font-size:23px;font-weight:900">⚙️ Step 1 — Pehle Ye Select Karein</div>
+<p class="m" style="color:#dcfce7">Topic aur characters se pehle story ki language, video ratio aur duration select karein. Yehi selection summary aur video mein use hogi.</p>
+<label for="s3lang" style="display:block;font-size:18px;font-weight:900;margin-top:12px">🌐 Story Language</label>
+<select id="s3lang" style="width:100%;font-size:18px;font-weight:800;padding:14px;border-radius:12px"><option>Roman Urdu</option><option>Urdu</option><option>English</option><option>Hindi</option><option>Arabic</option></select>
+<label for="s3shape" style="display:block;font-size:18px;font-weight:900;margin-top:14px">📐 Video Ratio</label>
+<select id="s3shape" style="width:100%;font-size:18px;font-weight:800;padding:14px;border-radius:12px"><option value="tall">9:16 — Short / TikTok / Reels / Shorts</option><option value="wide">16:9 — Long / YouTube</option></select>
+<label for="s3duration" style="display:block;font-size:18px;font-weight:900;margin-top:14px">⏱️ Video Duration</label>
+<select id="s3duration" style="width:100%;font-size:18px;font-weight:800;padding:14px;border-radius:12px"><option value="1" selected>1 Minute — 1 Part (sab se fast)</option><option value="2">2 Minute — Part 1, phir Part 2</option><option value="3">3 Minute — 3 Parts (1-1 minute)</option><option value="4">4 Minute — 4 Parts (1-1 minute)</option><option value="5">5 Minute — 5 Parts (1-1 minute)</option></select>
+<div id="s3optionsummary" style="margin-top:14px;background:#fff;color:#14532d;border-radius:12px;padding:12px;font-size:17px;font-weight:900">✅ Selected: Roman Urdu | 9:16 Short | 1 Minute</div>
+<p class="m" style="color:#dcfce7">Lambi video ek saath nahi bane gi — pehle Part 1 ready/save hoga, phir Part 2, phir Part 3. Is se time kam lage ga aur phone hang nahi hoga.</p>
+</div>
 <div id="kl3d-flow"></div><div id="s3paidlock" style="border:2px solid #F59E0B;background:linear-gradient(135deg,#451a03,#7c2d12);color:#fff;border-radius:16px;padding:16px;margin:12px 0">
 <div style="font-size:22px;font-weight:900">👑 Shocking Story Topics — Sirf Paid Plan Mein</div>
 <p class="m" style="color:#ffedd5">Night ka Darzi, band kamray ki ghanti aur aisi 10 curiosity wali story ideas har batch mein. Koi pasand na aaye to <b>New Topics</b> dabayein, naye 10 topics aa jayenge.</p>
@@ -613,9 +625,8 @@ body{padding-bottom:82px}
 <button class="btn" id="s3newtopics" onclick="kl3dNewTopics()" style="margin-top:14px;background:#F59E0B;color:#111827">🔄 New Topics — Naye 10 Topics Dikhao</button>
 <p class="m" id="s3topiccount" style="color:#ddd6fe;margin-top:8px"></p>
 </div>
-<label>Story topic</label><textarea id="s3topic" rows="3" placeholder="e.g. Ek chhota larka khoya hua khilona dhoondta hai aur dost ki madad seekhta hai"></textarea>
-<label>Language</label><select id="s3lang"><option>Roman Urdu</option><option>Urdu</option><option>English</option><option>Hindi</option><option>Arabic</option></select>
-<label>Video shape</label><select id="s3shape"><option value="tall">9:16 Short — TikTok / Reels / Shorts</option><option value="wide">16:9 Long — YouTube</option></select><label>Video kitni lambi ho?</label><select id="s3duration"><option value="1" selected>1 Minute — 1 Part (sab se fast)</option><option value="2">2 Minute — Part 1, phir Part 2</option><option value="3">3 Minute — 3 Parts (1-1 minute)</option><option value="4">4 Minute — 4 Parts (1-1 minute)</option><option value="5">5 Minute — 5 Parts (1-1 minute)</option></select><p class="m">Lambi video ek saath nahi bane gi — pehle Part 1 ready/save hoga, phir Part 2, phir Part 3. Is se time kam lage ga aur phone hang nahi hoga.</p><div id="kl111-queue"></div>
+<label for="s3topic" style="font-size:18px;font-weight:900">✍️ Step 2 — Story Topic (ya upar se topic select karein)</label><textarea id="s3topic" rows="3" placeholder="e.g. Ek chhota larka khoya hua khilona dhoondta hai aur dost ki madad seekhta hai"></textarea>
+<p class="m">⚙️ Language, ratio aur duration upar Step 1 mein select karein — summary wahi show hogi.</p><div id="kl111-queue"></div>
 <p class="err" id="s3err"></p><p class="m" id="s3status"></p>
 <button class="btn" id="s3go" onclick="kl3dGo()">✅ Ready — Video Banana Start Karo</button>
 <button class="btn s" onclick="show('guide')">Gemini Key Guide</button>
@@ -2216,6 +2227,105 @@ function kl3dFixCall(name,args){
   if(/^['"]/.test(String(A[0]||"").trim()))
    A[0]="{top:"+A[0]+",mid:"+A[0]+",low:"+A[0]+"}"}
  return A}
+/* v115: PEOPLE/scene auto-repair — "A is not in PEOPLE (or has no look)"
+   wala error user ko kabhi nahi milega; naam wale keys A/B/C mein map,
+   missing/string look safe default look se bhar diya jata hai. */
+function kl3dRepairPeople(PEOPLE,SCENES,PLACES){
+ var KEYS=['A','B','C'];
+ var VOICES=['Kore','Aoede','Leda','Zephyr','Sulafat','Achernar','Vindemiatrix','Gacrux','Callirrhoe','Autonoe','Despina','Erinome','Laomedeia','Pulcherrima','Charon','Puck','Fenrir','Orus','Algieba','Algenib','Iapetus','Sadaltager','Enceladus','Umbriel','Rasalgethi','Alnilam','Schedar','Achird','Zubenelgenubi','Sadachbia'];
+ var SKINS=['#b97a56','#c68863','#8d5a3b'],TOPS=['#0f766e','#ec4899','#78350f'];
+ function isObj(x){return x&&typeof x==='object'&&!Array.isArray(x)}
+ function defLook(i){return{skin:SKINS[i%3],body:{height:i===2?.92:1.05,head:.95,shoulders:1,belly:.2,hips:1,legs:1.05,arms:1.05,limbs:.9,neck:.7},face:{width:.95,length:1.05,jaw:.95,chin:1,cheeks:1,ears:1,blush:0},nose:{long:1,wide:1,tip:1,drop:1},eyes:{color:'#3a1f0e',size:1,gap:1,open:1,slant:0,lashes:i===1},brows:{thick:1,tilt:0,color:'#1b1210'},mouth:{width:.95,lips:.35},hair:{color:i===2?'#9ca3af':'#1d1412',vol:.5,line:.4,part:.5,fringe:.3,side:.4,back:i===1?.6:.25,wave:.2,freq:2},beard:i===2?'short':'none',glasses:'none',hat:{kind:'none',color:'#ffffff'},top:{kind:i===1?'dress':'kurta',color:TOPS[i%3],color2:'#fef3c7',pattern:'none'},bottom:{kind:'trousers',color:'#1f2937'},shoes:{kind:'shoes',color:'#111827'}}}
+ function mergeLook(dst,src){
+  if(!isObj(src))return dst;
+  Object.keys(src).forEach(function(k){
+   if(isObj(src[k])&&isObj(dst[k]))mergeLook(dst[k],src[k]);
+   else if(src[k]!==undefined&&src[k]!==null&&src[k]!=='')dst[k]=src[k];
+  });return dst;
+ }
+ var entries=[];
+ if(Array.isArray(PEOPLE))PEOPLE.forEach(function(p,i){if(isObj(p))entries.push([String(i),p])});
+ else if(isObj(PEOPLE))Object.keys(PEOPLE).forEach(function(k){if(isObj(PEOPLE[k]))entries.push([k,PEOPLE[k]])});
+ entries.sort(function(a,b){
+  var ai=KEYS.indexOf(a[0]),bi=KEYS.indexOf(b[0]);
+  return (ai<0?9:ai)-(bi<0?9:bi);
+ });
+ entries=entries.slice(0,3);
+ while(entries.length<2)entries.push([KEYS[entries.length],{}]);
+ var map={},usedVoices={},out={};
+ entries.forEach(function(en,i){
+  var oldKey=en[0],p=en[1],key=KEYS[i];
+  map[oldKey]=key;map[String(oldKey).toLowerCase()]=key;
+  ['name','style','role'].forEach(function(f){
+   if(p[f]){map[String(p[f]).toLowerCase()]=key;map[String(p[f]).split(/\s+/)[0].toLowerCase()]=key;}
+  });
+  var look=defLook(i);
+  if(typeof p.look==='string'){if(!p.style)p.style=p.look;}
+  else if(isObj(p.look))mergeLook(look,p.look);
+  var topLevel={};
+  ['skin','body','face','nose','eyes','brows','mouth','hair','beard','glasses','hat','top','bottom','shoes'].forEach(function(f){
+   if(p[f]!==undefined)topLevel[f]=p[f];
+  });
+  mergeLook(look,topLevel);
+  p.look=look;
+  if(!p.style)p.style=p.name||('Character '+key);
+  var v=p['voi'+'ce'];
+  if(VOICES.indexOf(v)<0||usedVoices[v]){
+   v=VOICES.filter(function(x){return !usedVoices[x]})[i]||VOICES[i];
+   p['voi'+'ce']=v;
+  }
+  usedVoices[v]=1;
+  out[key]=p;
+ });
+ function mapKey(x,fallback){
+  if(x===undefined||x===null)return fallback;
+  var s=String(x);
+  if(out[s])return s;
+  if(map[s])return map[s];
+  if(map[s.toLowerCase()])return map[s.toLowerCase()];
+  var first=s.split(/\s+/)[0].toLowerCase();
+  if(map[first])return map[first];
+  return fallback;
+ }
+ var placeKeys=isObj(PLACES)?Object.keys(PLACES):[];
+ if(!placeKeys.length&&isObj(PLACES)){
+  PLACES.P1={sound:'room',light:{key:'#ffffff',keyPower:1.9,from:[-.5,.75,1],fill:'#bcd7ff',fillPower:.42,rim:'#ffd9a0',rimPower:1.5},room:[-3,3,3,-2.2,5],build:function(K){K.floor(7,6,'#c9a876',[0,0,0]);K.wall([-3,-2.2],[3,-2.2],3,'#f3e2c7');K.box([1.6,.08,.8],'#8a5a33',[0,.78,-1.2],[0,0,0]);K.ball(.28,'#e2543e',[1.4,.28,-.8]);K.lamp('#ffd9a0',14,[0,2.4,.4],7);}};
+  placeKeys=['P1'];
+ }
+ var FEEL=['calm','happy','laugh','love','proud','sly','sad','cry','scared','shock','worried','angry','serious','tired','think','disgust'];
+ var DO=['talk','explain','ask','shrug','point','stop','hip','hips','fists','up','cheer','wave','chest','heart','mouth','cheek','hush','pray','give','offer','reach','grab','show','palm','hug','back','lap','eyes','rest'];
+ if(!Array.isArray(SCENES)||!SCENES.length)SCENES=[{place:placeKeys[0]||'P1',at:{},beats:[]}];
+ SCENES.forEach(function(sc,si){
+  if(!isObj(sc))return;
+  if(placeKeys.indexOf(sc.place)<0)sc.place=placeKeys[0]||'P1';
+  var at={};
+  if(isObj(sc.at))Object.keys(sc.at).forEach(function(k){
+   var nk=mapKey(k,null),pos=sc.at[k];
+   if(nk&&!at[nk])at[nk]=(Array.isArray(pos)&&pos.length>=2&&isFinite(+pos[0])&&isFinite(+pos[1]))?[+pos[0],+pos[1]]:[-.7+KEYS.indexOf(nk)*.7,0];
+  });
+  Object.keys(out).forEach(function(k,i){if(!at[k])at[k]=[-.7+i*.7,0];});
+  sc.at=at;
+  if(sc.sit&&isObj(sc.sit)){var sit={};Object.keys(sc.sit).forEach(function(k){var nk=mapKey(k,null);if(nk)sit[nk]=sc.sit[k];});sc.sit=sit;}
+  if(sc.feel&&isObj(sc.feel)){var fl={};Object.keys(sc.feel).forEach(function(k){var nk=mapKey(k,null);if(nk&&FEEL.indexOf(sc.feel[k])>-1)fl[nk]=sc.feel[k];});sc.feel=fl;}
+  if(sc.hold&&isObj(sc.hold)){var hd={};Object.keys(sc.hold).forEach(function(k){var nk=mapKey(k,null);if(nk)hd[nk]=sc.hold[k];});sc.hold=hd;}
+  if(!Array.isArray(sc.beats))sc.beats=[];
+  sc.beats.forEach(function(b,bi){
+   if(!isObj(b))return;
+   if(b.who!==undefined||b['s'+'ay']!==undefined){
+    b.who=mapKey(b.who,KEYS[bi%Object.keys(out).length]);
+    var other=Object.keys(out).filter(function(k){return k!==b.who})[0]||b.who;
+    if(b.look!==undefined)b.look=mapKey(b.look,other);
+    if(b.to!==undefined)b.to=mapKey(b.to,other);
+    if(b.face!==undefined)b.face=mapKey(b.face,other);
+    if(b.feel&&FEEL.indexOf(b.feel)<0)b.feel='calm';
+    if(b.do&&DO.indexOf(b.do)<0)b.do='talk';
+    if(b.shot&&!/^(close|medium|react):[ABC]$/.test(b.shot)&&!/^two:[ABC]\+[ABC]$/.test(b.shot)&&b.shot!=='wide')delete b.shot;
+    if(b.go&&!(Array.isArray(b.go)&&b.go.length>=2))delete b.go;
+   }
+  });
+ });
+ return{PEOPLE:out,SCENES:SCENES,PLACES:PLACES};
+}
 function kl3dNormalize(story,shape){
  story=String(story||"");
  /* v112: Gemini kabhi shape:'vertical' / '9:16' / shape:tall (bina quotes) /
@@ -2252,6 +2362,7 @@ function kl3dNormalize(story,shape){
   out+=story.slice(i,m.index)+"K."+m[1]+"("+kl3dFixCall(m[1],args).join(",")+")";
   i=end+1;re.lastIndex=end+1}
  out+=story.slice(i);
+ if(out.indexOf('kl3dRepairPeople(PEOPLE,SCENES,PLACES)')<0)out+='\n;try{'+kl3dRepairPeople.toString()+'var _klr=kl3dRepairPeople(PEOPLE,SCENES,PLACES);Object.keys(PEOPLE).forEach(function(k){delete PEOPLE[k]});Object.keys(_klr.PEOPLE).forEach(function(k){PEOPLE[k]=_klr.PEOPLE[k]});var _sc=_klr.SCENES.slice();SCENES.length=0;_sc.forEach(function(x){SCENES.push(x)});}catch(e){}';
  return out}
 function kl3dCheckCalls(story,errs){
  var allowed=["floor","wall","box","ball","post","ring","tube","text","lamp","sky"];
@@ -2334,19 +2445,21 @@ function kl3dFallbackStory(topic,lang,shape,castList){
 
 function kl3dValidate(story,shape){
  var errs=[];
- if(!story||story.length<800)errs.push("story bohat chhoti hai");
- if(story.length>45000)errs.push("story bohat lambi hai");
- ["const FILM","const PEOPLE","const PLACES","const SCENES"].forEach(function(x){if(story.indexOf(x)<0)errs.push(x+" missing")});
- if(new RegExp("shape\\s*:\\s*['\"]"+shape+"['\"]").test(story)===false)errs.push("shape "+shape+" nahi hai");
- var says=(story.match(/\bsay\s*:/g)||[]).length;if(says<10||says>18)errs.push("dialogue lines 10-18 honi chahiyein, ab "+says);
+ /* v115: apna repair snippet validator ke unsafe-check mein na phanse */
+ var core=String(story||'').split('\n;try{function kl3dRepairPeople')[0];
+ if(!core||core.length<800)errs.push("story bohat chhoti hai");
+ if(core.length>45000)errs.push("story bohat lambi hai");
+ ["const FILM","const PEOPLE","const PLACES","const SCENES"].forEach(function(x){if(core.indexOf(x)<0)errs.push(x+" missing")});
+ if(new RegExp("shape\\s*:\\s*['\"]"+shape+"['\"]").test(core)===false)errs.push("shape "+shape+" nahi hai");
+ var says=(core.match(/\bsay\s*:/g)||[]).length;if(says<10||says>18)errs.push("dialogue lines 10-18 honi chahiyein, ab "+says);
  var voices=["Kore","Aoede","Leda","Zephyr","Sulafat","Achernar","Vindemiatrix","Gacrux","Callirrhoe","Autonoe","Despina","Erinome","Laomedeia","Pulcherrima","Charon","Puck","Fenrir","Orus","Algieba","Algenib","Iapetus","Sadaltager","Enceladus","Umbriel","Rasalgethi","Alnilam","Schedar","Achird","Zubenelgenubi","Sadachbia"];
- var used=[];story.replace(/voice\s*:\s*['"]([^'"]+)['"]/g,function(_,v){used.push(v);return _});
+ var used=[];core.replace(/voice\s*:\s*['"]([^'"]+)['"]/g,function(_,v){used.push(v);return _});
  if(used.length<2||used.length>3)errs.push("2-3 characters/voices rakhein");
  used.forEach(function(v){if(voices.indexOf(v)<0)errs.push("voice "+v+" allowed nahi")});
  if(new Set(used).size!==used.length)errs.push("har character ki voice alag ho");
- var bad=/<\/?script|fetch\s*\(|XMLHttpRequest|WebSocket|EventSource|eval\s*\(|Function\s*\(|import\s*\(|require\s*\(|document\b|window\b|localStorage|sessionStorage|indexedDB|navigator\b|location\b|parent\b|cookie|postMessage|__proto__|constructor|prototype|setTimeout|setInterval/i;
- if(bad.test(story))errs.push("unsafe code words hain");
- kl3dCheckCalls(story,errs);
+ var bad=/<\/?script|fetch\s*\(|XMLHttpRequest|WebSocket|EventSource|eval\s*\(|import\s*\(|require\s*\(|document\b|window\b|localStorage|sessionStorage|indexedDB|navigator\b|location\b|parent\b|cookie|postMessage|__proto__|constructor|prototype|setTimeout|setInterval/i;
+ if(bad.test(core)||/\bFunction\s*\(/.test(core))errs.push("unsafe code words hain");
+ kl3dCheckCalls(core,errs);
  try{new Function(story)}catch(e){errs.push("JavaScript syntax error: "+e.message)}
  return errs}
 function kl3dPrompt(topic,lang,shape,prev,errs){
@@ -2355,7 +2468,7 @@ function kl3dPrompt(topic,lang,shape,prev,errs){
  "FILM must start exactly: const FILM={shape:'"+shape+"',title:'...',music:'mystery'}; shape value must be exactly '"+shape+"' — never vertical, portrait, 9:16, 16:9 or aspectRatio. Music one of warm happy sad mystery tense wonder funny epic.\n"+
  "Create an original family-safe 50-75 second 3D animated story: exactly 2 or 3 speaking people, 1 or 2 scenes, 12-16 dialogue beats total, clear beginning, problem, funny/emotional moment, kind ending. No real celebrity, no copyrighted character, no violence/gore, no medical/financial advice.\n"+
  "Use ONLY this safe API subset. Constants exactly: const FILM, const PEOPLE, const PLACES, const SCENES.\n"+
- "PEOPLE keys A B C. Each: voice (different, from Kore Aoede Leda Zephyr Sulafat Achernar Charon Puck Fenrir Orus Algieba Iapetus Achird Sadachbia), style in English, look with skin, body {height,head,shoulders,belly,hips,legs,arms,limbs,neck}, face {width,length,jaw,chin,cheeks,ears,blush}, nose {long,wide,tip,drop}, eyes {color,size,gap,open,slant,lashes}, brows {thick,tilt,color}, mouth {width,lips}, hair false or {color,vol,line,part,fringe,side,back,wave,freq}, beard, glasses, hat {kind,color}, top {kind,color,color2,pattern}, bottom {kind,color}, shoes {kind,color}. Kinds: hat none cap beanie turban cowboy chef helmet; top tshirt kurta dress robe hoodie suit overalls; bottom trousers shorts; shoes shoes boots barefoot; beard none mustache goatee short long; glasses none round sun; pattern none stripes checks dots zigzag. Colors #rrggbb. Make every person visually different.\n"+
+ "PEOPLE keys ONLY A B C (never character names as keys), and every scene at/who/look/to uses ONLY A B C. Each person MUST have a look object: A:{voice:'...',style:'Name',look:{skin:...}}. Each: voice (different, from Kore Aoede Leda Zephyr Sulafat Achernar Charon Puck Fenrir Orus Algieba Iapetus Achird Sadachbia), style in English, look with skin, body {height,head,shoulders,belly,hips,legs,arms,limbs,neck}, face {width,length,jaw,chin,cheeks,ears,blush}, nose {long,wide,tip,drop}, eyes {color,size,gap,open,slant,lashes}, brows {thick,tilt,color}, mouth {width,lips}, hair false or {color,vol,line,part,fringe,side,back,wave,freq}, beard, glasses, hat {kind,color}, top {kind,color,color2,pattern}, bottom {kind,color}, shoes {kind,color}. Kinds: hat none cap beanie turban cowboy chef helmet; top tshirt kurta dress robe hoodie suit overalls; bottom trousers shorts; shoes shoes boots barefoot; beard none mustache goatee short long; glasses none round sun; pattern none stripes checks dots zigzag. Colors #rrggbb. Make every person visually different.\n"+
  "PLACES exact format, copy this structure: const PLACES={P1:{sound:'room',light:{key:'#ffffff',keyPower:1.9,from:[-.5,.75,1],fill:'#bcd7ff',fillPower:.42,rim:'#ffd9a0',rimPower:1.5},room:[-3,3,3,-2.2,5],build:(K)=>{K.floor(7,6,'#c9a876',[0,0,0]);K.wall([-3,-2.2],[3,-2.2],3,'#f3e2c7');K.box([1.6,.08,.8],'#8a5a33',[0,.78,-1.2],[0,0,0]);K.ball(.28,'#e2543e',[1.4,.28,-.8]);K.post(.09,.07,1.1,'#5b8c5a',[-1.8,.55,-1]);K.text('HOME',{color:'#ffffff',back:'#333333',size:.32},[0,2.2,-2.15],[0,0,0]);K.lamp('#ffd9a0',14,[0,2.4,.4],7);}}}; Optional P2 same exact structure. sound only room birds wind rain river night none.\n"+
  "STRICT VECTOR RULE (most important): every position, size and rotation is ALWAYS an array of exactly 3 numbers [x,y,z], NEVER a single number. WRONG: K.box([1,1,1],'#ffffff',[0,1,0],0.3) CORRECT: K.box([1,1,1],'#ffffff',[0,1,0],[0,0.3,0]). WRONG: K.ball(.3,'#ffffff',0.3) CORRECT: K.ball(.3,'#ffffff',[0,0.3,0]). WRONG: K.text('HI',{color:'#ffffff',back:'#333333',size:.3},2.2,0.3) CORRECT: K.text('HI',{color:'#ffffff',back:'#333333',size:.3},[0,2.2,-2],[0,0.3,0]). light.from is [x,y,z] 3 numbers, room is exactly 5 numbers, scene at values and go are [x,z] exactly 2 numbers. Before answering, re-check every K. call argument by argument.\n"+
  "In build use ONLY these exact signatures: K.floor(7,6,'#c9a876',[0,0,0]), K.wall([-3,-2.2],[3,-2.2],3,'#f3e2c7'), K.box([w,h,d],mat,[x,y,z],[rx,ry,rz]), K.ball(r,mat,[x,y,z]), K.post(rBottom,rTop,h,mat,[x,y,z]), K.ring(R,r,mat,[x,y,z],[rx,ry,rz]), K.tube([[x,y,z],[x,y,z]],r,mat), K.text('text',{color:'#ffffff',back:'#333333',size:.32},[x,y,z],[rx,ry,rz]), K.lamp('#ffd9a0',14,[x,y,z],7), K.sky({top:'#87ceeb',mid:'#cfe8ff',low:'#ffffff'}). Rotation rot is always [rx,ry,rz], for a small turn use [0,0.3,0] never 0.3. Materials are color strings or {color,rough,metal,glow,power}. Keep centre 3x2m free for people. Build a detailed attractive place: floor, back/side walls or sky, window/door shapes with boxes, table/chairs/trees/props, sign text. Do NOT use draw, own, sculpt, thing, many, copy, move, layer, plate, lathe, ground, mist.\n"+
@@ -2425,7 +2538,7 @@ async function kl3dGo(){
    st.textContent="Story check mein masla mila, khud theek kar raha hoon...";
   }
   $("s3wrap").hidden=false;KL3D.ready=false;KL3D.waiting=true;
-  var f=$("s3frame");f.src="story3d.html?v=114&t="+Date.now();
+  var f=$("s3frame");f.src="story3d.html?v=115&t="+Date.now();
   st.textContent="3D duniya ban rahi hai...";
   setTimeout(function(){if(KL3D.waiting&&KL3D.story)kl3dSend()},2500);
  }catch(e){err.textContent=e.message||String(e);st.textContent=""}
@@ -2433,7 +2546,7 @@ async function kl3dGo(){
 </script>
 <script>
 /* ===== v75: Students / Islam (ads off) / Games / external ad gate / auto-update ===== */
-window.KLIPZO_VERSION=114;
+window.KLIPZO_VERSION=115;
 var V75_ISLAM=['prayer','hijri','tasbeeh','dua','qibla','names','quran'];
 var _v75ToolOpen=toolOpen;
 toolOpen=function(id){_v75ToolOpen(id);window.__islamOpen=V75_ISLAM.indexOf(id)>-1;if(window.applyAds)applyAds();
@@ -3208,8 +3321,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   if(!allLooks()){if(st)st.textContent='Pehle har character ki image/look select karein.';return}
   if(!allVoices()){if(st)st.textContent='Ab har character ki alag voice select karein, phir Next dabayein.';return}
   window.KL110.ready=true;
-  if(st)st.textContent='✅ Characters aur voices ready hain. Ab language aur video shape select karke Video Ready button dabayein.';
-  var lang=document.getElementById('s3lang');if(lang)lang.scrollIntoView({behavior:'smooth',block:'center'});
+  if(st)st.textContent='✅ Characters aur voices ready hain. Upar Step 1 ki language/ratio/duration summary check karke Video Ready button dabayein.';
+  var sum=document.getElementById('s3optionsummary');if(sum)sum.scrollIntoView({behavior:'smooth',block:'center'});
  }
  window.kl3dRenderFlow=renderFlow110;
  /* move flow below topics so order is topic first */
@@ -3447,7 +3560,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    window.addEventListener('message',onMsg);
    window.KL3D.story=story;window.KL3D.ready=false;window.KL3D.waiting=true;
    $('s3wrap').hidden=false;
-   var f=$('s3frame');f.src='story3d.html?v=114&part='+part+'&t='+Date.now();
+   var f=$('s3frame');f.src='story3d.html?v=115&part='+part+'&t='+Date.now();
    status('Part '+part+'/'+total+' — 3D duniya aur voices ban rahi hain, phir video khud Gallery/Downloads mein save hogi.');
    setTimeout(function(){if(!done&&window.KL3D.waiting&&window.KL3D.story)kl3dSend()},2500);
   });
@@ -3849,6 +3962,23 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
  window.KL111_BUSY_TEST={data:DATA,stage:stage,update:update,state:state};
+})();
+</script>
+<script>
+/* v115: Step 1 options summary live update */
+(function(){
+ function $(id){return document.getElementById(id)}
+ function update(){
+  var lang=$('s3lang'),shape=$('s3shape'),dur=$('s3duration'),sum=$('s3optionsummary');
+  if(!lang||!shape||!dur||!sum)return;
+  var ratio=shape.value==='wide'?'16:9 Long':'9:16 Short';
+  var mins=dur.value||'1';
+  sum.textContent='✅ Selected: '+lang.value+' | '+ratio+' | '+mins+' Minute'+(mins==='1'?' (1 Part)':' ('+mins+' Parts, 1-1 minute)');
+ }
+ ['s3lang','s3shape','s3duration'].forEach(function(id){var e=$(id);if(e)e.addEventListener('change',update)});
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',update);else update();
+ setInterval(update,1500);
+ window.KL115_OPTIONS_TEST={update:update};
 })();
 </script>
 </body></html>

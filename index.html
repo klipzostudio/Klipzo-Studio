@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Klipzo Studio v117 — Professional AI Video Maker + Free Tools</title><meta name="description" content="Klipzo Studio: create original, copyright-free AI videos in minutes for TikTok, Reels, Shorts, Facebook and YouTube. Plans in PKR and USD."><meta property="og:title" content="Klipzo Studio"><meta property="og:description" content="One tap. Your full professional video is ready."><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#4F46E5"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" type="image/png" href="icon-192.png"><meta property="og:image" content="icon-512.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Klipzo Studio v118 — Professional AI Video Maker + Free Tools</title><meta name="description" content="Klipzo Studio: create original, copyright-free AI videos in minutes for TikTok, Reels, Shorts, Facebook and YouTube. Plans in PKR and USD."><meta property="og:title" content="Klipzo Studio"><meta property="og:description" content="One tap. Your full professional video is ready."><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#4F46E5"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" type="image/png" href="icon-192.png"><meta property="og:image" content="icon-512.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <style>
 :root{--bg:#F4F5FB;--card:#fff;--ink:#14162B;--mut:#6B7090;--line:#E3E5F2;--p1:#4F46E5;--p2:#9333EA;--acc:#F59E0B;--ok:#10B981;--bad:#EF4444;padding-top:env(safe-area-inset-top)}
 @media(prefers-color-scheme:dark){:root{--bg:#0D0F1F;--card:#171A33;--ink:#F1F2FA;--mut:#9CA0C3;--line:#2A2E52}}
@@ -1257,37 +1257,73 @@ async function dlVideo(){var b=await(await fetch(SERVER+"/jobs/"+SID+"/video")).
 function cpTxt(){try{navigator.clipboard.writeText($("utx").textContent)}catch(e){}}
 var USED=[],MC={};try{USED=JSON.parse(localStorage.getItem("crU")||"[]")}catch(e){}
 var MF={};
-async function pickModel(k,fast){var ck="crM3"+k.slice(-6),cf="crF3"+k.slice(-6);if(!MC[k]){try{MC[k]=localStorage.getItem(ck);MF[k]=localStorage.getItem(cf)||""}catch(e){}}if(MC[k])return fast&&MF[k]?MF[k]:MC[k];var m="models/gemini-3-flash",lt="models/gemini-3.5-flash-lite";try{var r=await fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200&key="+k),d=await r.json();
+async function pickModel(k,fast){var ck="crM3"+k.slice(-6),cf="crF3"+k.slice(-6);if(!MC[k]){try{MC[k]=localStorage.getItem(ck);MF[k]=localStorage.getItem(cf)||""}catch(e){}}if(MC[k])return fast&&MF[k]?MF[k]:MC[k];var m="models/gemini-3-flash",lt="models/gemini-3.5-flash-lite";try{var ac=new AbortController(),tmo=setTimeout(function(){ac.abort()},15000);var r=await fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200&key="+encodeURIComponent(k),{signal:ac.signal});clearTimeout(tmo);var d=null;try{d=await r.json()}catch(e){}
+if(!r.ok){window.__KL118_MODEL_LIST_DIAG={stage:'model-list',status:r.status,model:'models list',raw:kl118Sanitize((d&&d.error&&d.error.message)||('HTTP '+r.status)),category:kl118Classify(r.status,(d&&d.error&&d.error.message)||'')};throw new Error(window.__KL118_MODEL_LIST_DIAG.raw)}
 var v=function(n){var x=/gemini-(\d+(?:\.\d+)?)/.exec(n);return x?parseFloat(x[1]):0},ok=function(x){return(x.supportedGenerationMethods||[]).indexOf("generateContent")>-1&&/flash/.test(x.name)&&!/tts|image|live|audio|exp|robotics|computer|preview/.test(x.name)};
 var L=(d.models||[]).filter(function(x){return ok(x)&&!/lite/.test(x.name)}).sort(function(a,b){return v(a.name)-v(b.name)}),Q=(d.models||[]).filter(function(x){return ok(x)&&/lite/.test(x.name)}).sort(function(a,b){return v(a.name)-v(b.name)});
-var names=(d.models||[]).map(function(x){return x.name}),pref=["models/gemini-3-flash","models/gemini-3.5-flash","models/gemini-3.1-flash"],prefl=["models/gemini-3.5-flash-lite","models/gemini-3.1-flash-lite","models/gemini-3-flash-lite"];
+var names=(d.models||[]).map(function(x){return x.name}),pref=["models/gemini-3-flash","models/gemini-3.5-flash","models/gemini-3.1-flash","models/gemini-2.5-flash"],prefl=["models/gemini-3.5-flash-lite","models/gemini-3.1-flash-lite","models/gemini-3-flash-lite","models/gemini-2.5-flash-lite"];
 m=pref.filter(function(x){return names.indexOf(x)>-1})[0]||(L.length?L[L.length-1].name:m);
-lt=prefl.filter(function(x){return names.indexOf(x)>-1})[0]||(Q.length?Q[Q.length-1].name:lt)}catch(e){}MC[k]=m;MF[k]=lt;try{localStorage.setItem(ck,m);localStorage.setItem(cf,lt)}catch(e){}return fast&&lt?lt:m}
+lt=prefl.filter(function(x){return names.indexOf(x)>-1})[0]||(Q.length?Q[Q.length-1].name:lt)}catch(e){if(!window.__KL118_MODEL_LIST_DIAG)window.__KL118_MODEL_LIST_DIAG={stage:'model-list',status:0,model:'models list',raw:kl118Sanitize(e&&e.message||e),category:kl118Classify(0,e&&e.message||e)}}MC[k]=m;MF[k]=lt;try{localStorage.setItem(ck,m);localStorage.setItem(cf,lt)}catch(e){}return fast&&lt?lt:m}
+
+/* v118: asal Gemini error capture — model/key/quota/network alag pehchan,
+   generic "internet/key" message kabhi nahi. Key diagnostic mein kabhi nahi jati. */
+function kl118Sanitize(x){return String(x==null?'':x).replace(/AIza[0-9A-Za-z_-]{20,}/g,'[KEY HIDDEN]').replace(/([?&]key=)[^&\s]+/gi,'$1[HIDDEN]').replace(/(x-goog-api-key["']?\s*[:=]\s*["']?)[^"'\s,}]+/gi,'$1[HIDDEN]').slice(0,1400)}
+function kl118Classify(status,msg){
+ var s=String(msg||''),st=+status||0;
+ if(/^(KEY|NOKEY)\b|api[ _-]?key|invalid.*key|key.*invalid|unauthenticated|permission denied|permission_denied/i.test(s)||st===401||(st===403&&/key|permission|unauth/i.test(s)))return'key';
+ if(/^(QUOTA|DAY)\b|resource[ _-]?exhausted|quota|rate limit|per ?day|daily|free (limit|voices).*finished|limit: 0/i.test(s)||st===429)return'quota';
+ if(/^MODEL\b|model[^.]{0,80}(not found|not available|no longer available|deprecated|not supported)|not found[^.]{0,80}model|update your code/i.test(s)||st===404)return'model';
+ if(/^NET\b|failed to fetch|network|load failed|abort|timed? ?out|connection|google cannot be reached|cannot be reached/i.test(s))return'network';
+ if(/overloaded|high demand|unavailable|busy/i.test(s)||st===500||st===502||st===503||st===504)return'busy';
+ if(/scene|sfx|PEOPLE|PLACES|PREFLIGHT|story safety|dialogue lines/i.test(s))return'story';
+ if(/VideoEncoder|H\.264|browser cannot save MP4|encoder/i.test(s))return'browser';
+ return'unknown';
+}
+function kl118UserMessage(cat,status,model,stage){
+ var where=stage==='voices'?'Voice banane mein':'Story likhne mein';
+ var http=status?' (HTTP '+status+')':'';
+ var mdl=model?' Model: '+model+'.':'';
+ if(cat==='key')return where+' Gemini key ka masla hai'+http+'. Key ghalat, band ya permission ke baghair lag rahi hai.'+mdl;
+ if(cat==='quota')return where+' Gemini quota/free limit khatam hai'+http+'. Dusri apni key lagayein ya kal dobara try karein.'+mdl;
+ if(cat==='model')return where+' Gemini model available nahi hai'+http+'. Dusra model try kiya gaya hai.'+mdl;
+ if(cat==='network')return where+' internet/Google tak connection nahi gaya. Network check karein.';
+ if(cat==='busy')return where+' Gemini server busy hai'+http+'. Dusra model/key try kiya gaya hai.'+mdl;
+ if(cat==='story')return 'Story ke andar technical masla mila hai.';
+ if(cat==='browser')return 'Is browser mein MP4 encoder ka masla hai. Chrome mein 720p par try karein.';
+ return where+' masla aaya hai'+http+'. Asal detail neeche diagnostic mein hai.'+mdl;
+}
+window.kl118Classify=kl118Classify;window.kl118UserMessage=kl118UserMessage;window.kl118Sanitize=kl118Sanitize;
 /* v80: Gemini fallback — model busy (503/429/high demand) ho to dusra model auto try */
 function geminiBusy(status,msg){return status===429||status===500||status===502||status===503||status===504||/high demand|overloaded|unavailable|no longer available|not available|deprecated|update your code|not supported|resource[ _-]?exhausted|quota|rate limit|try again later|model[^.]*not found|not found[^.]*model/i.test(String(msg||""))}
 function geminiWait(ms){return new Promise(function(r){setTimeout(r,ms)})}
 async function geminiModels(k,fast){var list=[];try{list.push(await pickModel(k,fast))}catch(e){}try{list.push(await pickModel(k,!fast))}catch(e){}
-list=list.concat(fast?["models/gemini-3.5-flash-lite","models/gemini-3-flash","models/gemini-3.1-flash-lite"]:["models/gemini-3-flash","models/gemini-3.5-flash-lite","models/gemini-3.1-flash-lite"]);
+list=list.concat(fast?["models/gemini-2.5-flash-lite","models/gemini-3.5-flash-lite","models/gemini-2.5-flash"]:["models/gemini-2.5-flash","models/gemini-3.5-flash-lite","models/gemini-2.5-flash-lite"]);
 return list.filter(function(x,j,a){return x&&a.indexOf(x)===j})}
-async function geminiCall(k,body,opts){opts=opts||{};var budget=opts.budget||{left:3};var models=await geminiModels(k,opts.fast);var last="",lastStatus=0;
-for(var ai=0;ai<models.length&&budget.left>0;ai++){budget.left--;
+async function geminiCall(k,body,opts){opts=opts||{};var budget=opts.budget||{left:4};var models=await geminiModels(k,opts.fast);var attempts=[];if(window.__KL118_MODEL_LIST_DIAG)attempts.push(window.__KL118_MODEL_LIST_DIAG);
+for(var ai=0;ai<models.length&&budget.left>0;ai++){budget.left--;var model=models[ai];
 try{var ac=new AbortController(),tmo=setTimeout(function(){ac.abort()},opts.timeout||40000);
-var r=await fetch("https://generativelanguage.googleapis.com/v1beta/"+models[ai]+":generateContent?key="+encodeURIComponent(k),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body),signal:ac.signal});
+var r=await fetch("https://generativelanguage.googleapis.com/v1beta/"+model+":generateContent?key="+encodeURIComponent(k),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body),signal:ac.signal});
 clearTimeout(tmo);var d=null;try{d=await r.json()}catch(e){}
 if(r.ok&&d&&d.candidates&&d.candidates[0].content)return d;
-lastStatus=r.status;last=(d&&d.error&&d.error.message)||("HTTP "+r.status);
-if(!geminiBusy(lastStatus,last))break;
-}catch(e){lastStatus=0;last=String(e&&e.message||e);if(!/abort|network|failed to fetch|load failed/i.test(last))break}
-if(budget.left>0&&ai<models.length-1){var msg="Klipzo AI busy hai, dusra tareeqa try kar raha hoon...";if(opts.onStatus)opts.onStatus(msg);else if(typeof toast==="function")toast(msg);await geminiWait(1200*(ai+1))}}
-if(geminiBusy(lastStatus,last))throw new Error("Klipzo AI abhi busy hai. Dusray tareeqay bhi try kiye, sab busy hain ya key ki free limit khatam hai. Thori dair baad dobara try karein ya dusri Gemini key add karein.");
-if(/api key|api_key|invalid.*key|key.*invalid|permission|unauthenticated/i.test(last))throw new Error("Gemini key sahi nahi lag rahi. Guide tab mein key check kar ke dobara save karein.");
-throw new Error("Klipzo AI se jawab nahi aaya. Thori dair baad dobara try karein.")}
-async function gtext(prompt,search,fast,meta){var last="";if(meta)meta.grounded=false;for(var i=0;i<S.keys.length;i++){var k=S.keys[i];var budget={left:3};
+var raw=kl118Sanitize((d&&d.error&&d.error.message)||("HTTP "+r.status+(d?'':' — jawab JSON nahi tha')));
+var cat=kl118Classify(r.status,raw);
+attempts.push({stage:opts.stage||'story-text',model:model,status:r.status,category:cat,raw:raw,attempt:ai+1,time:new Date().toISOString()});
+if(cat==='key')break;
+}catch(e){var raw2=kl118Sanitize(e&&e.message||e),cat2=kl118Classify(0,raw2);
+attempts.push({stage:opts.stage||'story-text',model:model,status:0,category:cat2,raw:raw2,attempt:ai+1,time:new Date().toISOString()});
+if(cat2==='key')break}
+if(budget.left>0&&ai<models.length-1){var lastA=attempts[attempts.length-1];var msg=kl118UserMessage(lastA.category,lastA.status,lastA.model,lastA.stage)+' Dusra model try kar raha hoon...';if(opts.onStatus)opts.onStatus(msg);else if(typeof toast==="function")toast(msg);await geminiWait(700*(ai+1))}}
+var last=attempts[attempts.length-1]||{stage:opts.stage||'story-text',model:models[0]||'',status:0,category:'unknown',raw:'Gemini se jawab nahi aaya'};
+var err=new Error(kl118UserMessage(last.category,last.status,last.model,last.stage));
+err.klDiag={stage:last.stage,category:last.category,status:last.status,model:last.model,raw:last.raw,attempts:attempts};
+throw err}
+async function gtext(prompt,search,fast,meta){var lastErr=null,allAttempts=[];if(meta)meta.grounded=false;for(var i=0;i<S.keys.length;i++){var k=S.keys[i];var budget={left:4};
 var modes=search?[true,false]:[false];
 for(var mi=0;mi<modes.length&&budget.left>0;mi++){var body={contents:[{parts:[{text:prompt}]}]};if(modes[mi])body.tools=[{google_search:{}}];
-try{var d=await geminiCall(k,body,{fast:fast,budget:budget,timeout:modes[mi]?25000:(fast?30000:60000)});
-if(meta)meta.grounded=!!modes[mi];return d.candidates[0].content.parts.map(function(p){return p.text||""}).join("")}catch(e){last=String(e&&e.message||e);if(/busy hai|free limit/i.test(last))break}}}
-throw new Error(last||"Pehle Gemini key add karein (Home par Free Gemini Key Guide button hai).")}
+try{var d=await geminiCall(k,body,{fast:fast,budget:budget,timeout:modes[mi]?25000:(fast?30000:60000),stage:'story-text'});
+if(meta)meta.grounded=!!modes[mi];return d.candidates[0].content.parts.map(function(p){return p.text||""}).join("")}catch(e){lastErr=e;if(e&&e.klDiag&&e.klDiag.attempts)allAttempts=allAttempts.concat(e.klDiag.attempts);if(e&&e.klDiag&&(e.klDiag.category==='key'||e.klDiag.category==='quota'))break}}}
+if(lastErr){if(lastErr.klDiag)lastErr.klDiag.attempts=allAttempts;throw lastErr}
+var noKey=new Error("Pehle Gemini key add karein (Home par Free Gemini Key Guide button hai).");noKey.klDiag={stage:'story-text',category:'key',status:0,model:'',raw:'Koi Gemini key save nahi hai',attempts:[]};throw noKey}
 function catHint(){var m={"AI & Tech Tips":"e.g. 3 AI prompt mistakes beginners make","Fitness & Yoga":"e.g. 3 squat mistakes that hurt your knees","Psychology & Life Hacks":"e.g. Why your brain loves unfinished tasks","Amazing Facts & History":"e.g. The wall visible from space?","Animal & Wildlife Facts":"e.g. Why an octopus has 3 hearts","Motivation & Self Growth":"e.g. Hard work vs money - stickman race","Short Stories & Moral Tales":"e.g. The farmer and the two buckets","Money & Finance Tips":"e.g. 3 money leaks draining your salary","Health & Wellness":"e.g. 5 signs you need more sleep","Space & Universe":"e.g. What is inside a black hole?","Unsolved Mysteries":"e.g. The ship found with no crew","Luxury Lifestyle":"e.g. Inside a $50 million penthouse","Cars & Bikes":"e.g. Why supercars cost millions","Real Estate Tips":"e.g. 3 mistakes first-time home buyers make","Business & Startup":"e.g. How small shops beat big brands","Food & Recipes":"e.g. 15-minute crispy chicken recipe","Travel & Places":"e.g. 5 places that look unreal"};$("st").placeholder=m[$("sc").value]||"Enter your topic";var cs=$("sc").value,full=(cs!="AI & Tech Tips");var sa=$("sa");if(!window._aspAll)window._aspAll=sa.innerHTML;if(full){if(sa.options.length<4){var pv=sa.value;sa.innerHTML=window._aspAll;sa.value=pv||"9:16"}}else{sa.innerHTML='<option value="9:16" selected>9:16 - TikTok / Reels / Shorts</option>'}$("aspn").style.display=full?"none":"block";$("tl").innerHTML=""}
 function topicKey(){return $("sc").value+"|"+$("sl").value}
 function readQ(){try{return JSON.parse(localStorage.getItem("crQ")||"{}")}catch(e){return{}}}
@@ -2155,9 +2191,9 @@ var KL3D={story:"",ready:false,waiting:false};
 window.addEventListener("message",function(ev){var f=$("s3frame");if(!f||ev.source!==f.contentWindow||!ev.data)return;
  if(ev.data.type==="klipzo3d-ready"){KL3D.ready=true;if(KL3D.waiting&&KL3D.story)kl3dSend()}
  if(ev.data.type==="klipzo3d-status"){$("s3status").textContent=ev.data.message||""}
- if(ev.data.type==="klipzo3d-error"){$("s3err").textContent="3D preview error: "+(ev.data.message||"dobara try karein")}});
+ if(ev.data.type==="klipzo3d-error"){if(window.KL111&&window.KL111.running)return;$("s3err").textContent="3D preview error: "+(ev.data.message||"dobara try karein")}});
 function kl3dSend(){var f=$("s3frame");if(!f||!f.contentWindow)return;KL3D.waiting=false;
- f.contentWindow.postMessage({type:"klipzo3d-load",story:KL3D.story,keys:S.keys.slice(0,4),auto:true},"*");
+ f.contentWindow.postMessage({type:"klipzo3d-load",story:KL3D.story,keys:S.keys.slice(0,4),auto:true,fallbackVoices:!!KL3D.fallbackVoices},"*");
  $("s3status").textContent="Characters ready hain — voices ban rahi hain, phir video khud Gallery/Downloads mein save hogi."}
 
 /* v99: places vector auto-repair + strict K-call validation.
@@ -2519,8 +2555,12 @@ function kl3dFallbackStory(topic,lang,shape,castList){
  var keys=["A","B","C"],skins=["#b97a56","#c68863","#8d5a3b"],tops=["#0f766e","#ec4899","#78350f"];
  var title=String(topic||"Klipzo Story").replace(/['"\\]/g," ").slice(0,60)||"Klipzo Story";
  var peopleCode=people.map(function(x,i){
-  return keys[i]+":{voice:'"+(x.selVoice||x.voice||"Kore")+"',style:'"+String(x.name||keys[i]).replace(/['"\\]/g,"")+"',look:{skin:'"+skins[i]+"',body:{height:"+(i===2?".92":"1.05")+",head:.95,shoulders:1,belly:.2,hips:1,legs:1.05,arms:1.05,limbs:.9,neck:.7},face:{width:.95,length:1.05,jaw:.95,chin:1,cheeks:1,ears:1},eyes:{color:'#3a1f0e',size:1,gap:1,lashes:"+(i===1?"true":"false")+"},brows:{thick:1,tilt:0,color:'#1b1210'},mouth:{width:.95,lips:.35},hair:{color:'"+(i===2?"#9ca3af":"#1d1412")+"',vol:.5,line:.4,part:.5,fringe:.3,side:.4,back:"+(i===1?".6":".25")+",wave:.2,freq:2},beard:'"+(i===2?"short":"none")+"',glasses:'none',hat:{kind:'none',color:'#ffffff'},top:{kind:'"+(i===1?"dress":"kurta")+"',color:'"+tops[i]+"',color2:'#fef3c7',pattern:'none'},bottom:{kind:'trousers',color:'#1f2937'},shoes:{kind:'shoes',color:'#111827'}}}";
+  var tp=String(x.type||'').toLowerCase(),old=/old/.test(tp),fem=/woman|girl/.test(tp),kid=/boy|girl/.test(tp);return keys[i]+":{voice:'"+(x.selVoice||x.voice||"Kore")+"',style:'"+String(x.name||keys[i]).replace(/['"\\]/g,"")+"',look:{skin:'"+skins[i]+"',body:{height:"+(kid?".78":old?".92":"1.05")+",head:.95,shoulders:1,belly:.2,hips:1,legs:1.05,arms:1.05,limbs:.9,neck:.7},face:{width:.95,length:1.05,jaw:.95,chin:1,cheeks:1,ears:1},eyes:{color:'#3a1f0e',size:1,gap:1,lashes:"+(fem?"true":"false")+"},brows:{thick:1,tilt:0,color:'#1b1210'},mouth:{width:.95,lips:.35},hair:{color:'"+(old?"#9ca3af":"#1d1412")+"',vol:.5,line:.4,part:.5,fringe:.3,side:.4,back:"+(fem?".65":".25")+",wave:.2,freq:2},beard:'"+(old&&!fem?"short":"none")+"',glasses:'none',hat:{kind:'none',color:'#ffffff'},top:{kind:'"+(fem?"dress":"kurta")+"',color:'"+tops[i]+"',color2:'#fef3c7',pattern:'none'},bottom:{kind:'trousers',color:'#1f2937'},shoes:{kind:'shoes',color:'#111827'}}}";
  }).join(",");
+ var L=(lang||'Roman Urdu').toLowerCase();
+ var linesEn=[["A","Wait, why did this locked door open by itself?","shock","point"],["B","I can hear someone laughing inside.","scared","hush"],["A","Do not be scared. We will look together.","serious","explain"],["B","Look, an old letter is on the table.","shock","point"],["A","It has today's date written on it.","think","talk"],["B","And both of our names are below.","worried","chest"],["A","This letter is reminding us of a good deed.","happy","explain"],["B","Yes, yesterday we promised to help an elder.","happy","heart"],["A","So the secret is simple: never forget a promise.","proud","point"],["B","Come on, let us help them right now.","happy","wave"],["A","And the door closed happily behind us.","laugh","cheer"],["B","Truly, kindness is the most beautiful secret.","love","pray"]];
+ var linesUr=[["A","رکو، یہ بند دروازہ خود کیوں کھل گیا؟","shock","point"],["B","اندر سے کسی کے ہنسنے کی آواز آ رہی ہے۔","scared","hush"],["A","ڈرو مت، ہم دونوں ساتھ دیکھتے ہیں۔","serious","explain"],["B","دیکھو، میز پر ایک پرانا خط رکھا ہے۔","shock","point"],["A","اس خط پر آج کی تاریخ لکھی ہے۔","think","talk"],["B","اور نیچے ہمارے دونوں نام بھی ہیں۔","worried","chest"],["A","یہ خط ہمیں ایک اچھا کام یاد دلا رہا ہے۔","happy","explain"],["B","ہاں، کل ہم نے ایک بزرگ کی مدد کا وعدہ کیا تھا۔","happy","heart"],["A","تو راز یہ ہے، وعدہ بھولنا نہیں چاہیے۔","proud","point"],["B","چلو، ابھی جا کر ان کی مدد کرتے ہیں۔","happy","wave"],["A","اور یہ دروازہ بھی خوشی سے بند ہو گیا۔","laugh","cheer"],["B","سچ میں، اچھائی کا راز سب سے خوبصورت ہوتا ہے۔","love","pray"]];
+ var linesAr=[["A","انتظر، لماذا فتح هذا الباب المغلق وحده؟","shock","point"],["B","أسمع صوت ضحك في الداخل.","scared","hush"],["A","لا تخف، سننظر معا.","serious","explain"],["B","انظر، توجد رسالة قديمة على الطاولة.","shock","point"],["A","مكتوب عليها تاريخ اليوم.","think","talk"],["B","واسمانا مكتوبان في الأسفل.","worried","chest"],["A","هذه الرسالة تذكرنا بعمل طيب.","happy","explain"],["B","نعم، وعدنا أمس بمساعدة رجل مسن.","happy","heart"],["A","إذن السر بسيط: لا تنس الوعد أبدا.","proud","point"],["B","هيا نساعده الآن.","happy","wave"],["A","وأغلق الباب بسعادة خلفنا.","laugh","cheer"],["B","حقا، اللطف هو أجمل سر.","love","pray"]];
  var lines=[
   ["A","Ruko, ye band darwaza khud kyun khul gaya?","shock","point"],
   ["B","Andar se kisi ke hansne ki awaz aa rahi hai.","scared","hush"],
@@ -2535,11 +2575,12 @@ function kl3dFallbackStory(topic,lang,shape,castList){
   ["A","Aur ye darwaza bhi khushi se band ho gaya.","laugh","cheer"],
   ["B","Sach mein, achhai ka raaz sab se khoobsurat hota hai.","love","pray"]
  ];
- if(people.length>2)lines.splice(4,0,["C","Baccho, main ne ye khat tumhein yaad dilane rakha tha.","happy","explain"]);
+ if(L.indexOf('english')>-1)lines=linesEn;else if(L.indexOf('urdu')>-1&&L.indexOf('roman')<0)lines=linesUr;else if(L.indexOf('arabic')>-1)lines=linesAr;
+ if(people.length>2)lines.splice(4,0,["C",L.indexOf('english')>-1?'Children, I kept this letter to remind you.':'Baccho, main ne ye khat tumhein yaad dilane rakha tha.',"happy","explain"]);
  var at=people.map(function(x,i){return keys[i]+":["+(-.7+i*.7)+",0]"}).join(",");
  var beats=lines.map(function(l){
   var other=l[0]==="A"?"B":"A";
-  return "{who:'"+l[0]+"',say:'"+l[1]+"',cap:'"+l[1]+"',feel:'"+l[2]+"',do:'"+l[3]+"',look:'"+other+"',to:'"+other+"'}";
+  var txt=String(l[1]).replace(/'/g,"’").replace(/\\/g," ");return "{who:'"+l[0]+"',say:'"+txt+"',cap:'"+txt+"',feel:'"+l[2]+"',do:'"+l[3]+"',look:'"+other+"',to:'"+other+"'}";
  }).join(",");
  return "const FILM={shape:'"+shape+"',title:'"+title+"',music:'mystery'};\n"+
  "const PEOPLE={"+peopleCode+"};\n"+
@@ -2642,7 +2683,7 @@ async function kl3dGo(){
    st.textContent="Story check mein masla mila, khud theek kar raha hoon...";
   }
   $("s3wrap").hidden=false;KL3D.ready=false;KL3D.waiting=true;
-  var f=$("s3frame");f.src="story3d.html?v=117&t="+Date.now();
+  var f=$("s3frame");f.src="story3d.html?v=118&t="+Date.now();
   st.textContent="3D duniya ban rahi hai...";
   setTimeout(function(){if(KL3D.waiting&&KL3D.story)kl3dSend()},2500);
  }catch(e){err.textContent=e.message||String(e);st.textContent=""}
@@ -2650,7 +2691,7 @@ async function kl3dGo(){
 </script>
 <script>
 /* ===== v75: Students / Islam (ads off) / Games / external ad gate / auto-update ===== */
-window.KLIPZO_VERSION=117;
+window.KLIPZO_VERSION=118;
 var V75_ISLAM=['prayer','hijri','tasbeeh','dua','qibla','names','quran'];
 var _v75ToolOpen=toolOpen;
 toolOpen=function(id){_v75ToolOpen(id);window.__islamOpen=V75_ISLAM.indexOf(id)>-1;if(window.applyAds)applyAds();
@@ -3646,77 +3687,109 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  }
  async function genStory(part,total,base,lang,shape){
   var prev='',errs=[];
+  function fallback(reason){
+   var story=kl3dNormalize(forceCastVoices(kl3dFallbackStory(base,lang,shape,cast())),shape);
+   var ferrs=kl3dValidate(story,shape).concat(exactCastErrors(story));
+   if(window.kl118Diag)window.kl118Diag({stage:'story-text',category:(reason&&reason.klDiag&&reason.klDiag.category)||'story',status:(reason&&reason.klDiag&&reason.klDiag.status)||0,model:(reason&&reason.klDiag&&reason.klDiag.model)||'',raw:(reason&&reason.klDiag&&reason.klDiag.raw)||String(reason&&reason.message||reason||'Story validation fail'),attempts:(reason&&reason.klDiag&&reason.klDiag.attempts)||[],fallback:'Safe fallback story use hui — selected characters aur selected voices ke saath video ban rahi hai.',part:part});
+   status('⚠️ '+(reason&&reason.message?reason.message:'Story check mein masla mila.')+' Safe fallback story se video ban rahi hai — rukegi nahi.');
+   if(ferrs.length&&window.kl118Diag)window.kl118Diag({stage:'fallback-story-check',category:'story',raw:ferrs.join('; '),fallback:'Fallback story engine repair ke saath bheji gayi.',part:part});
+   return story;
+  }
   for(var attempt=1;attempt<=3;attempt++){
    status(durationMode()==='complete'?'Complete story likhi ja rahi hai...':'Part '+part+'/'+total+' ki story likhi ja rahi hai...');
-   var out=await gtext(kl3dPrompt(partTopic(base,part,total),lang,shape,prev,errs),false,true);
+   var out;
+   try{out=await gtext(kl3dPrompt(partTopic(base,part,total),lang,shape,prev,errs),false,true)}
+   catch(e){return fallback(e)}
    var story=String(out||'').replace(/^```(?:js|javascript)?\s*/i,'').replace(/```\s*$/,'').trim();
    var start=story.indexOf('const FILM');if(start>0)story=story.slice(start);
    story=kl3dNormalize(forceCastVoices(story),shape);
    errs=kl3dValidate(story,shape).concat(exactCastErrors(story));
    prev=story;
    if(!errs.length)return story;
-   if(attempt===3){story=kl3dNormalize(kl3dFallbackStory(base,lang,shape,cast()),shape);errs=kl3dValidate(story,shape).concat(exactCastErrors(story));if(!errs.length)return story;throw new Error('Part '+part+' abhi nahi ban saka. Internet check karke dobara Ready dabayein.');}
+   if(attempt===3)return fallback(new Error('Story check mein masla mila: '+errs.join('; ')));
    status('Story check mein masla mila, khud theek kar raha hoon...');
   }
  }
  function loadPart(part,total,story){
   return new Promise(function(resolve,reject){
-   var done=false,attempt=0,lastActivity=Date.now(),started=Date.now(),saving=false,usedFallback=false,currentStory=story;
+   var done=false,attempt=0,lastActivity=Date.now(),started=Date.now(),saving=false,currentStory=story;
+   var mode=0; /* 0 normal, 1 fallback story, 2 fallback voices, 3 dono fallback */
    var tick=setInterval(check,5000);
    function finish(e,val){if(done)return;done=true;clearInterval(tick);window.removeEventListener('message',onMsg);window.KL111._reject=null;e?reject(e):resolve(val)}
    window.KL111._reject=function(e){finish(e)};
    function partStatus(text){if(window.KL111.statuses[part-1]){window.KL111.statuses[part-1]={state:'run',text:text};renderQueue()}}
+   function fallbackStory(){try{return kl3dNormalize(forceCastVoices(kl3dFallbackStory($('s3topic').value.trim(),$('s3lang').value,$('s3shape').value,cast())),$('s3shape').value)}catch(e){return currentStory}}
    function loadFrame(){
     attempt++;lastActivity=Date.now();saving=false;
-    window.KL3D.story=currentStory;window.KL3D.ready=false;window.KL3D.waiting=true;
+    window.KL3D.story=currentStory;window.KL3D.ready=false;window.KL3D.waiting=true;window.KL3D.fallbackVoices=(mode>=2);
     $('s3wrap').hidden=false;
-    var f=$('s3frame');f.src='story3d.html?v=117&part='+part+'&try='+attempt+'&t='+Date.now();
-    partStatus(attempt>1?'Dobara try ho raha hai — voices + video save':'Voices + video save ho rahi hai');
-    status('Part '+part+'/'+total+' — 3D duniya aur voices ban rahi hain'+(attempt>1?' (dobara try)':'')+', phir video khud Gallery/Downloads mein save hogi.');
+    var f=$('s3frame');f.src='story3d.html?v=118&part='+part+'&try='+attempt+'&mode='+mode+'&t='+Date.now();
+    partStatus(mode===3?'Safe fallback story + fallback voices — video save ho rahi hai':mode===2?'Fallback voices (captions + music) — video save ho rahi hai':mode===1?'Safe fallback story — voices + video save ho rahi hai':attempt>1?'Dobara try ho raha hai — voices + video save':'Voices + video save ho rahi hai');
+    status((window.KL111.complete?'Complete Story':'Part '+part+'/'+total)+' — '+(mode>=2?'fallback voices ke saath video ban rahi hai, captions aur music honge.':'3D duniya aur voices ban rahi hain')+' Video khud Gallery/Downloads mein save hogi.');
     setTimeout(function(){if(!done&&window.KL3D.waiting&&window.KL3D.story)kl3dSend()},2500);
    }
-   function retryOrFail(reason){
+   function diag(stage,msg,diagObj,fallbackText){
+    var d=diagObj||{};
+    var raw=d.raw||msg||'';
+    var cat=d.category||(window.kl118Classify?window.kl118Classify(d.status||0,raw):'unknown');
+    if(window.kl118Diag)window.kl118Diag({stage:stage||d.stage||'voices',category:cat,status:d.status||0,model:d.model||'',raw:raw,attempts:d.attempts||[],fallback:fallbackText||'',part:part,mode:mode});
+    return cat;
+   }
+   function nextMode(cat){
+    if(cat==='story')return mode===0?1:mode===2?3:mode;
+    if(cat==='key'||cat==='quota'||cat==='model'||cat==='network'||cat==='busy')return mode===0?2:mode===1?3:mode;
+    return mode<3?mode+1:mode;
+   }
+   function failOrFallback(reason,diagObj,stage){
     if(done)return;
     if(window.KL111.stop){finish(new Error('Queue rok di gayi.'));return}
-    if(attempt<2){status('Video ruk gayi thi, khud dobara try ho raha hai...');loadFrame();return}
-    finish(new Error('Part '+part+' abhi nahi ban saka. Internet/key check karke dobara Ready dabayein.'));
+    var cat=diag(stage||'voices',reason,diagObj,'');
+    var nm=nextMode(cat);
+    var userMsg=(diagObj&&diagObj.userMessage)||(window.kl118UserMessage?window.kl118UserMessage(cat,(diagObj&&diagObj.status)||0,(diagObj&&diagObj.model)||'',stage||'voices'):String(reason||'Masla aaya'));
+    if(nm!==mode){
+     mode=nm;attempt=0;started=Date.now();
+     if(mode===1||mode===3)currentStory=fallbackStory();
+     var fb=mode===3?'Safe fallback story + fallback voices se video ban rahi hai — rukegi nahi.':mode===2?'Fallback voices (captions + music) se video ban rahi hai — rukegi nahi.':'Safe fallback story se video ban rahi hai — rukegi nahi.';
+     diag(stage||'voices',reason,diagObj,fb);
+     status('⚠️ '+userMsg+' '+fb);
+     loadFrame();return;
+    }
+    if(attempt<2){status('⚠️ '+userMsg+' Ek dafa khud dobara try ho raha hai...');loadFrame();return}
+    var finalErr=new Error(userMsg+' Asal detail neeche diagnostic mein hai — Copy Diagnostic dabaa kar bhej dein.');
+    finalErr.klDiag={stage:stage||'voices',category:cat,status:(diagObj&&diagObj.status)||0,model:(diagObj&&diagObj.model)||'',raw:(diagObj&&diagObj.raw)||reason,attempts:(diagObj&&diagObj.attempts)||[]};
+    finish(finalErr);
    }
    function check(){
     if(done)return;
     var idle=Math.round((Date.now()-lastActivity)/1000),elapsed=Math.round((Date.now()-started)/1000);
-    if(elapsed>10*60){retryOrFail('timeout');return}
-    if(idle>=150){retryOrFail('stuck');return}
+    if(elapsed>10*60){failOrFallback('Video banane mein 10 minute se zyada lag gaye (timeout)',{category:'network',raw:'Parent timeout: elapsed '+elapsed+'s, idle '+idle+'s, mode '+mode},'timeout');return}
+    if(idle>=150){failOrFallback('Video 150 seconds se ruki hui hai (stuck)',{category:'network',raw:'Parent stuck: idle '+idle+'s, elapsed '+elapsed+'s, mode '+mode},'timeout');return}
     if(idle>=20)partStatus((saving?'Video save ho rahi hai':'Voices ban rahi hain')+' — '+elapsed+' sec ho gaye, intezar karein');
    }
    function onMsg(ev){
     var f=$('s3frame');if(!f||ev.source!==f.contentWindow||!ev.data)return;
+    if(ev.data.type==='klipzo3d-diagnostic'){diag(ev.data.diag&&ev.data.diag.stage,ev.data.message,ev.data.diag,ev.data.diag&&ev.data.diag.fallback);return}
     if(ev.data.type==='klipzo3d-file'&&ev.data.blob){
      try{
       var a=document.createElement('a');a.href=URL.createObjectURL(ev.data.blob);a.download=ev.data.message||('klipzo-story-part'+part+'.mp4');
       document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},6000);
-     }catch(e){}
+     }catch(e){diag('download',e&&e.message||e,{category:'browser',raw:String(e&&e.message||e)},'MP4 file mili thi, download click mein masla aaya.')}
      finish(null,ev.data.message||('Part '+part+'.mp4'));return;
     }
     if(ev.data.type==='klipzo3d-saved'){finish(null,ev.data.message||('Part '+part+'.mp4'));return}
     if(ev.data.type==='klipzo3d-progress'){lastActivity=Date.now();saving=true;partStatus('Video save ho rahi hai — '+Math.round(ev.data.percent||0)+'%');return}
+    if(ev.data.type==='klipzo3d-heartbeat'){lastActivity=Date.now();return}
     if(ev.data.type==='klipzo3d-status'){
      lastActivity=Date.now();var m=String(ev.data.message||'');
      if(/save ho rahi|Saving video/i.test(m))saving=true;
      if(/Making voice/i.test(m))partStatus(m.replace('Making voice','Voice ban rahi hai'));
-     else if(m)partStatus(m.slice(0,90));
+     else if(m)partStatus(m.slice(0,110));
+     if(m)status(m);
      return;
     }
     if(ev.data.type==='klipzo3d-error'){
      var msg=String(ev.data.message||'');
-     /* v116: sfx/scene jaisi technical story ghalti par safe fallback story se khud retry */
-     if(!usedFallback&&/sfx|scene|PEOPLE|PLACES|does not exist|not in|Story/i.test(msg)){
-      usedFallback=true;attempt=0;
-      try{currentStory=kl3dNormalize(kl3dFallbackStory($('s3topic').value.trim(),$('s3lang').value,$('s3shape').value,cast()),$('s3shape').value)}catch(e){}
-      status('Part '+part+' ki story mein masla mila, safe story se khud dobara ban raha hai...');
-      loadFrame();return;
-     }
-     if(/key|Google cannot|free voices/i.test(msg)){finish(new Error('Part '+part+': '+msg));return}
-     retryOrFail(msg);
+     failOrFallback(msg,ev.data.diag||null,(ev.data.diag&&ev.data.diag.stage)||'voices');
     }
    }
    window.addEventListener('message',onMsg);
@@ -3746,6 +3819,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     status(window.KL111.complete?'✅ Complete story ready aur Gallery/Downloads mein save ho gayi!':'✅ Part '+part+'/'+total+' ready aur save ho gaya'+(part<total?' — ab Part '+(part+1)+' start ho raha hai.':' — tamam parts complete!'));
    }
   }catch(e){
+   if(window.kl118Diag&&!(e&&e.klDiag&&e.klDiag._shown))window.kl118Diag({stage:(e&&e.klDiag&&e.klDiag.stage)||'queue',category:(e&&e.klDiag&&e.klDiag.category)||(window.kl118Classify?window.kl118Classify(0,e&&e.message||e):'unknown'),status:(e&&e.klDiag&&e.klDiag.status)||0,model:(e&&e.klDiag&&e.klDiag.model)||'',raw:(e&&e.klDiag&&e.klDiag.raw)||String(e&&e.message||e),attempts:(e&&e.klDiag&&e.klDiag.attempts)||[],fallback:'Video is dafa nahi ban saki. Diagnostic copy karke bhej dein.',part:window.KL111.current||1});
    var cur=window.KL111.current||1;
    if(window.KL111.statuses[cur-1])window.KL111.statuses[cur-1]={state:'fail',text:e.message||String(e)};
    err(e.message||String(e));renderQueue();
@@ -3754,7 +3828,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   var btn=$('s3go');if(btn)btn.disabled=false;
  }
  window.kl3dGo=function(){
-  err('');
+  err('');if(window.kl118DiagReset)window.kl118DiagReset();
   if(!paid()){show('plans');err('👑 3D Story sirf Paid Plan mein hai. Plans se unlock karein.');return}
   if(window.KL111.running){status('Video pehle se ban rahi hai — Parts Progress dekhein.');return}
   if(!cast().length){status('Pehle topic select karein, phir characters show honge.');manual();return}
@@ -4060,7 +4134,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   if(m)return{frac:.35+.28*((+m[1]-1)/Math.max(1,+m[2])),now:m[3].trim()+' ki voice ban rahi hai ('+m[1]+'/'+m[2]+')'};
   if(/voices ready|video save ho rahi/i.test(txt))return{frac:.65,now:'voices ready hain, ab video save start ho rahi hai'};
   if(/voices ban rahi/i.test(txt))return{frac:.45,now:txt};
-  if(/dobara try|safe story/i.test(txt))return{frac:.4,now:txt};
+  if(/fallback|dobara try|safe story/i.test(txt))return{frac:.45,now:txt};
   if(/3D duniya|Building/i.test(txt))return{frac:.3,now:'characters aur 3D jagah ban rahi hai'};
   if(/check mein masla|theek kar raha/i.test(txt))return{frac:.2,now:'kahani check ho rahi hai, masla khud theek ho raha hai'};
   if(/story likhi ja rahi/i.test(txt))return{frac:.12,now:'kahani likhi ja rahi hai'};
@@ -4138,6 +4212,73 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',update);else update();
  setInterval(update,1500);
  window.KL115_OPTIONS_TEST={update:update};
+})();
+</script>
+<style>
+#kl118-diag{margin:14px 0;border:2px solid #f59e0b;border-radius:18px;background:#fff7ed;color:#431407;padding:14px;box-shadow:0 10px 26px rgba(0,0,0,.18)}
+#kl118-diag[hidden]{display:none}
+#kl118-diag h3{margin:0 0 8px;font-size:18px}
+#kl118-diag p{margin:6px 0;line-height:1.55;font-weight:700}
+#kl118-diag pre{white-space:pre-wrap;word-break:break-word;background:#111827;color:#fde68a;border-radius:12px;padding:11px;font:12px/1.5 ui-monospace,monospace;max-height:220px;overflow:auto}
+#kl118-copy{border:0;border-radius:12px;background:#111827;color:#fff;font-weight:900;padding:13px 16px;cursor:pointer;width:100%;font-size:16px}
+</style>
+<script id="kl118-diagnostic-script">
+/* v118 diagnostic: asal error capture + Copy Diagnostic button.
+   Gemini key kabhi show/copy nahi hoti. */
+(function(){
+ function $(id){return document.getElementById(id)}
+ function esc(x){return String(x||'').replace(/[&<>\"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[c]})}
+ function clean(x){return window.kl118Sanitize?window.kl118Sanitize(x):String(x||'').slice(0,1400)}
+ var events=[];
+ function build(){
+  if($('kl118-diag'))return $('kl118-diag');
+  var anchor=$('kl111-busy')||$('kl111-queue');if(!anchor||!anchor.parentNode)return null;
+  var box=document.createElement('section');box.id='kl118-diag';box.hidden=true;box.setAttribute('aria-label','Asal error diagnostic');
+  box.innerHTML='<h3>🩺 Asal Masla — Diagnostic</h3><div id="kl118-diag-body"></div><pre id="kl118-diag-raw"></pre><button type="button" id="kl118-copy">📋 Copy Diagnostic — ye bhej dein</button><p>Is diagnostic mein aap ki Gemini key nahi hai.</p>';
+  anchor.parentNode.insertBefore(box,anchor.nextSibling);
+  $('kl118-copy').onclick=copyDiag;
+  return box;
+ }
+ function context(){
+  var lang=$('s3lang'),shape=$('s3shape'),dur=$('s3duration');
+  var cast=(window.KL110&&window.KL110.cast)||[];
+  return{version:window.KLIPZO_VERSION||118,time:new Date().toISOString(),language:lang?lang.value:'',ratio:shape?(shape.value==='wide'?'16:9':'9:16'):'',duration:dur?dur.value:'',characters:cast.map(function(x){return x.name+' / '+(x.selVoice||x.voice||'')}),online:navigator.onLine,userAgent:navigator.userAgent};
+ }
+ function diagText(){
+  return 'KLIPZO 3D STORY DIAGNOSTIC\n'+JSON.stringify({context:context(),events:events},null,2);
+ }
+ function render(){
+  var box=build();if(!box)return;
+  if(!events.length){box.hidden=true;return}
+  box.hidden=false;
+  var last=events[events.length-1];
+  var user=window.kl118UserMessage?window.kl118UserMessage(last.category,last.status,last.model,last.stage):'Masla aaya hai.';
+  $('kl118-diag-body').innerHTML='<p><b>'+esc(user)+'</b></p>'
+   +(last.fallback?'<p>✅ '+esc(last.fallback)+'</p>':'')
+   +'<p>Stage: <b>'+esc(last.stage)+'</b> | Category: <b>'+esc(last.category)+'</b>'
+   +(last.status?' | HTTP: <b>'+esc(last.status)+'</b>':'')
+   +(last.model?' | Model: <b>'+esc(last.model)+'</b>':'')+'</p>';
+  $('kl118-diag-raw').textContent=diagText();
+ }
+ function copyDiag(){
+  var text=diagText(),btn=$('kl118-copy');
+  function done(ok){if(btn)btn.textContent=ok?'✅ Diagnostic Copy Ho Gaya — ab bhej dein':'Copy nahi hua — neeche text select karke copy karein';setTimeout(function(){if(btn)btn.textContent='📋 Copy Diagnostic — ye bhej dein'},3500)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){done(true)},function(){fallback()})}else fallback();
+  function fallback(){try{var ta=document.createElement('textarea');ta.value=text;ta.style.cssText='position:fixed;left:-9999px;top:0';document.body.appendChild(ta);ta.focus();ta.select();var ok=document.execCommand('copy');ta.remove();done(ok)}catch(e){done(false)}}
+ }
+ window.kl118Diag=function(ev){
+  if(!ev)return;
+  var e={time:new Date().toISOString(),stage:ev.stage||'unknown',category:ev.category||(window.kl118Classify?window.kl118Classify(ev.status||0,ev.raw||''): 'unknown'),status:ev.status||0,model:ev.model||'',raw:clean(ev.raw||''),fallback:ev.fallback||'',part:ev.part||'',mode:ev.mode};
+  if(ev.attempts&&ev.attempts.length)e.attempts=ev.attempts.map(function(a){return{stage:a.stage||'',model:a.model||'',status:a.status||0,category:a.category||'',raw:clean(a.raw||''),attempt:a.attempt||'',time:a.time||''}});
+  var key=JSON.stringify([e.stage,e.category,e.status,e.model,e.raw,e.fallback]);
+  if(events.length&&events[events.length-1]._key===key)return;
+  e._key=key;events.push(e);events=events.slice(-12);
+  render();
+ };
+ window.kl118DiagReset=function(){events=[];var b=$('kl118-diag');if(b)b.hidden=true};
+ window.KL118_DIAG_TEST={events:function(){return events},text:diagText,render:render,copy:copyDiag};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){build();render()});else{build();render()}
+ setInterval(function(){if(events.length)render()},1500);
 })();
 </script>
 </body></html>

@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Klipzo Studio v119 — Professional AI Video Maker + Free Tools</title><meta name="description" content="Klipzo Studio: create original, copyright-free AI videos in minutes for TikTok, Reels, Shorts, Facebook and YouTube. Plans in PKR and USD."><meta property="og:title" content="Klipzo Studio"><meta property="og:description" content="One tap. Your full professional video is ready."><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#4F46E5"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" type="image/png" href="icon-192.png"><meta property="og:image" content="icon-512.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Klipzo Studio v121 — Professional AI Video Maker + Free Tools</title><meta name="description" content="Klipzo Studio: create original, copyright-free AI videos in minutes for TikTok, Reels, Shorts, Facebook and YouTube. Plans in PKR and USD."><meta property="og:title" content="Klipzo Studio"><meta property="og:description" content="One tap. Your full professional video is ready."><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#4F46E5"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" type="image/png" href="icon-192.png"><meta property="og:image" content="icon-512.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <style>
 :root{--bg:#F4F5FB;--card:#fff;--ink:#14162B;--mut:#6B7090;--line:#E3E5F2;--p1:#4F46E5;--p2:#9333EA;--acc:#F59E0B;--ok:#10B981;--bad:#EF4444;padding-top:env(safe-area-inset-top)}
 @media(prefers-color-scheme:dark){:root{--bg:#0D0F1F;--card:#171A33;--ink:#F1F2FA;--mut:#9CA0C3;--line:#2A2E52}}
@@ -2683,7 +2683,7 @@ async function kl3dGo(){
    st.textContent="Story check mein masla mila, khud theek kar raha hoon...";
   }
   $("s3wrap").hidden=false;KL3D.ready=false;KL3D.waiting=true;
-  var f=$("s3frame");f.src="story3d.html?v=120&t="+Date.now();
+  var f=$("s3frame");f.src="story3d.html?v=121&t="+Date.now();
   st.textContent="3D duniya ban rahi hai...";
   setTimeout(function(){if(KL3D.waiting&&KL3D.story)kl3dSend()},2500);
  }catch(e){err.textContent=e.message||String(e);st.textContent=""}
@@ -2691,7 +2691,7 @@ async function kl3dGo(){
 </script>
 <script>
 /* ===== v75: Students / Islam (ads off) / Games / external ad gate / auto-update ===== */
-window.KLIPZO_VERSION=120;
+window.KLIPZO_VERSION=121;
 var V75_ISLAM=['prayer','hijri','tasbeeh','dua','qibla','names','quran'];
 var _v75ToolOpen=toolOpen;
 toolOpen=function(id){_v75ToolOpen(id);window.__islamOpen=V75_ISLAM.indexOf(id)>-1;if(window.applyAds)applyAds();
@@ -3732,7 +3732,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     attempt++;lastActivity=Date.now();lastProgressAt=Date.now();lastHeartbeatAt=Date.now();lastPercent=-1;saving=false;
     window.KL3D.story=currentStory;window.KL3D.ready=false;window.KL3D.waiting=true;window.KL3D.fallbackVoices=(mode>=2);
     $('s3wrap').hidden=false;
-    var f=$('s3frame');f.src='story3d.html?v=120&part='+part+'&try='+attempt+'&mode='+mode+'&t='+Date.now();
+    var f=$('s3frame');f.src='story3d.html?v=121&part='+part+'&try='+attempt+'&mode='+mode+'&t='+Date.now();
     partStatus(mode===3?'Safe fallback story + fallback voices — video save ho rahi hai':mode===2?'Fallback voices (captions + music) — video save ho rahi hai':mode===1?'Safe fallback story — voices + video save ho rahi hai':attempt>1?'Dobara try ho raha hai — voices + video save':'Voices + video save ho rahi hai');
     status((window.KL111.complete?'Complete Story':'Part '+part+'/'+total)+' — '+(mode>=2?'fallback voices ke saath video ban rahi hai, captions aur music honge.':'3D duniya aur voices ban rahi hain')+' Video khud Gallery/Downloads mein save hogi.');
     setTimeout(function(){if(!done&&window.KL3D.waiting&&window.KL3D.story)kl3dSend()},2500);
@@ -4254,7 +4254,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  function context(){
   var lang=$('s3lang'),shape=$('s3shape'),dur=$('s3duration');
   var cast=(window.KL110&&window.KL110.cast)||[];
-  return{version:window.KLIPZO_VERSION||120,time:new Date().toISOString(),language:lang?lang.value:'',ratio:shape?(shape.value==='wide'?'16:9':'9:16'):'',duration:dur?dur.value:'',characters:cast.map(function(x){return x.name+' / '+(x.selVoice||x.voice||'')}),online:navigator.onLine,userAgent:navigator.userAgent};
+  return{version:window.KLIPZO_VERSION||121,time:new Date().toISOString(),language:lang?lang.value:'',ratio:shape?(shape.value==='wide'?'16:9':'9:16'):'',duration:dur?dur.value:'',characters:cast.map(function(x){return x.name+' / '+(x.selVoice||x.voice||'')}),online:navigator.onLine,userAgent:navigator.userAgent};
  }
  function diagText(){
   return 'KLIPZO 3D STORY DIAGNOSTIC\n'+JSON.stringify({context:context(),events:events},null,2);
